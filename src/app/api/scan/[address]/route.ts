@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 
 import { CG_ATTRIBUTION_URL } from "@/lib/coingecko/client";
 import { collectScanData } from "@/lib/scan/collect";
+import { buildReport } from "@/lib/scan/report";
 import { isSolanaAddress } from "@/lib/solana/address";
 
 const STATUS_BY_KIND = {
@@ -14,8 +15,8 @@ const STATUS_BY_KIND = {
   network: 504,
 } as const;
 
-// Day-1 endpoint: returns the raw CoinGecko data a scan is built from.
-// Signals will be computed from this bundle; the browser never calls CoinGecko itself.
+// Returns the token report: signals with evidence, overall risk, chart data.
+// The browser never calls CoinGecko itself. Wallet links come from /api/cluster (slow RPC).
 export async function GET(_req: NextRequest, ctx: RouteContext<"/api/scan/[address]">) {
   const { address } = await ctx.params;
   if (!isSolanaAddress(address)) {
@@ -28,5 +29,5 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/api/scan/[addre
     return Response.json({ error: { kind, message, source: url } }, { status: STATUS_BY_KIND[kind] });
   }
 
-  return Response.json({ attribution: { text: "Data: CoinGecko", url: CG_ATTRIBUTION_URL }, ...result.data });
+  return Response.json({ attribution: { text: "Data: CoinGecko", url: CG_ATTRIBUTION_URL }, report: buildReport(result.data) });
 }

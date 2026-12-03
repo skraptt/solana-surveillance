@@ -15,6 +15,8 @@ export const VOLUME_LIQUIDITY = {
   /** score = log10(turnover) / 2, so 1x -> 0, 10x -> 0.5, 100x -> 1. */
   threshold: 0.5, // 10x daily turnover
   maxEvidenceRows: 10,
+  /** Below this, a pool counts as drained: a ratio against near-zero liquidity means nothing. */
+  minLiquidityUsd: 100,
 } as const;
 
 export interface VolumeLiquidityInput {
@@ -55,16 +57,28 @@ export function volumeLiquiditySignal(input: VolumeLiquidityInput): AvailableSig
   let volume = new Decimal(0);
   let reserve = new Decimal(0);
   let counted = 0;
+  let drained = 0;
   for (const p of input.pools) {
     const pv = dec(p.attributes.volume_usd?.h24);
     const pr = dec(p.attributes.reserve_in_usd);
-    if (pv === null || pr === null || pr.lte(0)) continue;
+    if (pv === null || pr === null) continue;
+    if (pr.lt(VOLUME_LIQUIDITY.minLiquidityUsd)) {
+      drained++;
+      continue;
+    }
     volume = volume.plus(pv);
     reserve = reserve.plus(pr);
     counted++;
   }
   if (counted === 0) {
-    return { ...base, status: "unavailable", reason: "CoinGecko reports no pool with both 24h volume and liquidity for this token." };
+    return {
+      ...base,
+      status: "unavailable",
+      reason:
+        drained > 0
+          ? `The token's pools now hold almost no liquidity (under $${VOLUME_LIQUIDITY.minLiquidityUsd}), so a volume-to-liquidity ratio is not meaningful. Liquidity was likely taken out; see the run-up and liquidity pull signal.`
+          : "CoinGecko reports no pool with both 24h volume and liquidity for this token.",
+    };
   }
 
   const tokenVolume = dec(a.volume_usd?.h24);

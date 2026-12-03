@@ -172,7 +172,11 @@ export function pumpSignal(input: PumpInput): AvailableSignal | UnavailableSigna
     );
   }
   if (input.topTraders) {
-    metrics.push({ label: `Realized profit of top ${sellers.length} sellers`, value: profitTaken.toFixed(2), unit: "usd" });
+    metrics.push(
+      sellers.length > 0
+        ? { label: `Realized profit of top ${sellers.length} sellers`, value: profitTaken.toFixed(2), unit: "usd" }
+        : { label: "Top sellers", value: `none above $${PUMP.minSellerUsd} in CoinGecko's ranking`, unit: "text" },
+    );
   }
 
   const evidenceColumns: EvidenceColumn[] = [

@@ -26,6 +26,13 @@ describe("volume / liquidity on real data", () => {
     const s = volumeLiquiditySignal(tokenInput("jup"));
     expect(s.status === "ok" && s.triggered).toBe(false);
   });
+  it("is unavailable instead of printing a ratio against near-zero liquidity", () => {
+    const input = tokenInput("suspicious-qtc");
+    const pools = input.pools.map((p) => ({ ...p, attributes: { ...p.attributes, reserve_in_usd: "0.0000008309" } }));
+    const s = volumeLiquiditySignal({ ...input, pools });
+    expect(s.status).toBe("unavailable");
+    expect(s.status === "unavailable" && s.reason).toContain("almost no liquidity");
+  });
   it("is unavailable, not zero, when no pool reports liquidity", () => {
     const input = tokenInput("jup");
     const s = volumeLiquiditySignal({ ...input, pools: [] });

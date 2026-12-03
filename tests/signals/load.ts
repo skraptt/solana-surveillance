@@ -73,3 +73,31 @@ export function holdersInput(name: FixtureName) {
     sources: [],
   };
 }
+
+import type { CgResult } from "@/lib/coingecko/core";
+import type { ScanData } from "@/lib/scan/collect";
+
+/** Rebuilds the ScanData the app would have collected, from the recorded responses. */
+export function scanData(name: FixtureName): ScanData {
+  const ok = <T,>(file: string): CgResult<T> => {
+    if (!has(name, file)) return { ok: false, kind: "bad_request", status: 400, message: "not tracked", url: `fixture:${file}` };
+    const f = fixture<T>(name, file);
+    return { ok: true, data: f.response, url: f.sourceUrls[0], fetchedAt: f.capturedAt, fromCache: false };
+  };
+  const tok = tokenInput(name);
+  const pool = [...tok.pools].sort((a, b) => Number(b.attributes.reserve_in_usd) - Number(a.attributes.reserve_in_usd))[0];
+  return {
+    input: { address: TOKENS[name], resolvedAs: "token" },
+    tokenAddress: TOKENS[name],
+    primaryPool: { address: pool.attributes.address, name: pool.attributes.name, reserveUsd: pool.attributes.reserve_in_usd },
+    token: ok("token"),
+    info: ok("info"),
+    trades: ok("token-trades"),
+    ohlcv5m: ok("ohlcv-5m"),
+    ohlcv1h: ok("ohlcv-1h"),
+    topHolders: ok("top-holders"),
+    holdersChart: ok("holders-chart"),
+    topTraders: ok("top-traders"),
+    liquidityEvents: ok("liquidity-events"),
+  } as ScanData;
+}
