@@ -37,3 +37,39 @@ export function tokenInput(name: FixtureName) {
   const pools = (f.response.included ?? []).filter((x): x is Pool => (x as Pool).type === "pool");
   return { token: f.response.data, pools, fetchedAt: f.capturedAt, sources: sourcesOf(f, "Token and top pools") };
 }
+
+import { existsSync } from "node:fs";
+
+import type { LiquidityEvent, OhlcvAttributes, Resource, TokenInfo, TopHoldersAttributes, TopTradersAttributes, HoldersChartAttributes } from "@/lib/coingecko/types";
+
+function has(name: FixtureName, file: string) {
+  return existsSync(join(__dirname, "..", "fixtures", name, `${file}.json`));
+}
+
+export function pumpInput(name: FixtureName) {
+  const ohlcv = (f: string) => fixture<Envelope<Resource<string, OhlcvAttributes>>>(name, f).response.data.attributes.ohlcv_list;
+  const tok = tokenInput(name);
+  const pool = [...tok.pools].sort((a, b) => Number(b.attributes.reserve_in_usd) - Number(a.attributes.reserve_in_usd))[0];
+  const info = fixture<Envelope<TokenInfo>>(name, "info").response.data.attributes;
+  return {
+    ohlcv5m: ohlcv("ohlcv-5m"),
+    ohlcv1h: ohlcv("ohlcv-1h"),
+    topTraders: fixture<Envelope<Resource<string, TopTradersAttributes>>>(name, "top-traders").response.data.attributes.traders,
+    // JUP's pool is not on a DEX CoinGecko tracks liquidity events for (the API returned 400).
+    liquidityEvents: has(name, "liquidity-events")
+      ? fixture<Envelope<LiquidityEvent[]>>(name, "liquidity-events").response.data
+      : ("unsupported" as const),
+    poolReserveUsd: pool.attributes.reserve_in_usd,
+    developerAddress: info.developer_address,
+    sources: [],
+  };
+}
+
+export function holdersInput(name: FixtureName) {
+  return {
+    info: fixture<Envelope<TokenInfo>>(name, "info").response.data.attributes,
+    topHolders: fixture<Envelope<Resource<string, TopHoldersAttributes>>>(name, "top-holders").response.data.attributes.holders,
+    holdersChart: fixture<Envelope<Resource<string, HoldersChartAttributes>>>(name, "holders-chart").response.data.attributes.token_holders_list,
+    sources: [],
+  };
+}
