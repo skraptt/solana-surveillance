@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-03T21:22:06.875Z",
+  "sourceUrls": [
+    "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump/info"
+  ],
+  "response": {
+    "data": {
+      "id": "solana_DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
+      "type": "token",
+      "attributes": {
+        "address": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump",
+        "name": "Marscoin",
+        "symbol": "MARS",
+        "decimals": 6,
+        "image_url": "https://assets.geckoterminal.com/q50x437gjzhu1ml4hbzfv8zlvm00",
+        "image": {
+          "thumb": "https://assets.geckoterminal.com/zkxhkrc2cuxxniskdrmj8vnogpd5",
+          "small": "https://assets.geckoterminal.com/0w07rr9wyb45ynikm6tgb6bc5x9m",
+          "large": "https://assets.geckoterminal.com/q50x437gjzhu1ml4hbzfv8zlvm00"
+        },
+        "banner_image_url": null,
+        "coingecko_coin_id": null,
+        "websites": [
+          "https://marscoinmeme.site"
+        ],
+        "discord_url": null,
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": "MarsCoinMemeSOL",
+        "description": "Marscoin",
+        "gt_score": 34.41558441558442,
+        "gt_score_details": {
+          "pool": 65.714,
+          "transaction": 100,
+          "creation": 0,
+          "info": 60,
+          "holders": 61.25
+        },
+        "gt_verified": false,
+        "categories": [
+          "Pump Fun",
+          "Space Themed"
+        ],
+        "gt_category_ids": [
+          "pump-fun",
+          "space-themed"
+        ],
+        "holders": {
+          "count": 7120,
+          "distribution_percentage": {
+            "top_10": "19.5334",
+            "11_20": "16.0633",
+            "21_40": "24.0212",
+            "rest": "40.3821"
+          },
+          "last_updated": "2026-12-03T21:20:33Z"
+        },
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "developer_address": "ZXezTa6K1KEtbZwodqu6ScPWraVVdu1Y1AjotR5se5p",
+        "developer_holding_percentage": "0.0",
+        "launchpad_details": {
+          "graduation_percentage": 100,
+          "completed": true,
+          "completed_at": "2026-12-03T03:47:32.000Z",
+          "migrated_destination_pool_address": "43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R"
+        }
+      }
+    }
+  }
+}

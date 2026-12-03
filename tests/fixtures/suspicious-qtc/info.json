@@ -1,0 +1,62 @@
+{
+  "capturedAt": "2026-12-03T21:22:14.873Z",
+  "sourceUrls": [
+    "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr/info"
+  ],
+  "response": {
+    "data": {
+      "id": "solana_BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr",
+      "type": "token",
+      "attributes": {
+        "address": "BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr",
+        "name": "Quantus",
+        "symbol": "QTC",
+        "decimals": 6,
+        "image_url": null,
+        "image": {
+          "thumb": null,
+          "small": null,
+          "large": null
+        },
+        "banner_image_url": null,
+        "coingecko_coin_id": null,
+        "websites": [
+          "https://quantus.com"
+        ],
+        "discord_url": null,
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "description": "Quantus is quantum secure encrypted money",
+        "gt_score": 81.55844155844156,
+        "gt_score_details": {
+          "pool": 77.143,
+          "transaction": 100,
+          "creation": 0,
+          "info": 40,
+          "holders": 85
+        },
+        "gt_verified": false,
+        "categories": [],
+        "gt_category_ids": [],
+        "holders": {
+          "count": 1971,
+          "distribution_percentage": {
+            "top_10": "90.509",
+            "11_20": "7.302",
+            "21_40": "2.1243",
+            "rest": "0.0647"
+          },
+          "last_updated": "2026-12-03T21:19:08Z"
+        },
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "developer_address": "HXMJUAbKC8DRcKsprG9qru8n9sSiXexL6M8BmGqi4X2e",
+        "developer_holding_percentage": "0.0"
+      }
+    }
+  }
+}

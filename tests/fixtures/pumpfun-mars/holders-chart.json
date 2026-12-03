@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-03T21:22:07.347Z",
+  "sourceUrls": [
+    "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump/holders_chart?days=30"
+  ],
+  "response": {
+    "data": {
+      "id": "83b63a7e-1c14-4101-8785-026d795a7662",
+      "type": "token_holders_snapshot",
+      "attributes": {
+        "token_holders_list": [
+          [
+            "2026-12-03T00:00:00.000Z",
+            1889
+          ]
+        ]
+      }
+    },
+    "meta": {
+      "token": {
+        "name": "Marscoin",
+        "symbol": "MARS",
+        "coingecko_coin_id": null,
+        "address": "DunRxusqQj6xrqyaTEQ55hPVNPxpzYVobpGU5JFYpump"
+      }
+    }
+  }
+}

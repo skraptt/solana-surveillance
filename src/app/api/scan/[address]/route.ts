@@ -1,0 +1,32 @@
+import type { NextRequest } from "next/server";
+
+import { CG_ATTRIBUTION_URL } from "@/lib/coingecko/client";
+import { collectScanData } from "@/lib/scan/collect";
+import { isSolanaAddress } from "@/lib/solana/address";
+
+const STATUS_BY_KIND = {
+  config: 500,
+  plan: 502,
+  not_found: 404,
+  rate_limited: 429,
+  bad_request: 400,
+  upstream: 502,
+  network: 504,
+} as const;
+
+// Day-1 endpoint: returns the raw CoinGecko data a scan is built from.
+// Signals will be computed from this bundle; the browser never calls CoinGecko itself.
+export async function GET(_req: NextRequest, ctx: RouteContext<"/api/scan/[address]">) {
+  const { address } = await ctx.params;
+  if (!isSolanaAddress(address)) {
+    return Response.json({ error: { kind: "invalid_address", message: "Not a Solana address" } }, { status: 400 });
+  }
+
+  const result = await collectScanData(address);
+  if (!result.ok) {
+    const { kind, message, url } = result.error;
+    return Response.json({ error: { kind, message, source: url } }, { status: STATUS_BY_KIND[kind] });
+  }
+
+  return Response.json({ attribution: { text: "Data: CoinGecko", url: CG_ATTRIBUTION_URL }, ...result.data });
+}

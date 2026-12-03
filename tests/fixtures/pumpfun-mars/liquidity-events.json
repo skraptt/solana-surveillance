@@ -1,0 +1,12 @@
+{
+  "capturedAt": "2026-12-03T21:22:06.885Z",
+  "sourceUrls": [
+    "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R/liquidity_events?per_page=50"
+  ],
+  "response": {
+    "data": [],
+    "meta": {
+      "next_cursor": null
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "capturedAt": "2026-12-03T21:22:14.895Z",
+  "sourceUrls": [
+    "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/SsPrS5ABTnJzLj2yLZdu7NmiPUWEM8y3BkLqXxovB5g/ohlcv/hour?aggregate=1&limit=168&currency=usd&token=base"
+  ],
+  "response": {
+    "data": {
+      "id": "3bcf67f4-fb26-4236-b4eb-35e4cfe981dd",
+      "type": "ohlcv_request_response",
+      "attributes": {
+        "ohlcv_list": [
+          [
+            1796331600,
+            0.0001045277399706474,
+            0.00011069831872523548,
+            0.00010377155470702796,
+            0.00010905969360299577,
+            1107047.4267563175
+          ],
+          [
+            1796328000,
+            0.00008841519199529794,
+            0.00010516489128358284,
+            0.00008767027093625133,
+            0.0001045277399706474,
+            5178589.6280028345
+          ],
+          [
+            1796324400,
+            0.0000693603541919443,
+            0.00008971524686378263,
+            0.0000693603541919443,
+            0.00008841519199529794,
+            7706576.257019596
+          ],
+          [
+            1796320800,
+            0.00005137838728272539,
+            0.00007053649667703806,
+            0.000032639814619280936,
+            0.0000693603541919443,
+            5893550.663441148
+          ]
+        ]
+      }
+    },
+    "meta": {
+      "base": {
+        "name": "Quantus",
+        "symbol": "QTC",
+        "coingecko_coin_id": null,
+        "address": "BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr"
+      },
+      "quote": {
+        "name": "Wrapped SOL",
+        "symbol": "SOL",
+        "coingecko_coin_id": "wrapped-solana",
+        "address": "So11111111111111111111111111111111111111112"
+      }
+    }
+  }
+}

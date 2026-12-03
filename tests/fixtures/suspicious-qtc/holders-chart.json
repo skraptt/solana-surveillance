@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-03T21:22:15.102Z",
+  "sourceUrls": [
+    "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr/holders_chart?days=30"
+  ],
+  "response": {
+    "data": {
+      "id": "0afd7c4e-d8c0-4c48-825e-a6cead8097db",
+      "type": "token_holders_snapshot",
+      "attributes": {
+        "token_holders_list": [
+          [
+            "2026-12-03T00:00:00.000Z",
+            1972
+          ]
+        ]
+      }
+    },
+    "meta": {
+      "token": {
+        "name": "Quantus",
+        "symbol": "QTC",
+        "coingecko_coin_id": null,
+        "address": "BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr"
+      }
+    }
+  }
+}
