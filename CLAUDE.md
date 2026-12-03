@@ -98,12 +98,26 @@ use Annex I as a well-known indicator framework.
 | 1 | Self-trading: one wallet buys and sells inside a short window, net position ≈ 0 | A(c) no change in beneficial ownership, A(d) |
 | 2 | Volume / liquidity ratio anomaly | A(a) |
 | 3 | Repeated identical sizes, round trips | A(d) position reversals |
-| 4 | Wallet cluster funded from one source (RPC) | A(c) linked persons |
+| 4 | Linked wallets: co-signed txs, direct SOL transfers, shared first funder (RPC) | A(c) linked persons |
 | 5 | Price and volume spike, then early buyers or top holders sell | A(e) concentrated then reversed, A(b) |
 | 6 | Holder concentration plus falling holder count | A(b) |
 
 A(f) (order book spoofing) and A(g) (reference price) do not apply to AMM pools. Say so in
 the UI instead of hiding it.
+
+## Solana RPC facts (verified 2026-12-03)
+
+- `getTransaction` needs `maxSupportedTransactionVersion: 1`: version-1 transactions exist and are
+  rejected with version 0.
+- Wash-trading bots co-sign: QTC's 8 wallets each appear as **signers of each other's trades**.
+  Co-signing needs both private keys, so it is the strongest link and is cheap to check from the
+  sample trade txs we already have.
+- Tracing a bot's first funder rarely works: QTC wallets had >10,000 signatures in <12h. Shown as
+  "history too long to trace", never as "no funder".
+- The public RPC (`api.mainnet-beta.solana.com`) rate-limits bursts: concurrency 1 and a smaller
+  budget (2 txs, 1 history page per wallet); the QTC cluster route takes ~27s there. A configured
+  `SOLANA_RPC_URL` (e.g. Helius) gets concurrency 8 and the full budget.
+- `npm run record-rpc-fixtures -- <label> <token>` records `wallet-trace.json` (the URL is never written).
 
 ## Stack
 

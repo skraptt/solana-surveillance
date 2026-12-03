@@ -56,6 +56,24 @@ interface SignalBase {
   sources: Source[];
 }
 
+export interface GraphNode {
+  id: string;
+  kind: "flagged" | "funder" | "cosigner";
+}
+
+export interface GraphEdge {
+  from: string;
+  to: string;
+  type: "co-signed" | "funded" | "transfer";
+  tx: string;
+  sol: string | null;
+}
+
+export interface WalletGraph {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
 export interface AvailableSignal extends SignalBase {
   status: "ok";
   /** 0..1 */
@@ -70,6 +88,8 @@ export interface AvailableSignal extends SignalBase {
   evidenceColumns: EvidenceColumn[];
   evidence: Record<string, Value>[];
   dataWindow: DataWindow;
+  /** Only the wallet-link signal sets this. */
+  graph?: WalletGraph;
 }
 
 export interface UnavailableSignal extends SignalBase {

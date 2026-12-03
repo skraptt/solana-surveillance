@@ -12,26 +12,28 @@ import {
   getTopHolders,
   getTopTraders,
   type CgFailure,
-  type CgResult,
 } from "@/lib/coingecko/client";
 import type { Pool } from "@/lib/coingecko/types";
 
 import { pickPrimaryPool } from "./pools";
 
 /** Everything the signals need, as raw CoinGecko results. Failed sections stay failures. */
+type R<F extends (...a: never[]) => Promise<unknown>> = Awaited<ReturnType<F>>;
+
+/** Everything the signals need, as raw CoinGecko results. Failed sections stay failures. */
 export interface ScanData {
   input: { address: string; resolvedAs: "token" | "pool" };
   tokenAddress: string;
   primaryPool: { address: string; name: string; reserveUsd: string | null } | null;
-  token: CgResult<unknown>;
-  info: CgResult<unknown>;
-  trades: CgResult<unknown>;
-  ohlcv5m: CgResult<unknown> | null;
-  ohlcv1h: CgResult<unknown> | null;
-  topHolders: CgResult<unknown>;
-  holdersChart: CgResult<unknown>;
-  topTraders: CgResult<unknown>;
-  liquidityEvents: CgResult<unknown> | null;
+  token: R<typeof getToken>;
+  info: R<typeof getTokenInfo>;
+  trades: R<typeof getTokenTrades>;
+  ohlcv5m: R<typeof getPoolOhlcv> | null;
+  ohlcv1h: R<typeof getPoolOhlcv> | null;
+  topHolders: R<typeof getTopHolders>;
+  holdersChart: R<typeof getHoldersChart>;
+  topTraders: R<typeof getTopTraders>;
+  liquidityEvents: R<typeof getLiquidityEvents> | null;
 }
 
 export type CollectResult = { ok: true; data: ScanData } | { ok: false; error: CgFailure };

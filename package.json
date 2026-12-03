@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
-    "record-fixtures": "tsx scripts/record-fixtures.mts"
+    "record-fixtures": "tsx scripts/record-fixtures.mts",
+    "record-rpc-fixtures": "tsx scripts/record-rpc-fixtures.mts"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",
