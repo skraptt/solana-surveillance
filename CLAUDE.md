@@ -21,7 +21,8 @@ token or pool address, or connects Phantom to scan the tokens they hold, and get
    computed from one. No mock data in the UI path, no placeholder scores. If an endpoint
    fails or the plan lacks access, the signal shows **"unavailable"** and the reason. It
    never shows a default value. Test fixtures live only in `tests/fixtures/`. Each fixture
-   is a recorded real response and carries its capture time and source URL.
+   is a recorded real response and carries its capture time and source URL. Hand-built trades
+   for logic edge cases live only in `tests/signals/synthetic.ts`, never in fixtures or the app.
 4. **Wording is "signal", never "detected".** Do not write "manipulation detected", "scam",
    "wash trader" or "rug" as a verdict. Write "risk signal", "indicator", "pattern consistent
    with". Every signal card says what the data **cannot** prove.
@@ -65,6 +66,13 @@ affected signals "unavailable on this API plan". Credit budget: about 25 calls p
 (token trades capped at 5 pages × 300, wallet trades for at most 10 wallets).
 
 Gotchas:
+- **Trade `kind` is relative to each pool's base token**, not to the scanned token. In pools where
+  the token is the quote side it is reversed (246 of 1,500 JUP trades). Derive buy/sell from
+  `to_token_address` / `from_token_address` (see `src/lib/signals/trades.ts`).
+- **Token-level `total_reserve_in_usd` values only the token's own side of each pool** (half of
+  the pool liquidity for 50/50 AMMs). "Liquidity" in the UI and in signal 2 = pools' `reserve_in_usd`.
+- One Solana tx can hold a buy and a sell: same pool means an atomic round trip, different pools
+  means aggregator routing.
 - Trade fields: `tx_from_address`, `kind` (buy/sell), `volume_in_usd`, `from/to_token_amount`,
   `block_timestamp`, `tx_hash`, `is_anomalous`. **Trades flagged anomalous are excluded by
   default.** Surveillance must request `include_anomalous=true` and show the flag.
