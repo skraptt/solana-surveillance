@@ -93,6 +93,7 @@ export function scanData(name: FixtureName): ScanData {
     token: ok("token"),
     info: ok("info"),
     trades: ok("token-trades"),
+    tradeScope: "token",
     ohlcv5m: ok("ohlcv-5m"),
     ohlcv1h: ok("ohlcv-1h"),
     topHolders: ok("top-holders"),

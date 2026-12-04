@@ -59,13 +59,19 @@ export function normalizeTrades(raw: Trade[], tokenAddress: string): NormalizeRe
   return { trades, skipped };
 }
 
-export function tradeWindow(trades: NormTrade[], truncated: boolean): DataWindow {
+/** "token": trades across all of the token's pools; "pool": only the deepest pool (plan fallback). */
+export type TradeScope = "token" | "pool";
+
+export const POOL_SCOPE_LIMITATION =
+  "The configured CoinGecko plan has no token-level trades, so only the deepest pool's most recent trades (up to 300) were used; trades in the token's other pools are not seen.";
+
+export function tradeWindow(trades: NormTrade[], truncated: boolean, scope: TradeScope = "token"): DataWindow {
   const from = trades.length ? new Date(trades[0].ts).toISOString() : null;
   const to = trades.length ? new Date(trades[trades.length - 1].ts).toISOString() : null;
   const minutes = trades.length ? Math.max(1, Math.round((trades[trades.length - 1].ts - trades[0].ts) / 60_000)) : 0;
   return {
     description: trades.length
-      ? `${trades.length} trades across all pools over ${minutes} min${truncated ? " (most recent only: more trades existed)" : ""}`
+      ? `${trades.length} trades ${scope === "token" ? "across all pools" : "in the deepest pool"} over ${minutes} min${truncated ? " (most recent only: more trades existed)" : ""}`
       : "no trades in the last 24h",
     from,
     to,

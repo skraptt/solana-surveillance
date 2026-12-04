@@ -7,7 +7,7 @@
 import Decimal from "decimal.js";
 
 import type { Trade } from "@/lib/coingecko/types";
-import { groupByWallet, normalizeTrades, quoteSymbol, share, sumUsd, tradeWindow, type NormTrade } from "./trades";
+import { groupByWallet, normalizeTrades, quoteSymbol, share, sumUsd, tradeWindow, type NormTrade, POOL_SCOPE_LIMITATION, type TradeScope } from "./trades";
 import type { AvailableSignal, Source } from "./types";
 
 export const UNIFORM_SIZES = {
@@ -27,6 +27,8 @@ export interface UniformSizesInput {
   trades: Trade[];
   truncated: boolean;
   sources: Source[];
+  /** Defaults to "token". */
+  scope?: TradeScope;
 }
 
 export interface SizeCluster {
@@ -103,6 +105,7 @@ export function uniformSizesSignal(input: UniformSizesInput): AvailableSignal {
     "Trades are grouped by the transaction's first signer as CoinGecko reports it; in multi-signer transactions a leg can belong to a co-signer.",
   ];
   if (input.truncated) limitations.push("Only the most recent trades were fetched; older activity in the 24h window is not included.");
+  if (input.scope === "pool") limitations.push(POOL_SCOPE_LIMITATION);
 
   return {
     id: "uniform-sizes",
@@ -151,7 +154,7 @@ export function uniformSizesSignal(input: UniformSizesInput): AvailableSignal {
         ),
       ].slice(0, UNIFORM_SIZES.maxSampleTxs),
     })),
-    dataWindow: tradeWindow(trades, input.truncated),
+    dataWindow: tradeWindow(trades, input.truncated, input.scope),
     sources: input.sources,
     limitations,
   };

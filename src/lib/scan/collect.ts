@@ -6,6 +6,7 @@ import {
   getLiquidityEvents,
   getPool,
   getPoolOhlcv,
+  getPoolTrades,
   getToken,
   getTokenInfo,
   getTokenTrades,
@@ -15,7 +16,7 @@ import {
 } from "@/lib/coingecko/client";
 import type { Pool } from "@/lib/coingecko/types";
 
-import { pickPrimaryPool } from "./pools";
+import { pickPrimaryPool, poolTradesAsPaged } from "./pools";
 
 /** Everything the signals need, as raw CoinGecko results. Failed sections stay failures. */
 type R<F extends (...a: never[]) => Promise<unknown>> = Awaited<ReturnType<F>>;
@@ -28,6 +29,8 @@ export interface ScanData {
   token: R<typeof getToken>;
   info: R<typeof getTokenInfo>;
   trades: R<typeof getTokenTrades>;
+  /** "pool" when the plan lacks token-level trades and the deepest pool's trades were used instead. */
+  tradeScope: "token" | "pool";
   ohlcv5m: R<typeof getPoolOhlcv> | null;
   ohlcv1h: R<typeof getPoolOhlcv> | null;
   topHolders: R<typeof getTopHolders>;
@@ -67,7 +70,7 @@ export async function collectScanData(address: string): Promise<CollectResult> {
   const pools = (token.data.included ?? []).filter((x): x is Pool => (x as Pool).type === "pool");
   const primary = resolvedAs === "pool" ? (pools.find((p) => p.attributes.address === address) ?? pickPrimaryPool(pools)) : pickPrimaryPool(pools);
 
-  const [info, trades, ohlcv5m, ohlcv1h, topHolders, holdersChart, topTraders, liquidityEvents] = await Promise.all([
+  const [info, tokenTrades, ohlcv5m, ohlcv1h, topHolders, holdersChart, topTraders, liquidityEvents] = await Promise.all([
     getTokenInfo(c, tokenAddress),
     getTokenTrades(c, tokenAddress, { period: "1d", maxPages: 5 }),
     primary ? getPoolOhlcv(c, primary.attributes.address, "minute", { aggregate: 5, limit: 288 }) : null, // 24h
@@ -77,6 +80,17 @@ export async function collectScanData(address: string): Promise<CollectResult> {
     getTopTraders(c, tokenAddress),
     primary ? getLiquidityEvents(c, primary.attributes.address) : null,
   ]);
+
+  // Plans below Analyst have no token-level trades: fall back to the deepest pool's last 300.
+  let trades = tokenTrades;
+  let tradeScope: ScanData["tradeScope"] = "token";
+  if (!tokenTrades.ok && tokenTrades.kind === "plan" && primary) {
+    const pt = await getPoolTrades(c, primary.attributes.address);
+    if (pt.ok) {
+      trades = poolTradesAsPaged(pt, primary.attributes.address);
+      tradeScope = "pool";
+    }
+  }
 
   return {
     ok: true,
@@ -89,6 +103,7 @@ export async function collectScanData(address: string): Promise<CollectResult> {
       token,
       info,
       trades,
+      tradeScope,
       ohlcv5m,
       ohlcv1h,
       topHolders,

@@ -52,7 +52,12 @@ export function buildTradeSignals(data: ScanData): Signal[] {
       tokenAddress: data.tokenAddress,
       trades: trades.data.trades,
       truncated: trades.data.truncated,
-      sources: trades.data.urls.map((url) => ({ label: "Token trades", url, fetchedAt: trades.data.fetchedAt })),
+      scope: data.tradeScope,
+      sources: trades.data.urls.map((url) => ({
+        label: data.tradeScope === "pool" ? "Pool trades (deepest pool)" : "Token trades",
+        url,
+        fetchedAt: trades.data.fetchedAt,
+      })),
     };
     out.push(selfTradingSignal(input), uniformSizesSignal(input));
   } else {

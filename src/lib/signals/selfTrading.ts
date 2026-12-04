@@ -4,7 +4,7 @@
 import Decimal from "decimal.js";
 
 import type { Trade } from "@/lib/coingecko/types";
-import { groupByWallet, normalizeTrades, share, sumUsd, tradeWindow, type NormTrade } from "./trades";
+import { groupByWallet, normalizeTrades, share, sumUsd, tradeWindow, type NormTrade, POOL_SCOPE_LIMITATION, type TradeScope } from "./trades";
 import type { AvailableSignal, Source } from "./types";
 
 export const SELF_TRADING = {
@@ -25,6 +25,8 @@ export interface SelfTradingInput {
   trades: Trade[];
   truncated: boolean;
   sources: Source[];
+  /** Defaults to "token". */
+  scope?: TradeScope;
 }
 
 interface WalletStats {
@@ -166,6 +168,7 @@ export function selfTradingSignal(input: SelfTradingInput): AvailableSignal {
     "CoinGecko attributes every trade to the transaction's first signer (tx_from_address). When several wallets sign one transaction, a leg can move through a co-signer's account instead: on-chain checks of QTC on 2026-12-04 found the sell leg of 10 of 11 sampled same-transaction pairs in a co-signer's account (see Linked wallets and docs/accuracy).",
   ];
   if (input.truncated) limitations.push("Only the most recent trades were fetched; older activity in the 24h window is not included.");
+  if (input.scope === "pool") limitations.push(POOL_SCOPE_LIMITATION);
   if (skipped > 0) limitations.push(`${skipped} trades did not involve the token directly and were skipped.`);
 
   return {
@@ -209,7 +212,7 @@ export function selfTradingSignal(input: SelfTradingInput): AvailableSignal {
       volumeSharePct: totalUsd.isZero() ? "0" : s.buyUsd.plus(s.sellUsd).div(totalUsd).times(100).toFixed(2),
       sampleTxs: s.sampleTxs,
     })),
-    dataWindow: tradeWindow(trades, input.truncated),
+    dataWindow: tradeWindow(trades, input.truncated, input.scope),
     sources: input.sources,
     limitations,
   };
