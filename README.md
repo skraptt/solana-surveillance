@@ -103,6 +103,12 @@ header says how many signals were counted.
 Annex I A(f) (orders placed and withdrawn) and A(g) (trading around reference prices) need
 order-book or benchmark data that AMM pools do not have. The app says so instead of hiding them.
 
+**Methodology.** [docs/methodology.md](docs/methodology.md) documents the system the way Commission
+Delegated Regulation (EU) 2025/885 (MiCA market abuse surveillance) expects: when MiCA Title VI
+applies at all (Art. 86), how each signal maps to MAR Annex I and Delegated Regulation 2016/522,
+every parameter and its rationale, what the app's evidence can fill in a STOR, and the gaps a
+regulated firm would still have to close.
+
 ## Are the numbers right?
 
 The track asks for correct numbers, so they are checked against the chain:

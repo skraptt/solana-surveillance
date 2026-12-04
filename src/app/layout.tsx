@@ -30,6 +30,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <a className="underline" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
             CoinGecko
           </a>
+          {" · "}
+          <a
+            className="underline"
+            href="https://github.com/skraptt/solana-surveillance/blob/main/docs/methodology.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Surveillance methodology (MiCA / MAR)
+          </a>
         </footer>
       </body>
     </html>
