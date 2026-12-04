@@ -11,7 +11,7 @@ import { uniformSizesSignal } from "@/lib/signals/uniformSizes";
 import { volumeLiquiditySignal } from "@/lib/signals/volumeLiquidity";
 import type { TraceCandidate } from "@/lib/solana/trace";
 
-import type { ScanData } from "./collect";
+import type { ScanData } from "./gather";
 
 const META: Record<SignalId, { title: string; annex: string[] }> = {
   "self-trading": { title: "Self-trading round trips", annex: ["A(c)", "A(d)"] },

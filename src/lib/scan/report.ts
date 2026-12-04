@@ -6,7 +6,7 @@ import type { OhlcvRow, Pool } from "@/lib/coingecko/types";
 import { normalizeTrades } from "@/lib/signals/trades";
 import type { AvailableSignal, Signal, Source } from "@/lib/signals/types";
 
-import type { ScanData } from "./collect";
+import type { ScanData } from "./gather";
 import { overallRisk, type Overall } from "./overall";
 import { buildMarketSignals, buildTradeSignals } from "./signals";
 

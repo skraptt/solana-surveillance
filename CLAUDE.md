@@ -144,6 +144,8 @@ npm (no pnpm on this machine; judges also get plain npm).
 - `npm test`: vitest (unit tests, no network)
 - `npm run typecheck`: `next typegen` then `tsc` (route types such as `RouteContext` come from typegen)
 - `npm run lint`, `npm run build`
+- `npm run calibrate -- [n]`: scans 12 established + n (default 18) screener tokens with the app's
+  pipeline (`src/lib/scan/gather.ts`) and writes `docs/calibration/` (~400 credits)
 - `npm run record-fixtures -- <label> <token-address> ...`: records real responses into
   `tests/fixtures/<label>/` (needs the key in `.env.local`, about 15 credits per token)
 

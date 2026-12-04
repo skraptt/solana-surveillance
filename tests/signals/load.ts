@@ -75,7 +75,7 @@ export function holdersInput(name: FixtureName) {
 }
 
 import type { CgResult } from "@/lib/coingecko/core";
-import type { ScanData } from "@/lib/scan/collect";
+import type { ScanData } from "@/lib/scan/gather";
 
 /** Rebuilds the ScanData the app would have collected, from the recorded responses. */
 export function scanData(name: FixtureName): ScanData {

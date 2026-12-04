@@ -170,6 +170,33 @@ summary:
   - CoinGecko attributes both legs of a multi-signer transaction to the first signer.
   - Holder snapshots can lag the chain on heavily traded tokens.
 
+### How often do the signals fire?
+
+`npm run calibrate` scans two cohorts with the app's own pipeline and writes
+[docs/calibration](docs/calibration/README.md): 12 established tokens chosen before the run, and the
+first 18 tokens the screener lists. The run of 2026-12-04 (30 tokens, 392 CoinGecko requests):
+
+| Signal | Established: raised | Long tail: raised |
+|---|---:|---:|
+| Self-trading | 2 of 12 | 10 of 18 |
+| Uniform sizes | 1 of 12 | 6 of 18 |
+| Volume / liquidity | 0 of 12 | 17 of 18 |
+| Pump | 0 of 12 | 11 of 18 |
+| Holders | **10 of 12** | 3 of 16 |
+| Overall Elevated or High | 2 of 12 | 15 of 18 |
+
+There is no ground truth, so these are raise rates, not false-positive rates. Two findings:
+
+- **The holder signal does not separate the cohorts.** It fires on 10 of 12 established tokens,
+  where treasury, vesting and exchange wallets hold most of the supply. It works as context, not
+  as a manipulation indicator, and carries the lowest weight (0.10) for that reason.
+- **Volume / liquidity fires on almost every screened token**, partly by construction: the screener
+  ranks by 24 h volume. Like the screener's turnover flag, it ranks tokens; it should not be read
+  on its own.
+
+The trading-pattern signals (self-trading, uniform sizes, pump) fire rarely on established
+tokens, and 2 of the 12 established tokens reach the overall Elevated level.
+
 Other rules the code follows:
 
 - Amounts and prices arrive as decimal strings and are parsed with `decimal.js`, never
@@ -255,6 +282,7 @@ npm run record-fixtures -- <label> <token-address>       # re-record real CoinGe
 npm run record-rpc-fixtures -- <label> <token-address>   # re-record the wallet trace
 npm run verify-accuracy -- <label> <token-address>       # on-chain accuracy report
 npm run record-megafilter -- [pages]                     # re-record the screener's megafilter pages
+npm run calibrate -- [long-tail count]                   # raise rates on 30 real tokens (~400 credits)
 ```
 
 To deploy on Vercel, import the repository and set `COINGECKO_API_KEY`; `SOLANA_RPC_URL` is
@@ -280,7 +308,9 @@ set an exact total. The `/rules` page shows the values in force.
 - **CoinGecko's trade feed attributes a trade to the transaction's first signer.** Wallets are
   addresses, not people.
 - **Holder data is in beta at CoinGecko**, covers at most 40 holders on Solana, and can lag the
-  chain.
+  chain. The holder signal fires on most established tokens (see the calibration run above).
+- **Thresholds are reasoned defaults, not fitted values.** The calibration run measures raise
+  rates on 30 tokens; there are no labelled cases to measure false positives against.
 - **Coverage on busy tokens is short.** A busy token's 1,500 most recent trades can span only a
   few minutes.
 - **Alerts and cases live in one browser.** There is no server-side retention, access control or

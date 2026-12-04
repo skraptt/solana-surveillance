@@ -12,7 +12,8 @@
     "record-fixtures": "tsx scripts/record-fixtures.mts",
     "record-rpc-fixtures": "tsx scripts/record-rpc-fixtures.mts",
     "verify-accuracy": "tsx scripts/verify-accuracy.mts",
-    "record-megafilter": "tsx scripts/record-megafilter.mts"
+    "record-megafilter": "tsx scripts/record-megafilter.mts",
+    "calibrate": "tsx scripts/calibrate.mts"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",

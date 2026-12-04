@@ -1,0 +1,1880 @@
+{
+  "source": "CoinGecko onchain API (https://www.coingecko.com/en/api)",
+  "startedAt": "2026-12-04T19:50:20.245Z",
+  "finishedAt": "2026-12-04T19:53:44.025Z",
+  "apiRequests": 392,
+  "cohorts": [
+    {
+      "id": "established",
+      "label": "Established",
+      "selection": "deep, widely held Solana tokens chosen before the run (see `scripts/calibrate.mts`)."
+    },
+    {
+      "id": "long-tail",
+      "label": "Long tail",
+      "selection": "the first 18 tokens the screener lists (CoinGecko megafilter, most traded in 24 h, FDV under $50M), excluding SOL, USDC, USDT and the established cohort."
+    }
+  ],
+  "tokens": [
+    {
+      "cohort": "established",
+      "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "scannedAt": "2026-12-04T19:50:21.145Z",
+      "fdvUsd": "1511958867.47775",
+      "volume24hUsd": "7236914.95633007",
+      "poolReserveUsd": "1487343.7252",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.10228525810731502,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 26 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.0235846578587238,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 26 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.234281683793329,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.09933314363532329,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.21550476289004364,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "Bonk",
+      "scannedAt": "2026-12-04T19:50:28.426Z",
+      "fdvUsd": "171616306.705575",
+      "volume24hUsd": "607830.889207688",
+      "poolReserveUsd": "190915.6994",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.09301883852531624,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 56 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.006804137640560558,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 56 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.045563898683224274,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.13449600262788314,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.5175625,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.13435896333914027,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "symbol": "$WIF",
+      "scannedAt": "2026-12-04T19:50:34.073Z",
+      "fdvUsd": "136280259.981695",
+      "volume24hUsd": "587028.172694375",
+      "poolReserveUsd": "3690937.443",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.054780745764376644,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 75 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.10570488701496364,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 75 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.08106803807432458,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.6281375,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.13572284638525456,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "symbol": "RAY",
+      "scannedAt": "2026-12-04T19:50:39.270Z",
+      "fdvUsd": "666747862.914849",
+      "volume24hUsd": "4892184.63411392",
+      "poolReserveUsd": "5339395.0017",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.04919321722376664,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 24 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.008134225342884329,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 24 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.13512257009563367,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.17567869015812634,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "symbol": "PYTH",
+      "scannedAt": "2026-12-04T19:50:44.982Z",
+      "fdvUsd": "428017297.451954",
+      "volume24hUsd": "541783.921120784",
+      "poolReserveUsd": "245770.2505",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.41641633645083037,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 67 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.04234293656355534,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 67 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.1115362960176855,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.17839466573988494,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.6418975,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.2768472966837331,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+      "symbol": "JTO",
+      "scannedAt": "2026-12-04T19:50:52.587Z",
+      "fdvUsd": "180888401.924266",
+      "volume24hUsd": "337598.215508051",
+      "poolReserveUsd": "534635.4855",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.007518998558235427,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 193 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.2085192815912588,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 193 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.15207955293556083,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.737115,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.1716063155816998,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+      "symbol": "ORCA",
+      "scannedAt": "2026-12-04T19:50:59.812Z",
+      "fdvUsd": "85373760.4073834",
+      "volume24hUsd": "617789.288103705",
+      "poolReserveUsd": "605530.1427",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.2069372406290361,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 109 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.12800447819999247,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 109 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.12147022754587046,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.24403628424554002,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+      "symbol": "W",
+      "scannedAt": "2026-12-04T19:51:08.732Z",
+      "fdvUsd": "79644844.3903644",
+      "volume24hUsd": "71502.8379015507",
+      "poolReserveUsd": "97714.3483",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.004356487553544523,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 253 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.022648656509690026,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 253 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.036808943637732884,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.3868575,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.06316744886548277,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "symbol": "POPCAT",
+      "scannedAt": "2026-12-04T19:51:14.926Z",
+      "fdvUsd": "26146230.0510618",
+      "volume24hUsd": "326631.45923497",
+      "poolReserveUsd": "2115151.466",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.2915631697706202,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 138 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.1360943956606234,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 138 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.12353600658043504,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.460295,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.20505206638479445,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+      "symbol": "RENDER",
+      "scannedAt": "2026-12-04T19:51:21.119Z",
+      "fdvUsd": "563349698.915972",
+      "volume24hUsd": "312459.248142569",
+      "poolReserveUsd": "251243.718",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.000549480069749743,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 169 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.05370184918086185,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 169 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.01885382989328673,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.658255,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.09723614171653008,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "symbol": "MEW",
+      "scannedAt": "2026-12-04T19:51:26.498Z",
+      "fdvUsd": "24318236.0316944",
+      "volume24hUsd": "195829.668598294",
+      "poolReserveUsd": "5596964.9456",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.09737578629209076,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 1029 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.0000766266348755845,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 1029 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.10731873484552477,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.18227398442169873,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "established",
+      "address": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
+      "symbol": "TNSR",
+      "scannedAt": "2026-12-04T19:51:33.363Z",
+      "fdvUsd": "12999917.4036306",
+      "volume24hUsd": "5533.1839292536",
+      "poolReserveUsd": "23929.3064",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.21796727983567193,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 951 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.2512886337318086,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 951 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.3755305126814075,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.3341140219437135,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "3cHV8ycpo5jYMMUF5S7Pq16DKCXd5etXC29YVbikUjFH",
+      "symbol": "ACR",
+      "scannedAt": "2026-12-04T19:51:39.633Z",
+      "fdvUsd": "207946.25806092",
+      "volume24hUsd": "32527122.6677895",
+      "poolReserveUsd": "180117.4012",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.9999917391263654,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.9999917391263654,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.500606242606075,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "59 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.01091,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.7515111802147015,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "HbSbUbF4hCMKEQUHgAi3TgyZrAqNZKqwaNNk2LVNb9gc",
+      "symbol": "WOLF",
+      "scannedAt": "2026-12-04T19:51:45.412Z",
+      "fdvUsd": "149705.280514304",
+      "volume24hUsd": "1800829.92029107",
+      "poolReserveUsd": "11095.2684",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.47651467775649975,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 7 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.02256151603438769,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 7 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "12 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 22 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.5281411210553539,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "Dg7vgLgKvtYcCbzkVZZxMKBqnusT9rzfdmrnQiFiTy6N",
+      "symbol": "QRL",
+      "scannedAt": "2026-12-04T19:51:51.333Z",
+      "fdvUsd": "115046.861577025",
+      "volume24hUsd": "20189443.9065456",
+      "poolReserveUsd": "190478.4092",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.9999684713169547,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.9999684713169547,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.028424527738803246,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "42 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "unavailable",
+          "score": null,
+          "threshold": null,
+          "triggered": false,
+          "reason": "CoinGecko returned no holder data for this token.",
+          "window": null
+        }
+      ],
+      "overall": {
+        "score": 0.7223889915350608,
+        "level": "high",
+        "counted": 4
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "D5fZQPVP9pY7TExz6BK77h2yvniURPQuEDY5JWVm2GHi",
+      "symbol": "MRV",
+      "scannedAt": "2026-12-04T19:51:57.546Z",
+      "fdvUsd": "375117.283504575",
+      "volume24hUsd": "18701057.168056",
+      "poolReserveUsd": "217362.9923",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.9999998233448331,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 45 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.006590579656458283,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 45 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.9677412971441661,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.35571433247109435,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "60 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.6588275,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.6059853612416407,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
+      "symbol": "QEPE",
+      "scannedAt": "2026-12-04T19:52:04.433Z",
+      "fdvUsd": "627767.560872544",
+      "volume24hUsd": "3929652.73721545",
+      "poolReserveUsd": "59169.7458",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.0031051115881990405,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.005720087765386867,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.9110168006247495,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "285 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.0423675,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.371215901405416,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh",
+      "symbol": "OPCAT",
+      "scannedAt": "2026-12-04T19:52:10.953Z",
+      "fdvUsd": "117874.645646393",
+      "volume24hUsd": "2233190.0337062",
+      "poolReserveUsd": "30562.6986",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.00980735584597783,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 231 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.03166783609995956,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 231 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.8971171513798333,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "271 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.1320475,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.38764809939308964,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "FnTHvrhifpF8n8QEannssKqG8r1eW9MFz4rxdpfNTTWW",
+      "symbol": "cooked",
+      "scannedAt": "2026-12-04T19:52:16.114Z",
+      "fdvUsd": "96932.3122984409",
+      "volume24hUsd": "10722141.4634691",
+      "poolReserveUsd": "158909.3616",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.9999888589519312,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.9999888589519312,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.9145660249483762,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "20 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 24 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.9893151825945127,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "9hqbTzRhLYysW4xGjx2fDJ4AtJavunYcpSdhktbP6qbV",
+      "symbol": "PUFF",
+      "scannedAt": "2026-12-04T19:52:22.350Z",
+      "fdvUsd": "21397.6522274177",
+      "volume24hUsd": "2038259.04448367",
+      "poolReserveUsd": "33361.5076",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.3475851936828091,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 11 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 11 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.8930050073308328,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "37 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.470245998942232,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "7zdxqZNyGeyQyy2PaQKnfti3mS9pjRmbUYqPWCaccbmk",
+      "symbol": "PASCAL",
+      "scannedAt": "2026-12-04T19:52:28.357Z",
+      "fdvUsd": "125997.52049193",
+      "volume24hUsd": "10112841.0420988",
+      "poolReserveUsd": "174036.803",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.9999999999995409,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.25614880676329477,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.8836061049593443,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "21 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.087715,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.7319430393878925,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
+      "symbol": "Jesus",
+      "scannedAt": "2026-12-04T19:52:35.216Z",
+      "fdvUsd": "881577.735396934",
+      "volume24hUsd": "5083417.11386112",
+      "poolReserveUsd": "83127.4078",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.08184363211040539,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 14 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.012103492499293066,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 14 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.7222675885074462,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.7634021074139064,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "158 5m candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.30897951529502654,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+      "symbol": "ANT",
+      "scannedAt": "2026-12-04T19:52:42.587Z",
+      "fdvUsd": "0.0",
+      "volume24hUsd": "59993648.2743676",
+      "poolReserveUsd": "3126686.6745",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.2296301897462951,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 16 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.09542112588495552,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 16 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.5394715148485341,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.29133961001150327,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.22991973725808895,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "AYcuapGC9x1mmKrWY2aSRiPtyseK4otP7JnLtqDLyUHF",
+      "symbol": "G0TF",
+      "scannedAt": "2026-12-04T19:52:50.285Z",
+      "fdvUsd": "101444.168036434",
+      "volume24hUsd": "6626109.2062425",
+      "poolReserveUsd": "131396.7324",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 13 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.1535170590837367,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 13 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.8597697232820078,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.005233957977082541,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "20 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.4500641534827223,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "5HSxYQdBwTvF16JczDbAn6aWLh4Ko1nQ78cncjLoHfUb",
+      "symbol": "PQM",
+      "scannedAt": "2026-12-04T19:52:56.432Z",
+      "fdvUsd": "134479.90723192",
+      "volume24hUsd": "6232805.36631482",
+      "poolReserveUsd": "212192.5117",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.9999999999993607,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 17 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.9999999999993607,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 17 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.7339767558648932,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "39 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "top 24 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.9667470944827921,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+      "symbol": "Pois",
+      "scannedAt": "2026-12-04T19:53:06.455Z",
+      "fdvUsd": "1887932.53723946",
+      "volume24hUsd": "4679429.82802381",
+      "poolReserveUsd": "183738.8163",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.014042903676572828,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 42 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.021117746754188396,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 42 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.5454014908682012,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.9747022575063667,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "153 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.118515,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.33501311065045625,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "symbol": "HYPE",
+      "scannedAt": "2026-12-04T19:53:13.872Z",
+      "fdvUsd": "39012623.1464343",
+      "volume24hUsd": "30700191.9827804",
+      "poolReserveUsd": "2631900.0243",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.09200081583394938,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 19 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.07845305828496912,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 19 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.3213930786720737,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.18434743317814395,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.08834543803903766,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.14076437625996582,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
+      "symbol": "QI",
+      "scannedAt": "2026-12-04T19:53:19.816Z",
+      "fdvUsd": "3412246.86623937",
+      "volume24hUsd": "2231953.39155832",
+      "poolReserveUsd": "130608.2135",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.12476658490953725,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 4 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.00004974778433217744,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 4 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.6238291585567406,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.15490818245338156,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "209 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.1276125,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.17165613842673064,
+        "level": "low",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "AwkjRLtSeoJ3mjdxATSpkG2z9oW4JP9L9dheqTp2pump",
+      "symbol": "Jordglob",
+      "scannedAt": "2026-12-04T19:53:25.444Z",
+      "fdvUsd": "34846.8707845095",
+      "volume24hUsd": "4179808.69033425",
+      "poolReserveUsd": "13742.7401",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.006447100704880799,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 191 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.04715285874333198,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 191 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "226 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.38585587998465004,
+        "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "He7DTMP8exAaky86cF4TCqzMxDptCnvWBCXo9UgZS866",
+      "symbol": "QRL",
+      "scannedAt": "2026-12-04T19:53:36.644Z",
+      "fdvUsd": "67979.6284083097",
+      "volume24hUsd": "8620116.27179481",
+      "poolReserveUsd": "118904.112",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.9301581249754555,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.06764487074895367,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "25 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "unavailable",
+          "score": null,
+          "threshold": null,
+          "triggered": false,
+          "reason": "CoinGecko returned no holder data for this token.",
+          "window": null
+        }
+      ],
+      "overall": {
+        "score": 0.7236354094961948,
+        "level": "high",
+        "counted": 4
+      }
+    }
+  ]
+}

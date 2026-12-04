@@ -281,6 +281,18 @@ two-stage surveillance funnel.
 - **Unit tests on real data.** Every signal has unit tests on recorded real responses and on
   synthetic edge cases, kept separate from recorded data.
 - **Accuracy checks against the chain** (§4).
+- **Population run** (`npm run calibrate`, results in [calibration/](calibration/README.md)).
+  On 2026-12-04, 12 established tokens and the first 18 screener tokens were scanned with the
+  app's pipeline (392 CoinGecko requests). Raise rates, established vs long tail:
+  self-trading 2/12 vs 10/18, uniform sizes 1/12 vs 6/18, volume/liquidity 0/12 vs 17/18,
+  pump 0/12 vs 11/18, holders **10/12** vs 3/16. Overall Elevated or High: 2/12 vs 15/18.
+  - The trading-pattern signals separate the cohorts; the holder signal does not. On established
+    tokens, unlabelled treasury, vesting and exchange wallets hold most of the supply, so the
+    concentration part is near full. The signal is kept as context at the lowest weight; a
+    revision would exclude known treasury and exchange wallets or score only the holder trend.
+  - Volume/liquidity is raised on 17 of 18 screener tokens, partly because the screener selects
+    by volume. It ranks; it does not establish suspicion on its own.
+  - No thresholds were changed after the run, so the figures describe the defaults in §12.
 
 **What does not exist yet, and would be required before relying on the thresholds:**
 
@@ -289,9 +301,8 @@ two-stage surveillance funnel.
    fitted values.
 2. **Above-the-line / below-the-line testing.** Lowering each threshold, sampling the extra alerts
    and checking whether they would have been worth analysing.
-3. **Population statistics.** The distribution of each score across the screener's universe, to see
-   how many tokens each threshold flags. A 2026-12-04 sample showed most hot new pools above 10×
-   turnover. That supports using turnover for ranking only, never on its own.
+3. **Population statistics at scale.** The 30-token run above is one snapshot. A firm would run
+   it on a schedule over its whole watch list and track each threshold's raise rate over time.
 
 Threshold changes are recorded in the parameter register (§12) with date and reason.
 
