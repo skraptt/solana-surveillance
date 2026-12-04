@@ -19,7 +19,7 @@ interface Fixture<T> {
   response: T;
 }
 
-export function fixture<T>(name: FixtureName, file: string): Fixture<T> {
+export function fixture<T>(name: FixtureName | "megafilter", file: string): Fixture<T> {
   return JSON.parse(readFileSync(join(__dirname, "..", "fixtures", name, `${file}.json`), "utf8"));
 }
 

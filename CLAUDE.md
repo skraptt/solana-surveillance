@@ -59,7 +59,7 @@ JSON:API envelope: `{ data, included?, meta? }`. Paging uses an opaque `meta.nex
 | Top traders | `/networks/solana/tokens/{addr}/top_traders` | Analyst+, beta | buy/sell counts and USD, realized pnl. Only tokens created after Sep 2023 |
 | Liquidity events | `/networks/solana/pools/{pool}/liquidity_events` | Analyst+ | Solana only, PumpSwap and Meteora DAMM v2 only, data from May 2026 |
 | Multi-token market data | `/networks/solana/tokens/multi/{a,b,...}` | all paid | ≤ 30 addresses, one credit. Unknown mints are simply absent (28 of 30 returned for a real wallet) |
-| Megafilter | `/pools/megafilter?networks=solana` | Analyst+ | 20 per page. The `no_honeypot` check is **not supported on Solana** |
+| Megafilter | `/pools/megafilter?networks=solana` | Analyst+ | 20 per page, paged with `page` (`meta`/`links` are null). The `no_honeypot` check is **not supported on Solana**. Without an FDV cap, SOL/USDC on prop AMMs (humidifi) shows absurd turnover: the screener sends `fdv_usd_max` |
 
 Our key is on the **Analyst plan or higher**, so all endpoints above are in use. A judge's key may be
 on a lower plan, so the client detects the plan (a 401/403 on an Analyst+ endpoint) and marks the

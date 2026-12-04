@@ -49,6 +49,10 @@ Other ways in:
   signature. It lists the tokens you hold, priced with CoinGecko, and each one can be scanned.
 - **Wallet address:** if you don't use Phantom, paste any wallet address in the field below the
   button.
+- **Screener:** `/screen` lists long-tail Solana pools from CoinGecko's megafilter (Analyst+). It
+  shows one row per token, with screening flags for turnover, trades per trader and 24h price
+  change. "Run full scans" scans the top three flagged tokens and puts their risk level in the
+  table.
 - **Raw JSON:** `/api/scan/<address>` returns the full report, and `/api/cluster/<address>`
   returns the wallet-link signal.
 
@@ -143,6 +147,7 @@ The app detects what the key's plan allows. A 401/403 on an endpoint marks the a
 | Token trades (all pools) | Analyst+ | Self-trading, repeated sizes, linked wallets. **Below Analyst the app falls back to the deepest pool's last 300 trades** and says so on the card. |
 | Top holders, holders chart | Analyst+ | Holder concentration and trend |
 | Top traders, liquidity events | Analyst+ | Sellers and liquidity removals in the run-up signal |
+| Pools megafilter | Analyst+ | The `/screen` page (2 calls, cached 5 minutes); below Analyst the page says it is unavailable |
 
 Credit use:
 
@@ -183,6 +188,7 @@ src/lib/coingecko/          transport + cache (core), typed endpoints, server-on
 src/lib/scan/               collection, report building, overall score, holdings
 src/lib/signals/            the six signal functions (pure)
 src/lib/solana/             JSON-RPC client, wallet tracing, holdings
+src/lib/screen/             megafilter screener (pure ranking + server collector)
 src/lib/verify/             on-chain cross-checks used by verify-accuracy
 tests/                      vitest, recorded fixtures, synthetic edge cases
 ```
@@ -197,6 +203,7 @@ npm run build
 npm run record-fixtures -- <label> <token-address>       # re-record real CoinGecko responses
 npm run record-rpc-fixtures -- <label> <token-address>   # re-record the wallet trace
 npm run verify-accuracy -- <label> <token-address>       # on-chain accuracy report
+npm run record-megafilter -- [pages]                     # re-record the screener's megafilter pages
 ```
 
 To deploy on Vercel, import the repository and set `COINGECKO_API_KEY`; `SOLANA_RPC_URL` is

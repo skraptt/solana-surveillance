@@ -6,7 +6,9 @@ import type { CgClient, CgResult } from "./core";
 import type {
   Envelope,
   HoldersChartAttributes,
+  IncludedToken,
   LiquidityEvent,
+  MegafilterPool,
   OhlcvAttributes,
   Pool,
   Resource,
@@ -160,4 +162,21 @@ export function getTopTraders(c: CgClient, token: string, sort: "realized_pnl_us
 /** Analyst+. Only PumpSwap and Meteora DAMM v2 pools; others return 400. */
 export function getLiquidityEvents(c: CgClient, pool: string) {
   return c.get<Envelope<LiquidityEvent[]>>(`${N}/pools/${enc(pool)}/liquidity_events`, { per_page: 50 }, { ttlSeconds: TTL_TRADES });
+}
+
+/** The screener's filter: long-tail Solana pools with real activity. Shown verbatim in the UI. */
+export const SCREEN_FILTER = {
+  networks: NETWORK,
+  include: "base_token,quote_token,dex",
+  fdv_usd_max: 50_000_000,
+  reserve_in_usd_min: 5_000,
+  reserve_in_usd_max: 1_000_000,
+  h24_volume_usd_min: 50_000,
+} as const;
+
+export type ScreenSort = "h24_volume_usd_desc" | "pool_created_at_desc";
+
+/** Analyst+: 20 pools per page, one credit per page. */
+export function getMegafilter(c: CgClient, sort: ScreenSort, page: number) {
+  return c.get<Envelope<MegafilterPool[], IncludedToken>>(`/pools/megafilter`, { ...SCREEN_FILTER, sort, page }, { ttlSeconds: TTL_SLOW });
 }

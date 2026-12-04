@@ -180,3 +180,19 @@ export type TokenInfo = Resource<"token", TokenInfoAttributes>;
 export type Pool = Resource<"pool", PoolAttributes>;
 export type Trade = Resource<"trade", TradeAttributes>;
 export type LiquidityEvent = Resource<"liquidity_event", LiquidityEventAttributes>;
+
+export interface MegafilterPoolAttributes {
+  address: string;
+  name: string;
+  pool_created_at: string | null;
+  base_token_price_usd: DecStr | null;
+  fdv_usd: DecStr | null;
+  market_cap_usd: DecStr | null;
+  reserve_in_usd: DecStr | null;
+  volume_usd: Windows<DecStr | null>;
+  price_change_percentage: Windows<DecStr | null>;
+  transactions: Windows<{ buys: number; sells: number; buyers: number; sellers: number }>;
+}
+
+export type MegafilterPool = Resource<"pool", MegafilterPoolAttributes>;
+export type IncludedToken = Resource<"token", { address: string; name: string; symbol: string; image_url: string | null }>;
