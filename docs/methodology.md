@@ -313,8 +313,10 @@ can supply and what only the reporting firm can.
 
 The `/reports` page builds this draft for any case, as a printable page and as JSON. Every field the
 evidence cannot fill is listed as "to be completed by the reporting entity" rather than guessed. Execution
-time, price and volume are given only where an evidence row is about that one transaction. For sampled
-transactions the draft points to the ledger.
+time, volume and implied price come from the same CoinGecko trades the signal was computed on. The
+trading signals keep every leg of each cited transaction on the scanned token, from all wallets, so a
+co-signer's leg is included. A transaction with no trade data, such as one found only by the wallet
+trace, is listed without a time or amount and points to the ledger.
 
 Section 4's "Account number(s) and wallet address(es)" field shows why signal 4 matters: linked
 wallet addresses are exactly what the template asks for.

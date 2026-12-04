@@ -6,7 +6,7 @@ import { useMemo } from "react";
 
 import { CASE_STATUS_LABEL, DECISION_LABEL } from "@/lib/alerts/cases";
 import { useAlerts } from "@/lib/alerts/store";
-import { formatTime, formatUsd, shortAddress, solscanAccount, solscanToken, solscanTx } from "@/lib/format";
+import { formatNumber, formatTime, formatUsd, shortAddress, solscanAccount, solscanToken, solscanTx } from "@/lib/format";
 import { buildStorDraft, type StorDraft } from "@/lib/report/stor";
 
 function ToComplete({ items }: { items: string[] }) {
@@ -107,6 +107,7 @@ function Draft({ d }: { d: StorDraft }) {
               <th className="py-1 pr-2 font-medium">Wallet</th>
               <th className="py-1 pr-2 font-medium">Time (UTC)</th>
               <th className="py-1 pr-2 text-right font-medium">USD</th>
+              <th className="py-1 pr-2 font-medium">Legs on the token (side, amount, USD, implied price)</th>
               <th className="py-1 font-medium">Cited by</th>
             </tr>
           </thead>
@@ -121,6 +122,17 @@ function Draft({ d }: { d: StorDraft }) {
                 <td className="py-1 pr-2 font-mono">{t.wallet ? shortAddress(t.wallet) : "—"}</td>
                 <td className="py-1 pr-2 font-mono">{t.time ? formatTime(t.time) : "see ledger"}</td>
                 <td className="py-1 pr-2 text-right font-mono">{t.usd ? formatUsd(t.usd) : "see ledger"}</td>
+                <td className="py-1 pr-2 font-mono">
+                  {t.legs.length === 0
+                    ? "—"
+                    : t.legs.map((l, i) => (
+                        <span key={i} className="block whitespace-nowrap">
+                          {l.side} {formatNumber(l.tokenAmount, { sig: 6, trim: true })} · {formatUsd(l.usd)}
+                          {l.priceUsd ? ` @ ${formatUsd(l.priceUsd)}` : ""}
+                          {l.wallet !== t.wallet ? ` · ${shortAddress(l.wallet)}` : ""}
+                        </span>
+                      ))}
+                </td>
                 <td className="py-1">{t.signals.join("; ")}</td>
               </tr>
             ))}

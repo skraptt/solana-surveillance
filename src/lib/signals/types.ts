@@ -90,6 +90,28 @@ export interface AvailableSignal extends SignalBase {
   dataWindow: DataWindow;
   /** Only the wallet-link signal sets this. */
   graph?: WalletGraph;
+  /** Per-transaction detail for the transactions cited in the evidence, from the same trade data. */
+  transactions?: TxRecord[];
+}
+
+/** One leg of a transaction on the scanned token, as CoinGecko reported it. */
+export interface TxLeg {
+  side: "buy" | "sell";
+  wallet: string;
+  /** Scanned-token amount, decimal string. */
+  tokenAmount: string;
+  /** USD value, decimal string. */
+  usd: string;
+  /** usd / tokenAmount, decimal string; null when the token amount is zero. */
+  priceUsd: string | null;
+  pool: string | null;
+}
+
+export interface TxRecord {
+  hash: string;
+  /** Block time, ISO. */
+  time: string;
+  legs: TxLeg[];
 }
 
 export interface UnavailableSignal extends SignalBase {

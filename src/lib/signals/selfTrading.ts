@@ -4,7 +4,7 @@
 import Decimal from "decimal.js";
 
 import type { Trade } from "@/lib/coingecko/types";
-import { groupByWallet, normalizeTrades, share, sumUsd, tradeWindow, type NormTrade, POOL_SCOPE_LIMITATION, type TradeScope } from "./trades";
+import { groupByWallet, normalizeTrades, share, sumUsd, tradeWindow, txRecords, type NormTrade, POOL_SCOPE_LIMITATION, type TradeScope } from "./trades";
 import type { AvailableSignal, Source } from "./types";
 
 export const SELF_TRADING = {
@@ -212,6 +212,7 @@ export function selfTradingSignal(input: SelfTradingInput): AvailableSignal {
       volumeSharePct: totalUsd.isZero() ? "0" : s.buyUsd.plus(s.sellUsd).div(totalUsd).times(100).toFixed(2),
       sampleTxs: s.sampleTxs,
     })),
+    transactions: txRecords(trades, flagged.slice(0, SELF_TRADING.maxEvidenceRows).flatMap((s) => s.sampleTxs)),
     dataWindow: tradeWindow(trades, input.truncated, input.scope),
     sources: input.sources,
     limitations,

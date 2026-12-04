@@ -7,7 +7,7 @@
 import Decimal from "decimal.js";
 
 import type { Trade } from "@/lib/coingecko/types";
-import { groupByWallet, normalizeTrades, quoteSymbol, share, sumUsd, tradeWindow, type NormTrade, POOL_SCOPE_LIMITATION, type TradeScope } from "./trades";
+import { groupByWallet, normalizeTrades, quoteSymbol, share, sumUsd, tradeWindow, txRecords, type NormTrade, POOL_SCOPE_LIMITATION, type TradeScope } from "./trades";
 import type { AvailableSignal, Source } from "./types";
 
 export const UNIFORM_SIZES = {
@@ -107,6 +107,23 @@ export function uniformSizesSignal(input: UniformSizesInput): AvailableSignal {
   if (input.truncated) limitations.push("Only the most recent trades were fetched; older activity in the 24h window is not included.");
   if (input.scope === "pool") limitations.push(POOL_SCOPE_LIMITATION);
 
+  const evidence = flagged.slice(0, UNIFORM_SIZES.maxEvidenceRows).map((w) => ({
+    wallet: w.wallet,
+    trades: w.cluster.total,
+    quote: quoteSymbol(w.quote),
+    size: w.cluster.center.toSignificantDigits(6).toString(),
+    clusterSharePct: (w.cluster.share * 100).toFixed(1),
+    sameSizeWallets: sameSizeWallets(w),
+    volumeSharePct: totalUsd.isZero() ? "0" : sumUsd(w.all).div(totalUsd).times(100).toFixed(2),
+    sampleTxs: [
+      ...new Set(
+        w.trades
+          .filter((t) => t.quoteAmount.minus(w.cluster.center).abs().lte(w.cluster.center.times(UNIFORM_SIZES.tolerance)))
+          .map((t) => t.tx),
+      ),
+    ].slice(0, UNIFORM_SIZES.maxSampleTxs),
+  }));
+
   return {
     id: "uniform-sizes",
     title: "Repeated near-identical trade sizes",
@@ -138,22 +155,8 @@ export function uniformSizesSignal(input: UniformSizesInput): AvailableSignal {
       { key: "volumeSharePct", label: "Share of volume", unit: "pct" },
       { key: "sampleTxs", label: "Sample transactions", unit: "txs" },
     ],
-    evidence: flagged.slice(0, UNIFORM_SIZES.maxEvidenceRows).map((w) => ({
-      wallet: w.wallet,
-      trades: w.cluster.total,
-      quote: quoteSymbol(w.quote),
-      size: w.cluster.center.toSignificantDigits(6).toString(),
-      clusterSharePct: (w.cluster.share * 100).toFixed(1),
-      sameSizeWallets: sameSizeWallets(w),
-      volumeSharePct: totalUsd.isZero() ? "0" : sumUsd(w.all).div(totalUsd).times(100).toFixed(2),
-      sampleTxs: [
-        ...new Set(
-          w.trades
-            .filter((t) => t.quoteAmount.minus(w.cluster.center).abs().lte(w.cluster.center.times(UNIFORM_SIZES.tolerance)))
-            .map((t) => t.tx),
-        ),
-      ].slice(0, UNIFORM_SIZES.maxSampleTxs),
-    })),
+    evidence,
+    transactions: txRecords(trades, evidence.flatMap((r) => r.sampleTxs)),
     dataWindow: tradeWindow(trades, input.truncated, input.scope),
     sources: input.sources,
     limitations,

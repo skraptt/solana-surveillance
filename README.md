@@ -221,8 +221,8 @@ Credit use:
   scan is not counted twice. Newer data updates an open alert, and a signal raised again after
   its alert was closed opens a new alert. Alerts in a case follow the case.
 - **STOR draft.** `src/lib/report/stor.ts` builds the draft only from a case's stored evidence. It
-  gives a transaction's time and amount only where an evidence row is about that one
-  transaction, and it leaves top holders out of the suspected wallets.
+  takes each cited transaction's time, legs, amounts and implied price from the trades the
+  signal was computed on, never from a guess. It leaves top holders out of the suspected wallets.
 - **UI:**
   - Next.js 16 (App Router, Cache Components), React 19, Tailwind 4.
   - Price chart: lightweight-charts. Orange markers show the flagged wallets' trades.

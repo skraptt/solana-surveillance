@@ -1,3 +1,4 @@
+import Decimal from "decimal.js";
 import { describe, expect, it } from "vitest";
 
 import { closeCase, openCase } from "@/lib/alerts/cases";
@@ -6,7 +7,7 @@ import { buildStorDraft } from "@/lib/report/stor";
 import { buildTradeSignals } from "@/lib/scan/signals";
 import type { AvailableSignal } from "@/lib/signals/types";
 
-import { scanData } from "../signals/load";
+import { scanData, tradesInput } from "../signals/load";
 
 // A case built from QTC's recorded scan: every value in the draft must trace back to it.
 const signals = buildTradeSignals(scanData("suspicious-qtc"));
@@ -34,11 +35,23 @@ describe("STOR draft from a case", () => {
     for (const w of draft.section4.walletAddresses) expect(evidenceText).toContain(w.address);
   });
 
-  it("does not invent a time or amount for sampled transactions", () => {
-    const sampled = new Set(raised.filter((s) => s.id === "self-trading" || s.id === "uniform-sizes").flatMap((s) => s.evidence.flatMap((r) => (Array.isArray(r.sampleTxs) ? r.sampleTxs : []))));
-    const pumpTxs = new Set(raised.filter((s) => s.id === "pump").flatMap((s) => s.evidence.map((r) => r.tx)));
-    for (const t of draft.section2.transactions) {
-      if (sampled.has(t.hash) && !pumpTxs.has(t.hash)) expect([t.time, t.usd]).toEqual([null, null]);
+  it("fills time, amount and legs from the recorded trades, and nothing else", () => {
+    const raw = tradesInput("suspicious-qtc").trades;
+    const withLegs = draft.section2.transactions.filter((t) => t.legs.length > 0);
+    expect(withLegs.length).toBeGreaterThan(draft.section2.transactions.length / 2);
+    for (const t of withLegs) {
+      const rawLegs = raw.filter((r) => r.attributes.tx_hash === t.hash);
+      expect(rawLegs).toHaveLength(t.legs.length);
+      const earliest = Math.min(...rawLegs.map((r) => Date.parse(r.attributes.block_timestamp)));
+      expect(Date.parse(t.time!)).toBe(earliest);
+      const sum = t.legs.reduce((a, l) => a.plus(l.usd), new Decimal(0));
+      expect(t.usd).toBe(sum.toFixed(2));
+      for (const l of t.legs) expect(rawLegs.some((r) => new Decimal(r.attributes.volume_in_usd).toFixed(2) === l.usd)).toBe(true);
+    }
+    // Transactions without trade data (e.g. only from the wallet trace) stay without a time or amount.
+    for (const t of draft.section2.transactions.filter((x) => x.legs.length === 0)) {
+      const fromRow = raised.some((s) => s.evidence.some((r) => r.tx === t.hash && (r.time || r.usd)));
+      if (!fromRow) expect([t.time, t.usd]).toEqual([null, null]);
     }
   });
 

@@ -1,7 +1,7 @@
 import Decimal from "decimal.js";
 
 import type { Trade } from "@/lib/coingecko/types";
-import type { DataWindow } from "./types";
+import type { DataWindow, TxRecord } from "./types";
 
 Decimal.set({ precision: 40 });
 
@@ -78,6 +78,28 @@ export function tradeWindow(trades: NormTrade[], truncated: boolean, scope: Trad
     records: trades.length,
     truncated,
   };
+}
+
+/**
+ * Per-transaction detail for the given hashes, from every trade in the window (all legs, all
+ * wallets), so a co-signer's leg in the same transaction is included. Unknown hashes are skipped.
+ */
+export function txRecords(trades: NormTrade[], hashes: Iterable<string>): TxRecord[] {
+  const wanted = new Set(hashes);
+  const byTx = new Map<string, NormTrade[]>();
+  for (const t of trades) if (wanted.has(t.tx)) byTx.set(t.tx, [...(byTx.get(t.tx) ?? []), t]);
+  return [...byTx.entries()].map(([hash, legs]) => ({
+    hash,
+    time: new Date(Math.min(...legs.map((l) => l.ts))).toISOString(),
+    legs: legs.map((l) => ({
+      side: l.side,
+      wallet: l.wallet,
+      tokenAmount: l.tokenAmount.toString(),
+      usd: l.usd.toFixed(2),
+      priceUsd: l.tokenAmount.isZero() ? null : l.usd.div(l.tokenAmount).toSignificantDigits(6).toString(),
+      pool: l.pool,
+    })),
+  }));
 }
 
 export function groupByWallet(trades: NormTrade[]): Map<string, NormTrade[]> {
