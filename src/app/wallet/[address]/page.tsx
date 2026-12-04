@@ -153,8 +153,8 @@ export default function WalletPage({ params }: PageProps<"/wallet/[address]">) {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
       <nav className="text-sm">
-        <Link href="/" className="text-zinc-500 hover:underline">
-          ← Home
+        <Link href="/wallet" className="text-zinc-500 hover:underline">
+          ← Check another wallet
         </Link>
       </nav>
       <Suspense

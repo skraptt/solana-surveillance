@@ -1,32 +1,46 @@
 import Link from "next/link";
 
-import { ConnectPhantom } from "@/components/ConnectPhantom";
 import { ScanForm } from "@/components/ScanForm";
 
-export default function Home() {
+const START = [
+  { href: "/screen", title: "Screener", body: "Rank long-tail Solana pools by turnover, trades per trader and run-up, then run full scans on the flagged ones." },
+  { href: "/token", title: "Tokens", body: "Scan one token or pool: six risk signals, each with wallets, transactions and amounts you can check on Solscan." },
+  { href: "/wallet", title: "Wallets", body: "Connect Phantom (public key only) or paste a wallet to list its tokens and scan them." },
+];
+
+export default function Overview() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-8 px-6 py-24">
-      <div className="flex flex-col gap-3">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6">
+      <header className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">Long-tail Solana market surveillance</h1>
-        <p className="text-zinc-600 dark:text-zinc-400">
-          Paste a Solana token or pool address. You get risk signals for wash trading and pump-and-dump patterns, modelled on the
-          indicators in MAR Annex I, each with the on-chain evidence behind it. Signals are indicators, not findings of manipulation.
+        <p className="max-w-3xl text-zinc-600 dark:text-zinc-400">
+          Risk signals for wash trading and pump-and-dump patterns in long-tail Solana tokens, modelled on the indicators in MAR Annex I and
+          built from CoinGecko onchain data and the Solana ledger. Signals are indicators for further analysis, not findings of manipulation.
         </p>
-      </div>
-      {/* Example: an established token, as a reference point. */}
-      <ScanForm examples={[{ label: "JUP (Jupiter)", address: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" }]} />
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        No address in mind?{" "}
-        <Link href="/screen" className="font-semibold underline">
-          Screen long-tail Solana pools
-        </Link>{" "}
-        and pick the ones worth a full scan.
+      </header>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-sm font-semibold">Quick scan</h2>
+        <ScanForm examples={[{ label: "JUP (Jupiter)", address: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" }]} />
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-3">
+        {START.map((s) => (
+          <Link key={s.href} href={s.href} className="flex flex-col gap-1.5 rounded-xl border border-zinc-200 p-4 hover:border-teal-600 dark:border-zinc-800">
+            <span className="font-semibold">{s.title} →</span>
+            <span className="text-sm text-zinc-600 dark:text-zinc-400">{s.body}</span>
+          </Link>
+        ))}
+      </section>
+
+      <p className="max-w-3xl text-xs text-zinc-500">
+        Most of these tokens are crypto-assets, not MAR financial instruments; MiCA&apos;s market abuse rules (Title VI) cover only crypto-assets
+        admitted to trading. Annex I is used as an indicator framework. See the{" "}
+        <a className="underline" href="https://github.com/skraptt/solana-surveillance/blob/main/docs/methodology.md" target="_blank" rel="noopener noreferrer">
+          surveillance methodology
+        </a>
+        .
       </p>
-      <div className="flex flex-col gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-        <h2 className="text-sm font-semibold">Or check the tokens in a wallet</h2>
-        <ConnectPhantom />
-        <ScanForm basePath="/wallet" placeholder="Solana wallet address" button="List tokens" hint="Paste a Solana wallet address (base58, 32 to 44 characters)." />
-      </div>
     </main>
   );
 }
