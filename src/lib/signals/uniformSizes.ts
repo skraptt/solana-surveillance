@@ -100,6 +100,7 @@ export function uniformSizesSignal(input: UniformSizesInput): AvailableSignal {
     "Trading bots and DCA tools also use fixed sizes for ordinary purposes.",
     `Only wallets with at least ${UNIFORM_SIZES.minTrades} trades in the window are assessed.`,
     "Sizes are compared in the quote token; a wallet trading in several quote tokens is assessed on the one it used most.",
+    "Trades are grouped by the transaction's first signer as CoinGecko reports it; in multi-signer transactions a leg can belong to a co-signer.",
   ];
   if (input.truncated) limitations.push("Only the most recent trades were fetched; older activity in the 24h window is not included.");
 

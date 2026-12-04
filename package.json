@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "record-fixtures": "tsx scripts/record-fixtures.mts",
-    "record-rpc-fixtures": "tsx scripts/record-rpc-fixtures.mts"
+    "record-rpc-fixtures": "tsx scripts/record-rpc-fixtures.mts",
+    "verify-accuracy": "tsx scripts/verify-accuracy.mts"
   },
   "dependencies": {
     "decimal.js": "^10.6.0",

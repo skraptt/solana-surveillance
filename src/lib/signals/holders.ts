@@ -71,6 +71,7 @@ export function holdersSignal(input: HoldersInput): AvailableSignal | Unavailabl
       "Team, treasury, vesting and exchange wallets are often unlabeled; a large holder is not necessarily one person or a seller.",
       "Accounts CoinGecko labels as liquidity pools are excluded, since they hold liquidity, not a position.",
       "Holder data is in beta at CoinGecko and covers at most the top 40 holders on Solana.",
+      "CoinGecko's holder balances are a snapshot that can lag the chain on actively traded tokens: on 2026-12-04, 7 of MARS's top-10 balances differed from on-chain balances read minutes later, while wallets that had not traded matched exactly (docs/accuracy).",
     ],
   };
 

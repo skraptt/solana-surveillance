@@ -74,6 +74,11 @@ Gotchas:
   the pool liquidity for 50/50 AMMs). "Liquidity" in the UI and in signal 2 = pools' `reserve_in_usd`.
 - One Solana tx can hold a buy and a sell: same pool means an atomic round trip, different pools
   means aggregator routing.
+- Trades are attributed to `tx_from_address` (first signer). In multi-signer txs a leg can move
+  through a co-signer's account (QTC: 10 of 11 sampled pairs, 2026-12-04). Multi-hop routes move the
+  token only between pool vaults. `npm run verify-accuracy` checks this on-chain (docs/accuracy/).
+- Top-holder amounts can lag the chain on actively traded tokens even when `last_updated_at` is fresh
+  (MARS: 7 of 10 off, identical amounts across runs 3 min apart, 2026-12-04).
 - Trade fields: `tx_from_address`, `kind` (buy/sell), `volume_in_usd`, `from/to_token_amount`,
   `block_timestamp`, `tx_hash`, `is_anomalous`. **Trades flagged anomalous are excluded by
   default.** Surveillance must request `include_anomalous=true` and show the flag.

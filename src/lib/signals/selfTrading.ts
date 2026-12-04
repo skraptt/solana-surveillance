@@ -156,13 +156,14 @@ export function selfTradingSignal(input: SelfTradingInput): AvailableSignal {
       : flagged.length === 0
         ? "No wallet in the window bought and sold back to a near-flat position repeatedly."
         : triggered
-          ? `${flagged.length} wallet${flagged.length > 1 ? "s" : ""} repeatedly bought and sold back to a near-flat position, accounting for ${pct}% of USD volume${atomic > 0 ? `, including ${atomic} buy-and-sell pairs inside a single transaction` : ""}. This pattern is consistent with volume that involves no change in beneficial ownership.`
+          ? `${flagged.length} wallet${flagged.length > 1 ? "s" : ""} repeatedly bought and sold back to a near-flat position, accounting for ${pct}% of USD volume${atomic > 0 ? `, including ${atomic} buy-and-sell pairs inside a single transaction, whose legs can come from different co-signing wallets` : ""}. This pattern is consistent with volume that involves no change in beneficial ownership.`
           : `${flagged.length} wallet${flagged.length > 1 ? "s" : ""} bought and sold back to a near-flat position, but only ${pct}% of USD volume, below the ${SELF_TRADING.threshold * 100}% level this signal looks for.`;
 
   const limitations = [
     "One wallet is one signer address. The data cannot show who controls a wallet, or whether separate wallets share an owner (see the wallet cluster signal).",
     "Market makers and arbitrage bots also buy and sell repeatedly; a flat position alone does not show intent.",
     "Same-transaction trades through two different pools are treated as routing and not counted.",
+    "CoinGecko attributes every trade to the transaction's first signer (tx_from_address). When several wallets sign one transaction, a leg can move through a co-signer's account instead: on-chain checks of QTC on 2026-12-04 found the sell leg of 10 of 11 sampled same-transaction pairs in a co-signer's account (see Linked wallets and docs/accuracy).",
   ];
   if (input.truncated) limitations.push("Only the most recent trades were fetched; older activity in the 24h window is not included.");
   if (skipped > 0) limitations.push(`${skipped} trades did not involve the token directly and were skipped.`);
