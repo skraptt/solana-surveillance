@@ -3,32 +3,51 @@
 Recorded on the live site, https://solana-surveillance.vercel.app. Live data changes, so read the
 numbers off the screen instead of from this script.
 
+The story: **risk signal → alert → case → STOR draft**. A long-tail token is scanned, the raised
+signals become alerts, an analyst investigates them in a case and records a decision, and the app
+drafts the report in the shape of the EU template.
+
 ## Before recording
 
-1. Open QTC (`/token/BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr`) once and wait for
-   "Linked wallets" to finish. This warms the server cache, so in the recording the card loads
-   in seconds instead of ~30 s.
-2. Do the same for JUP (`/token/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`).
-3. Have Phantom installed with a wallet that holds a few tokens, or keep a wallet address to paste.
-4. Open `docs/accuracy/README.md` on GitHub in a second tab.
-5. Use a browser window about 1280 px wide, zoomed to 110%, so the cards are readable.
+1. **Clean state.** In the recording browser, open `/alerts` and click "Clear alerts and cases",
+   so the queue starts empty.
+2. **Warm the cache.** Open QTC (`/token/BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr`) and wait
+   for "Linked wallets" to finish, so in the recording the card loads in seconds instead of
+   ~30 s. Then clear the queue again: the warm-up scan has already filled it.
+3. **Keep the page open.** In the recording, stay on the QTC page until "Linked wallets" has
+   loaded. That alert is added only once tracing finishes.
+4. **Prepare text to paste.** Writing on camera is slow, so have these ready:
+   - Note: "8 flagged wallets co-sign each other's trades; one buys and its co-signer sells in
+     the same transaction."
+   - Reasoning: "Repeated round trips between co-signing wallets, 100% of volume in the window,
+     no change in beneficial ownership."
+5. **Second tab.** Open `docs/methodology.md` on GitHub, scrolled to §3 (the 2025/885 table).
+6. **Window size.** Use a browser window about 1280 px wide, zoomed to 110%, so the cards are
+   readable.
 
 ## Script
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00–0:15 | Home page | "Long-tail Solana tokens are where wash trading and pump-and-dumps happen, and where nobody runs surveillance. This app applies the market-manipulation indicators of EU MAR Annex I to any Solana token, using CoinGecko's onchain API." |
-| 0:15–0:30 | Paste the QTC address, Scan | "I paste a token address. The server pulls CoinGecko trades, candles, holders, top traders and liquidity events. The API key stays on the server." |
-| 0:30–0:55 | QTC header: "High risk signals", score, facts row | "The headline is a weighted score of six signals. Each one is an indicator, never a verdict. Annex I itself says these do not in themselves constitute manipulation." Point at deepest pool liquidity "< $0.01" and the GT Score. |
-| 0:55–1:25 | Self-trading card: open the evidence table, click one transaction to Solscan | "Eight wallets bought and sold back to a flat position again and again. Every row is a wallet with amounts, and every transaction opens on Solscan. Each card also lists what the data cannot show." Point at "What this cannot show". |
-| 1:25–1:55 | Linked wallets card: graph, hover a node | "Then we go to the chain itself. Over Solana RPC we read who signed these trades. These wallets co-sign each other's transactions, which needs both private keys. Our on-chain check found that in most of these pairs one wallet buys and its co-signer sells, inside one transaction." |
-| 1:55–2:15 | Run-up card and holders card | "Pump-and-dump side: the price run-up and reversal, liquidity removed by the developer address, and holder concentration with a falling holder count." |
-| 2:15–2:30 | Back, scan JUP | "The same scan on Jupiter, an established token, for contrast: low risk, one signal raised, and the card explains why." |
-| 2:30–2:45 | Home, Connect Phantom → holdings table → Scan on a row | "Or connect Phantom. The app asks only for your public address, never a signature, then lists what you hold, priced by CoinGecko, so you can scan your own bags." |
-| 2:45–3:00 | GitHub tab, docs/accuracy | "Numbers have to be right, so we check CoinGecko against the chain: supply, holder balances and sampled trades. All sampled trades were confirmed on-chain. Two limitations surfaced, and both are written on the cards. Data: CoinGecko." |
+| 0:00–0:15 | Overview, sidebar | "Long-tail Solana tokens are where wash trading and pump-and-dumps happen, and where nobody runs surveillance. This is a surveillance workbench for them, built on CoinGecko's onchain API and the Solana chain." |
+| 0:15–0:30 | Paste the QTC address in the top search bar | "Search takes any token, pool, wallet or transaction. The server pulls CoinGecko trades, candles, holders and traders; the API key never leaves the server." |
+| 0:30–0:50 | QTC header: score, "High risk signals" | "Six signals modelled on MAR Annex I indicators, combined into a weighted score. Each is an indicator, never a verdict." |
+| 0:50–1:10 | Self-trading card: evidence table, click one transaction to Solscan, point at "What this cannot show" | "Eight wallets bought and sold back to a flat position again and again. Every row is a wallet and every transaction opens on Solscan. Each card says what the data cannot show." |
+| 1:10–1:25 | Linked wallets card: graph | "From the chain itself: these wallets co-sign each other's transactions, which needs both private keys." |
+| 1:25–1:40 | Sidebar Alerts badge → queue → click Self-trading | "Every raised signal became an alert. The queue is what an analyst works from: severity, status, filters, and the evidence snapshot behind each alert." |
+| 1:40–2:10 | Select all → Open case → assignee, paste the note → Close with decision → "STOR to be submitted", paste the reasoning | "The analyst opens a case, records what was checked and decides. A decision always needs its reasoning: Delegated Regulation 2025/885 asks firms to keep the reasons for reporting or not reporting." |
+| 2:10–2:35 | "STOR draft →": scroll the six sections, point at a "to be completed" box | "From the case, a draft in the six sections of the EU STOR template: ledger, transaction hashes, wallets, indicators, reasoning. What only a regulated firm knows, like its LEI or the person's identity, is marked to be completed, never guessed." |
+| 2:35–2:45 | Rules page | "Every threshold on one page, read straight from the code." |
+| 2:45–3:00 | GitHub tab: methodology §3 | "The methodology maps the app against MiCA and 2025/885, including the gaps a regulated firm would still close. And the numbers are checked against the chain. Data: CoinGecko." |
+
+If there is time left over, show Phantom on the Wallets page ("public address only, never a
+signature") or the screener's one-click scans.
 
 ## Wording to keep
 
 - Say "risk signal", "indicator" and "pattern consistent with".
 - Never say "detected", "scam", "rug" or "wash trader" about a token or wallet.
+- Say "STOR **draft**". The app submits nothing. The firm reports to its competent authority.
+- Say "MiCA applies to crypto-assets admitted to trading". Do not claim that every token is in
+  scope.
 - Name CoinGecko as the data source at least once on camera. "Data: CoinGecko" is on every card.

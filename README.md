@@ -6,6 +6,11 @@ connect Phantom to pick a token you hold. You get six signals modelled on the ma
 indicators in **MAR Annex I**. Each signal comes with the raw evidence behind it, and every row of
 that evidence opens on Solscan.
 
+Raised signals then go through a surveillance workflow: **alert → case → STOR draft**. The workflow
+follows MiCA Art. 92 and Delegated Regulation (EU) 2025/885. An analyst reviews each alert, groups
+related alerts into a case, and records a decision with its reasoning. From the case the app builds a
+draft suspicious transaction and order report (STOR) in the shape of the regulation's template.
+
 **Live:** https://solana-surveillance.vercel.app · Data: [CoinGecko](https://www.coingecko.com/en/api)
 
 > Signals are indicators, not findings. MAR Annex I says its indicators "shall not necessarily be
@@ -42,17 +47,40 @@ Open http://localhost:3000 and scan:
 
 Live data changes, so your numbers will differ from the ones quoted in this README.
 
+Then follow the surveillance workflow on QTC:
+
+1. **Alerts:** the sidebar's Alerts badge counts the new alerts. Open the queue to see each raised
+   signal with its severity, then click an alert to see its summary, evidence and history. You
+   can start a review, monitor it, or close it. Closing requires a reason.
+2. **Cases:** select alerts and choose "Open case". In the case, set an assignee, add analysis
+   notes, escalate it, and close it with a decision ("STOR to be submitted" or "No STOR"). The
+   decision needs its reasoning.
+3. **Reports:** "STOR draft →" opens the case's draft in the six sections of the 2025/885
+   template. Print it or download it as JSON. Fields only a reporting firm can supply, such as
+   its LEI, the token's DTI or a person's identity, are marked "to be completed".
+4. **Rules:** shows every threshold and weight, read from the signal code.
+
+Alerts and cases are stored only in your browser (localStorage). Nothing is sent to a server, and
+"Clear alerts and cases" at the bottom of the queue resets them.
+
 Other ways in:
 
+- **Global search:** the search bar at the top takes any address or transaction signature. One
+  `getAccountInfo` call decides where it goes:
+  - token mint → token scan
+  - pool → token scan
+  - token account → the token scan of its mint
+  - wallet → holdings page
+  - signature → Solscan
 - **Pool address:** paste a pool address and the app resolves it to the pool's base token.
-- **Phantom:** "Connect Phantom" on the home page asks for your public address only, never a
+- **Phantom:** "Connect Phantom" on the Wallets page asks for your public address only, never a
   signature. It lists the tokens you hold, priced with CoinGecko, and each one can be scanned.
 - **Wallet address:** if you don't use Phantom, paste any wallet address in the field below the
   button.
 - **Screener:** `/screen` lists long-tail Solana pools from CoinGecko's megafilter (Analyst+). It
   shows one row per token, with screening flags for turnover, trades per trader and 24h price
   change. "Run full scans" scans the top three flagged tokens and puts their risk level in the
-  table.
+  table. Their raised signals go to the alert queue too.
 - **Raw JSON:** `/api/scan/<address>` returns the full report, and `/api/cluster/<address>`
   returns the wallet-link signal.
 
@@ -106,8 +134,13 @@ order-book or benchmark data that AMM pools do not have. The app says so instead
 **Methodology.** [docs/methodology.md](docs/methodology.md) documents the system the way Commission
 Delegated Regulation (EU) 2025/885 (MiCA market abuse surveillance) expects: when MiCA Title VI
 applies at all (Art. 86), how each signal maps to MAR Annex I and Delegated Regulation 2016/522,
-every parameter and its rationale, what the app's evidence can fill in a STOR, and the gaps a
-regulated firm would still have to close.
+every parameter and its rationale, the alert-to-STOR workflow, what the app's evidence can fill in
+a STOR, and the gaps a regulated firm would still have to close.
+
+**Scope note.** MiCA's market abuse title applies only to crypto-assets admitted to trading on a
+trading platform, or with a request for admission (Art. 86). Many long-tail DEX tokens are neither.
+For them the signals are risk information, not MiCA market abuse indicators, and the app cannot
+tell which case applies.
 
 ## Are the numbers right?
 
@@ -128,7 +161,7 @@ Results for JUP, a pump.fun token and QTC are in [docs/accuracy](docs/accuracy/R
 summary:
 
 - All 41 sampled trades are confirmed on-chain.
-- Supply and FDV match to within 1e-7.
+- Supply and FDV match the chain to within a relative difference of 1.2e-7.
 - Trade direction is derived from token addresses, not from CoinGecko's `kind`. `kind` is
   relative to each pool's base token and was reversed for 70 of 600 JUP trades.
 - Two limitations surfaced, and both are now stated on the cards:
@@ -183,18 +216,28 @@ Credit use:
     page is usable while it runs.
 - **Holdings.** The holdings page reads SPL and Token-2022 balances with
   `getTokenAccountsByOwner` and prices them with CoinGecko `tokens/multi`.
+- **Workflow.** `src/lib/alerts/` turns raised signals into alerts and cases. Both are pure
+  functions with unit tests, plus a small store kept in localStorage. A re-render of the same
+  scan is not counted twice. Newer data updates an open alert, and a signal raised again after
+  its alert was closed opens a new alert. Alerts in a case follow the case.
+- **STOR draft.** `src/lib/report/stor.ts` builds the draft only from a case's stored evidence. It
+  gives a transaction's time and amount only where an evidence row is about that one
+  transaction, and it leaves top holders out of the suspected wallets.
 - **UI:**
   - Next.js 16 (App Router, Cache Components), React 19, Tailwind 4.
   - Price chart: lightweight-charts. Orange markers show the flagged wallets' trades.
   - Wallet graph: SVG with its own deterministic force layout.
 
 ```
-src/app/                    pages (/, /token/[address], /wallet/[address]) and API routes
+src/app/                    pages (overview, alerts, cases, reports, rules, screen, token, wallet) and API routes
 src/lib/coingecko/          transport + cache (core), typed endpoints, server-only client
 src/lib/scan/               collection, report building, overall score, holdings
 src/lib/signals/            the six signal functions (pure)
 src/lib/solana/             JSON-RPC client, wallet tracing, holdings
 src/lib/screen/             megafilter screener (pure ranking + server collector)
+src/lib/alerts/             alert and case model (pure) + browser store (localStorage)
+src/lib/report/             STOR draft builder (pure)
+src/lib/search/             global search routing
 src/lib/verify/             on-chain cross-checks used by verify-accuracy
 tests/                      vitest, recorded fixtures, synthetic edge cases
 ```
@@ -226,6 +269,10 @@ a key in a `NEXT_PUBLIC_*` variable.
   chain.
 - **Coverage on busy tokens is short.** A busy token's 1,500 most recent trades can span only a
   few minutes.
+- **Alerts and cases live in one browser.** There is no server-side retention, access control or
+  audit log. A regulated firm would need all three (2025/885 Art. 3(5) asks for 5 years).
+- **Not continuous monitoring.** The alert queue holds the scans you ran. It does not watch the
+  market.
 
 Data: [CoinGecko](https://www.coingecko.com/en/api). Built for the CoinGecko × Superteam
 "Long Tail: Trading & Financial Markets" hackathon.
