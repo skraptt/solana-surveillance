@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { formatNumber, formatTime, formatUsd, formatUsdAmount, shortAddress, solscanToken } from "@/lib/format";
 import { recordScan } from "@/lib/alerts/store";
 import { LEVELS, overallRisk, type RiskLevel } from "@/lib/scan/overall";
+import { takeaway } from "@/lib/scan/takeaway";
 import type { ScanReport } from "@/lib/scan/report";
 import type { AvailableSignal, Signal } from "@/lib/signals/types";
 
@@ -68,6 +69,7 @@ export function ReportView({ report }: { report: ScanReport }) {
     recordScan({ address: t.address, symbol: t.symbol, name: t.name }, signals);
   }, [signals, t.address, t.symbol, t.name]);
   const byId = new Map(signals.map((s) => [s.id, s]));
+  const plain = useMemo(() => takeaway(signals, ORDER), [signals]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -113,6 +115,33 @@ export function ReportView({ report }: { report: ScanReport }) {
           <Fact label="Mint / freeze authority">
             {t.mintAuthority ?? "n/a"} / {t.freezeAuthority ?? "n/a"}
           </Fact>
+        </div>
+
+        <div className="flex flex-col gap-2 rounded-lg bg-zinc-50 p-4 text-sm dark:bg-zinc-900">
+          <h2 className="font-semibold">In plain words</h2>
+          {plain.raised.length === 0 ? (
+            <p>
+              None of the {plain.quiet} signals that could be computed is raised. That does not show the token is safe: it means these
+              patterns were not seen in the data window each card shows.
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-1.5">
+              {plain.raised.map((r) => (
+                <li key={r.id}>
+                  <a href={`#signal-${r.id}`} className="font-semibold underline">
+                    {r.title}
+                  </a>
+                  : {r.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="text-xs text-zinc-500">
+            {plain.raised.length > 0 ? `${plain.quiet} other signal${plain.quiet === 1 ? " is" : "s are"} not raised. ` : ""}
+            {plain.unavailable.length > 0 ? `Not computed: ${plain.unavailable.map((u) => u.title).join("; ")}. ` : ""}
+            {cluster.state === "loading" ? "Linked wallets is still loading. " : ""}
+            These are patterns worth a closer look, not proof of manipulation; each card below says what its data cannot show.
+          </p>
         </div>
 
         <p className="text-xs leading-5 text-zinc-500">

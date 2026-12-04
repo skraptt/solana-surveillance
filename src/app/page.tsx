@@ -8,6 +8,17 @@ const START = [
   { href: "/wallet", title: "Wallets", body: "Connect Phantom (public key only) or paste a wallet to list its tokens and scan them." },
 ];
 
+const AUDIENCES = [
+  {
+    who: "compliance and listing teams",
+    body: "At crypto-asset service providers, launchpads and DEX aggregators: raised signals become alerts, alerts become cases, and a case with its reasoning becomes a STOR draft (MiCA Art. 92, Delegated Regulation 2025/885).",
+  },
+  {
+    who: "traders",
+    body: "Paste a token before you buy: the scan says in plain words what stands out in its recent trading, and every claim links to the transactions on Solscan.",
+  },
+];
+
 export default function Overview() {
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6">
@@ -18,6 +29,15 @@ export default function Overview() {
           built from CoinGecko onchain data and the Solana ledger. Signals are indicators for further analysis, not findings of manipulation.
         </p>
       </header>
+
+      <section className="grid gap-4 sm:grid-cols-2">
+        {AUDIENCES.map((a) => (
+          <div key={a.who} className="flex flex-col gap-1.5 rounded-xl bg-zinc-50 p-4 dark:bg-zinc-900">
+            <span className="text-xs font-semibold tracking-wide text-teal-700 uppercase dark:text-teal-400">For {a.who}</span>
+            <span className="text-sm text-zinc-700 dark:text-zinc-300">{a.body}</span>
+          </div>
+        ))}
+      </section>
 
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-semibold">Quick scan</h2>

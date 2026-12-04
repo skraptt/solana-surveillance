@@ -29,9 +29,9 @@ drafts the report in the shape of the EU template.
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00–0:15 | Overview, sidebar | "Long-tail Solana tokens are where wash trading and pump-and-dumps happen, and where nobody runs surveillance. This is a surveillance workbench for them, built on CoinGecko's onchain API and the Solana chain." |
+| 0:00–0:15 | Overview: the two "For …" boxes | "Long-tail Solana tokens are where wash trading and pump-and-dumps happen, and where nobody runs surveillance. This is for the compliance and listing teams at exchanges, launchpads and aggregators who have to report it under MiCA, and for traders who want to check a token before they buy. Built on CoinGecko's onchain API and the Solana chain." |
 | 0:15–0:30 | Paste the QTC address in the top search bar | "Search takes any token, pool, wallet or transaction. The server pulls CoinGecko trades, candles, holders and traders; the API key never leaves the server." |
-| 0:30–0:50 | QTC header: score, "High risk signals" | "Six signals modelled on MAR Annex I indicators, combined into a weighted score. Each is an indicator, never a verdict." |
+| 0:30–0:50 | QTC header: score, "High risk signals", then the "In plain words" box | "Six signals modelled on MAR Annex I indicators, combined into a weighted score. For a trader, the box says in plain words what stands out, and each line jumps to its evidence. Each is an indicator, never a verdict." |
 | 0:50–1:10 | Self-trading card: evidence table, click one transaction to Solscan, point at "What this cannot show" | "Eight wallets bought and sold back to a flat position again and again. Every row is a wallet and every transaction opens on Solscan. Each card says what the data cannot show." |
 | 1:10–1:25 | Linked wallets card: graph | "From the chain itself: these wallets co-sign each other's transactions, which needs both private keys." |
 | 1:25–1:40 | Sidebar Alerts badge → queue → click Self-trading | "Every raised signal became an alert. The queue is what an analyst works from: severity, status, filters, and the evidence snapshot behind each alert." |
