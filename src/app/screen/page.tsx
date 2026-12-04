@@ -1,4 +1,5 @@
 import { io } from "next/cache";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -6,6 +7,7 @@ import { CoinGeckoAttribution } from "@/components/links";
 import { ScreenTable } from "@/components/ScreenTable";
 import { SCREEN_FILTER, type ScreenSort } from "@/lib/coingecko/endpoints";
 import { formatTime } from "@/lib/format";
+import { checkRequestLimit } from "@/lib/limit/guard";
 import { failureReason } from "@/lib/scan/signals";
 import { collectScreen } from "@/lib/screen/collect";
 import { SCREEN } from "@/lib/screen/screen";
@@ -21,6 +23,10 @@ async function Screen({ searchParams }: { searchParams: Promise<Record<string, s
   const sp = await searchParams;
   const key = typeof sp.sort === "string" && sp.sort in SORTS ? sp.sort : "volume";
   await io();
+  const limited = checkRequestLimit(await headers());
+  if (limited) {
+    return <section className="rounded-xl border border-zinc-200 p-5 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">{limited.message}</section>;
+  }
   const r = await collectScreen(SORTS[key].sort);
 
   return (

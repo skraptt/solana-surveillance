@@ -4,6 +4,7 @@ import { CG_ATTRIBUTION_URL } from "@/lib/coingecko/client";
 import { collectScanData } from "@/lib/scan/collect";
 import { buildTradeSignals, traceCandidates } from "@/lib/scan/signals";
 import { walletClusterSignal } from "@/lib/signals/walletCluster";
+import { checkRequestLimit, limitedResponse } from "@/lib/limit/guard";
 import { isSolanaAddress } from "@/lib/solana/address";
 import { solanaRpc } from "@/lib/solana/client";
 import { traceWallets, type TraceData } from "@/lib/solana/trace";
@@ -17,15 +18,17 @@ export const maxDuration = 90;
 
 // Separate from /api/scan because tracing wallets over RPC takes several seconds.
 // The trade data comes from the same server cache, so this does not re-spend CoinGecko credits within a minute.
-export async function GET(_req: NextRequest, ctx: RouteContext<"/api/cluster/[address]">) {
+export async function GET(req: NextRequest, ctx: RouteContext<"/api/cluster/[address]">) {
   const { address } = await ctx.params;
   if (!isSolanaAddress(address)) {
     return Response.json({ error: { kind: "invalid_address", message: "Not a Solana address" } }, { status: 400 });
   }
+  const limited = checkRequestLimit(req.headers);
+  if (limited) return limitedResponse(limited);
 
   const scan = await collectScanData(address);
   if (!scan.ok) {
-    return Response.json({ error: { kind: scan.error.kind, message: scan.error.message } }, { status: 502 });
+    return Response.json({ error: { kind: scan.error.kind, message: scan.error.message } }, { status: scan.error.kind === "budget" ? 429 : 502 });
   }
 
   const candidates = traceCandidates(buildTradeSignals(scan.data));

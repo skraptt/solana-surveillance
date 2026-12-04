@@ -94,6 +94,8 @@ Other ways in:
   See [API plans](#api-plans).
 - **Linked wallets takes ~30 s or reports rate limits**: the public Solana RPC is throttled. Set
   `SOLANA_RPC_URL` to a provider endpoint.
+- **"Too many scans from your connection"** or **"daily budget of … CoinGecko requests is used
+  up"**: the usage limits below. Raise `COINGECKO_DAILY_CREDIT_BUDGET` in `.env.local` if needed.
 
 ## The six signals
 
@@ -258,6 +260,18 @@ npm run record-megafilter -- [pages]                     # re-record the screene
 To deploy on Vercel, import the repository and set `COINGECKO_API_KEY`; `SOLANA_RPC_URL` is
 optional. Keys stay in `.env.local` (gitignored) or in the host's environment settings. Never put
 a key in a `NEXT_PUBLIC_*` variable.
+
+**Usage limits.** A public deployment spends its owner's CoinGecko credits (about 13 per new token
+scan), so two limits protect them:
+
+- 30 scans per 10 minutes per connection on the token, wallet and screener pages and their APIs
+  (`src/lib/limit/guard.ts`).
+- A daily cap on CoinGecko requests that reach the API, 5,000 by default, set with
+  `COINGECKO_DAILY_CREDIT_BUDGET` (`src/lib/coingecko/budget.ts`). Cache hits are free. Past the cap,
+  data shows as "unavailable" with that reason until midnight UTC, never as a default value.
+
+Both count in memory per server instance, so on a serverless host they slow abuse down rather than
+set an exact total. The `/rules` page shows the values in force.
 
 ## Limitations
 

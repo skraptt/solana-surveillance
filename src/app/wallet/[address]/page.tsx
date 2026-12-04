@@ -1,9 +1,11 @@
 import { io } from "next/cache";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { CoinGeckoAttribution } from "@/components/links";
 import { formatNumber, formatTime, formatUsd, formatUsdAmount, shortAddress, solscanAccount, solscanToken } from "@/lib/format";
+import { checkRequestLimit } from "@/lib/limit/guard";
 import { collectHoldings, HOLDINGS_LOOKUP_MAX } from "@/lib/scan/collectHoldings";
 import type { HoldingRow } from "@/lib/scan/holdings";
 import { isSolanaAddress } from "@/lib/solana/address";
@@ -69,6 +71,8 @@ async function Holdings({ params }: { params: Promise<{ address: string }> }) {
     return <Problem title="That is not a Solana address">Paste a wallet address (base58, 32 to 44 characters).</Problem>;
   }
   await io();
+  const limited = checkRequestLimit(await headers());
+  if (limited) return <Problem title="Scan limit reached">{limited.message}</Problem>;
   const r = await collectHoldings(address);
   if (r.rpcErrors.length === 2) {
     return <Problem title="Could not read this wallet from the Solana RPC">{r.rpcErrors.join(" · ")}</Problem>;

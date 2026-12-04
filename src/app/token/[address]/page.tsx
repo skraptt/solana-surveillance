@@ -1,8 +1,10 @@
 import { io } from "next/cache";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { ReportView } from "@/components/ReportView";
+import { checkRequestLimit } from "@/lib/limit/guard";
 import { failureReason } from "@/lib/scan/signals";
 import { collectScanData } from "@/lib/scan/collect";
 import { buildReport } from "@/lib/scan/report";
@@ -15,10 +17,12 @@ async function Report({ params }: { params: Promise<{ address: string }> }) {
   }
   // Scans read the clock and live data: always render at request time.
   await io();
+  const limited = checkRequestLimit(await headers());
+  if (limited) return <Problem title="Scan limit reached">{limited.message}</Problem>;
   const result = await collectScanData(address);
   if (!result.ok) {
     return (
-      <Problem title={result.error.kind === "not_found" ? "CoinGecko has no Solana token or pool at this address" : "Could not load data from CoinGecko"}>
+      <Problem title={result.error.kind === "not_found" ? "CoinGecko has no Solana token or pool at this address" : result.error.kind === "budget" ? "Daily CoinGecko budget reached" : "Could not load data from CoinGecko"}>
         {result.error.kind === "not_found" ? `Checked ${address} as a token and as a pool.` : failureReason(result.error)}
       </Problem>
     );

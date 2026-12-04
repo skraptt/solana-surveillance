@@ -148,6 +148,9 @@ Data integrity rules, enforced in code and tests:
    `include_anomalous=true`.
 6. **Plan fallback.** Below the Analyst plan, token-level trades are replaced by the deepest pool's
    last 300 trades. The card states the narrower scope.
+7. **Usage limits.** The public deployment allows 30 scans per 10 minutes per connection and a
+   daily cap on CoinGecko requests (5,000 by default). A scan refused by either limit shows the
+   reason; it never shows a partial or default score.
 
 **Accuracy validation** (`npm run verify-accuracy`, results in [accuracy/](accuracy/README.md)):
 supply, FDV, top-10 holder balances and sampled trades are compared with the chain.

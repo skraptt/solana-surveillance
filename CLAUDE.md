@@ -90,7 +90,10 @@ Gotchas:
 - Solana holder buckets: `top_10`, `11_20`, `21_40`, `rest` (% of total supply, includes CEX
   and treasury wallets).
 - Every 200 response costs one credit. Cache responses on the server (60s for trades, 5 min
-  for info and holders).
+  for info and holders). The public site is guarded by a per-IP limit (`src/lib/limit/guard.ts`,
+  30 per 10 min on every credit-spending page and API) and a daily request cap in the client
+  (`COINGECKO_DAILY_CREDIT_BUDGET`, default 5000, failure kind `"budget"`). New entry points that
+  spend credits must call `checkRequestLimit`.
 
 ## Signals → MAR Annex I indicators
 

@@ -1,3 +1,5 @@
+import { dailyCreditBudget } from "@/lib/coingecko/budgetConfig";
+import { REQUEST_LIMIT } from "@/lib/limit/guard";
 import { LEVELS, WEIGHTS } from "@/lib/scan/overall";
 import { SCREEN } from "@/lib/screen/screen";
 import { HOLDERS } from "@/lib/signals/holders";
@@ -160,6 +162,21 @@ export default function RulesPage() {
             {SCREEN.priceChangePct}%; no turnover below ${SCREEN.minReserveUsd} liquidity.
           </li>
           <li>Not covered: Annex I A(f) and A(g) need order-book or benchmark data that AMM pools do not have.</li>
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-2 rounded-xl border border-zinc-200 p-5 text-sm dark:border-zinc-800">
+        <h2 className="font-semibold">Usage limits on this deployment</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            {REQUEST_LIMIT.limit} scans per {REQUEST_LIMIT.windowMinutes} minutes per connection (token, wallet and screener pages and their
+            APIs).
+          </li>
+          <li>
+            {dailyCreditBudget(process.env.COINGECKO_DAILY_CREDIT_BUDGET).toLocaleString("en-US")} CoinGecko requests per UTC day. Cached
+            responses are free. When it is used up, data shows as unavailable with that reason until midnight UTC, never as a default value.
+          </li>
+          <li>Both are counted in memory per server instance, so they slow down abuse rather than set an exact total.</li>
         </ul>
       </section>
     </main>

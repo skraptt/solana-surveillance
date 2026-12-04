@@ -2,6 +2,8 @@
 // wrapper (client.ts) and the fixture recorder (scripts/) both build on it.
 // The API key is passed in and only ever placed in a request header.
 
+import type { CreditBudget } from "./budget";
+
 export const CG_BASE_URL = "https://pro-api.coingecko.com/api/v3/onchain";
 export const CG_ATTRIBUTION_URL = "https://www.coingecko.com/en/api";
 
@@ -12,7 +14,8 @@ export type CgFailureKind =
   | "rate_limited"
   | "bad_request"
   | "upstream" // 5xx or unparseable body
-  | "network";
+  | "network"
+  | "budget"; // this deployment's daily credit budget is used up
 
 export interface CgSuccess<T> {
   ok: true;
@@ -39,6 +42,8 @@ export interface CgClientOptions {
   fetchImpl?: typeof fetch;
   now?: () => number;
   timeoutMs?: number;
+  /** Optional daily cap on requests that reach the API. Absent: no cap (scripts, tests). */
+  budget?: CreditBudget;
 }
 
 export type Query = Record<string, string | number | boolean | undefined>;
@@ -104,6 +109,19 @@ export function createCgClient(options: CgClientOptions): CgClient {
     if (ttl > 0) {
       const hit = cache.get(url);
       if (hit && hit.expires > now()) return { ...(hit.value as CgSuccess<T>), fromCache: true };
+    }
+
+    if (options.budget) {
+      const b = options.budget.take(now());
+      if (!b.ok) {
+        return {
+          ok: false,
+          kind: "budget",
+          status: null,
+          message: `This deployment's daily budget of ${b.limit} CoinGecko requests is used up; it resets at ${b.resetsAt}`,
+          url,
+        };
+      }
     }
 
     let res: Response;

@@ -30,6 +30,8 @@ export function failureReason(f: CgFailure): string {
       return "No CoinGecko API key is configured on the server.";
     case "rate_limited":
       return "CoinGecko rate limit reached; try again in a minute.";
+    case "budget":
+      return `${f.message}.`;
     case "not_found":
       return "CoinGecko has no data for this token on this endpoint.";
     default:
