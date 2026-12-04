@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { counts, severity, sortQueue, STATUS_LABEL, type Alert, type AlertStatus, type Severity } from "@/lib/alerts/model";
-import { clearAlerts, setStatus, useAlerts } from "@/lib/alerts/store";
+import { CASE_STATUS_LABEL } from "@/lib/alerts/cases";
+import { caseActions, clearAlerts, openCaseFrom, setStatus, useAlerts } from "@/lib/alerts/store";
 import { formatTime, shortAddress } from "@/lib/format";
 import type { SignalId } from "@/lib/signals/types";
 
@@ -12,7 +14,7 @@ import { SignalCard } from "../SignalCard";
 import { WalletGraph } from "../WalletGraph";
 
 type Tab = AlertStatus | "all";
-const TABS: Tab[] = ["new", "in_review", "monitoring", "closed", "all"];
+const TABS: Tab[] = ["new", "in_review", "monitoring", "escalated", "closed", "all"];
 const TAB_LABEL: Record<Tab, string> = { ...STATUS_LABEL, all: "All" };
 
 export const SEVERITY_STYLE: Record<Severity, { label: string; cls: string }> = {
@@ -25,6 +27,7 @@ const STATUS_STYLE: Record<AlertStatus, string> = {
   new: "text-sky-700 dark:text-sky-400",
   in_review: "text-amber-700 dark:text-amber-400",
   monitoring: "text-teal-700 dark:text-teal-400",
+  escalated: "text-red-700 dark:text-red-400",
   closed: "text-zinc-500",
 };
 
@@ -98,7 +101,57 @@ function StatusActions({ ids, current, onClosed }: { ids: string[]; current?: Al
   );
 }
 
+/** Open a new case from alerts, or add them to an open one. */
+function CaseActions({ ids, onDone }: { ids: string[]; onDone?: () => void }) {
+  const router = useRouter();
+  const { cases } = useAlerts();
+  const [error, setError] = useState<string | null>(null);
+  const open = cases.filter((c) => c.status !== "closed");
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          disabled={ids.length === 0}
+          onClick={() => {
+            const r = openCaseFrom(ids);
+            if (r.error) return setError(r.error);
+            onDone?.();
+            router.push(`/cases?case=${encodeURIComponent(r.caseId!)}`);
+          }}
+          className="rounded-md bg-teal-700 px-3 py-1 text-xs font-semibold text-white hover:bg-teal-600 disabled:opacity-40"
+        >
+          Open case
+        </button>
+        {open.length > 0 ? (
+          <select
+            aria-label="Add to an open case"
+            value=""
+            disabled={ids.length === 0}
+            onChange={(e) => {
+              const err = caseActions.add(e.target.value, ids);
+              if (err) setError(err);
+              else onDone?.();
+            }}
+            className="rounded-md border border-zinc-300 bg-transparent px-2 py-1 text-xs dark:border-zinc-700"
+          >
+            <option value="">Add to case…</option>
+            {open.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.ref}: {c.title.slice(0, 40)}
+              </option>
+            ))}
+          </select>
+        ) : null}
+      </div>
+      {error ? <p className="text-xs text-red-600">{error}</p> : null}
+    </div>
+  );
+}
+
 function Detail({ alert }: { alert: Alert }) {
+  const { cases } = useAlerts();
+  const inCase = alert.caseId ? cases.find((c) => c.id === alert.caseId) : undefined;
   const [tab, setTab] = useState<"summary" | "evidence" | "history">("summary");
   const s = alert.signal;
   const graph = s.graph && s.graph.edges.length > 0 ? s.graph : null;
@@ -151,7 +204,16 @@ function Detail({ alert }: { alert: Alert }) {
             Data window: {s.dataWindow.description}
             {s.dataWindow.from && s.dataWindow.to ? ` (${formatTime(s.dataWindow.from)} to ${formatTime(s.dataWindow.to)})` : ""}
           </p>
-          <StatusActions ids={[alert.id]} current={alert.status} />
+          {inCase ? (
+            <Link href={`/cases?case=${encodeURIComponent(inCase.id)}`} className="self-start rounded-md border border-red-300 px-3 py-1.5 text-xs font-semibold text-red-800 dark:border-red-800 dark:text-red-300">
+              In {inCase.ref} ({CASE_STATUS_LABEL[inCase.status]}): the case decides this alert →
+            </Link>
+          ) : (
+            <>
+              <StatusActions ids={[alert.id]} current={alert.status} />
+              {alert.status !== "closed" ? <CaseActions ids={[alert.id]} /> : null}
+            </>
+          )}
           <Link href={`/token/${alert.token.address}`} className="self-start text-sm font-semibold text-teal-700 underline dark:text-teal-400">
             Open the full scan (re-scans now) →
           </Link>
@@ -186,11 +248,13 @@ function Detail({ alert }: { alert: Alert }) {
 
 export function AlertWorkbench() {
   const { alerts } = useAlerts();
-  const [tab, setTab] = useState<Tab>("new");
+  const linked = useSearchParams().get("alert");
+  const [tab, setTab] = useState<Tab>(linked ? "all" : "new");
   const [signalFilter, setSignalFilter] = useState<SignalId | "">("");
   const [tokenFilter, setTokenFilter] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [activeId, setActiveId] = useState<string | null>(null);
+  // /alerts?alert=<id> opens that alert (links from cases).
+  const [activeId, setActiveId] = useState<string | null>(linked);
 
   const c = counts(alerts);
   const signalOptions = useMemo(() => [...new Map(alerts.map((a) => [a.signalId, a.signal.title])).entries()], [alerts]);
@@ -266,6 +330,12 @@ export function AlertWorkbench() {
             <p className="mb-2 text-xs font-semibold">{picked.length} selected</p>
             <div className="[&_button]:border-slate-600 [&_button]:text-white [&_button:hover]:bg-slate-800 [&_label]:text-slate-200 [&_textarea]:border-slate-600">
               <StatusActions ids={picked} onClosed={() => setSelected(new Set())} />
+              <div className="mt-2">
+                <CaseActions ids={picked} onDone={() => setSelected(new Set())} />
+              </div>
+              {picked.some((id) => alerts.find((a) => a.id === id)?.caseId) ? (
+                <p className="mt-1 text-[11px] text-slate-300">Alerts already in a case are left as they are.</p>
+              ) : null}
             </div>
           </div>
         ) : null}
@@ -352,10 +422,10 @@ export function AlertWorkbench() {
           type="button"
           className="underline"
           onClick={() => {
-            if (window.confirm(`Delete all ${alerts.length} alerts and their notes from this browser? This cannot be undone.`)) clearAlerts();
+            if (window.confirm(`Delete all ${alerts.length} alerts, every case and all notes from this browser? This cannot be undone.`)) clearAlerts();
           }}
         >
-          Clear the queue
+          Clear alerts and cases
         </button>
       </footer>
     </div>

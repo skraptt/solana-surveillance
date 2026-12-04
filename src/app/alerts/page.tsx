@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { AlertWorkbench } from "@/components/alerts/AlertWorkbench";
 import { LEVELS } from "@/lib/scan/overall";
 
@@ -12,7 +14,9 @@ export default function AlertsPage() {
           {LEVELS.high}, elevated from {LEVELS.elevated}).
         </p>
       </header>
-      <AlertWorkbench />
+      <Suspense>
+        <AlertWorkbench />
+      </Suspense>
     </main>
   );
 }

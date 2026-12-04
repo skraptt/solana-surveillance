@@ -5,12 +5,16 @@
 import { LEVELS } from "@/lib/scan/overall";
 import type { AvailableSignal, Signal, SignalId } from "@/lib/signals/types";
 
-export type AlertStatus = "new" | "in_review" | "monitoring" | "closed";
+import type { Case } from "./cases";
+
+/** "escalated" means the alert is part of a case; the case then drives it until the case closes. */
+export type AlertStatus = "new" | "in_review" | "monitoring" | "escalated" | "closed";
 
 export const STATUS_LABEL: Record<AlertStatus, string> = {
   new: "New",
   in_review: "In review",
   monitoring: "Monitoring",
+  escalated: "Escalated",
   closed: "Closed",
 };
 
@@ -50,14 +54,17 @@ export interface Alert {
   /** Identifies the data behind `signal`, so re-rendering the same scan does not count twice. */
   snapshotKey: string;
   history: AlertEvent[];
+  /** Set while the alert belongs to a case. */
+  caseId?: string;
 }
 
 export interface AlertState {
   version: 1;
   alerts: Alert[];
+  cases: Case[];
 }
 
-export const EMPTY_STATE: AlertState = { version: 1, alerts: [] };
+export const EMPTY_STATE: AlertState = { version: 1, alerts: [], cases: [] };
 
 const isRaised = (s: Signal): s is AvailableSignal => s.status === "ok" && s.triggered && s.evidence.length > 0;
 
@@ -116,7 +123,9 @@ export class TransitionError extends Error {}
 export function transition(state: AlertState, ids: string[], to: AlertStatus, now: string, note?: string): AlertState {
   const text = note?.trim() || undefined;
   if (to === "closed" && !text) throw new TransitionError("A reason is required to close an alert.");
-  const set = new Set(ids);
+  if (to === "escalated") throw new TransitionError("Alerts are escalated by adding them to a case.");
+  // Alerts in a case follow the case; the queue cannot change them on its own.
+  const set = new Set(ids.filter((id) => !state.alerts.find((a) => a.id === id)?.caseId));
   return {
     ...state,
     alerts: state.alerts.map((a) =>
@@ -128,7 +137,7 @@ export function transition(state: AlertState, ids: string[], to: AlertStatus, no
 }
 
 export function counts(alerts: Alert[]): Record<AlertStatus | "all", number> {
-  const c = { all: alerts.length, new: 0, in_review: 0, monitoring: 0, closed: 0 };
+  const c = { all: alerts.length, new: 0, in_review: 0, monitoring: 0, escalated: 0, closed: 0 };
   for (const a of alerts) c[a.status]++;
   return c;
 }
@@ -146,7 +155,8 @@ export function parseState(raw: string | null): AlertState {
   if (!raw) return EMPTY_STATE;
   try {
     const v = JSON.parse(raw) as Partial<AlertState>;
-    return v && v.version === 1 && Array.isArray(v.alerts) ? (v as AlertState) : EMPTY_STATE;
+    if (!v || v.version !== 1 || !Array.isArray(v.alerts)) return EMPTY_STATE;
+    return { version: 1, alerts: v.alerts, cases: Array.isArray(v.cases) ? v.cases : [] };
   } catch {
     return EMPTY_STATE;
   }

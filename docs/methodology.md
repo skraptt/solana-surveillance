@@ -120,7 +120,7 @@ requirement, what the app does and what a deploying firm would still need.
 | Recital 11: analysis should use "all the information publicly available, including information about transactions embedded in a public ledger system" | Public ledger data is the app's main input. | Should be combined with the firm's internal data. |
 | Art. 3(2) and 5(1): "an appropriate level of human analysis" | Every signal shows its evidence and limitations so that a person can analyse it. No decision is automated. | Trained analysts and a case workflow (Art. 4, training). |
 | Recital 10: firms "should not notify all orders received or transactions conducted that have triggered an internal alert" | Output is worded as "risk signal", never as a finding. Raised signals are a reason to analyse, not to report. | — |
-| Art. 3(5): keep the analysis "and the reasons for submitting or not submitting a STOR" for 5 years | Partly. Every raised signal becomes an alert in the analyst's browser with its evidence snapshot, a status history, and a required reason for closing. | Server-side records kept for 5 years, with access control (§10). |
+| Art. 3(5): keep the analysis "and the reasons for submitting or not submitting a STOR" for 5 years | Partly. Every raised signal becomes an alert in the analyst's browser with its evidence snapshot and status history. Alerts are closed with a required reason, or investigated in a case that closes with a recorded decision (STOR / no STOR) and its reasoning. | Server-side records kept for 5 years, with access control (§10). |
 | Art. 2(3)(b)-(c): annual audit and internal review; documented in writing, kept 5 years | This document, the parameter register (§12) and the accuracy reports. | A review owner, a cycle and versioned records. |
 | Art. 5(3): no tipping-off | The app is public. | Alert access must be restricted and logged (recital 2). See §9. |
 
@@ -314,6 +314,22 @@ can supply and what only the reporting firm can.
 Section 4's "Account number(s) and wallet address(es)" field shows why signal 4 matters: linked
 wallet addresses are exactly what the template asks for.
 
+### 8.1 Workflow in the app
+
+1. **Alert.** A raised signal with evidence enters the queue as *New*. The analyst can start a review,
+   put it under monitoring, or close it with a reason.
+2. **Case.** Alerts that need investigation together (for example several signals on one token)
+   go into a case and become *Escalated*. From then on the case drives them.
+3. **Investigation.** The analyst assigns the case and records analysis notes.
+4. **Internal escalation (optional).** The case can be escalated with a stated reason for review
+   before the decision. Neither MiCA nor 2025/885 prescribes a committee: this is a firm's own
+   governance choice.
+5. **Decision.** The case closes as *STOR to be submitted* or *No STOR*, always with reasoning, and
+   every alert in it closes with the same record. Recording a decision sends nothing. The firm
+   reports to its competent authority itself (Art. 92(1) MiCA).
+6. **Reopening.** A closed case can be reopened with a reason. The earlier decision stays in the
+   history.
+
 ## 9. Confidentiality and personal data
 
 - **Tipping-off.** Article 5(3) of 2025/885 forbids informing the person concerned of "the
@@ -342,7 +358,7 @@ For this project:
 | Methodology (this document), versioned in git | `docs/methodology.md` |
 | Parameter register with change log | §12 |
 | Accuracy validation, re-runnable | `docs/accuracy/`, `npm run verify-accuracy` |
-| Alert records (evidence snapshot, status history, closing reason) | `/alerts`, browser storage only: no retention guarantee, no 5-year archive |
+| Alert and case records (evidence snapshot, notes, status history, decision and reasoning) | `/alerts` and `/cases`, browser storage only: no retention guarantee, no 5-year archive |
 | Review cycle | Before each release; annually in a deployment |
 
 ## 11. Known limitations
@@ -355,7 +371,7 @@ For this project:
 4. **Attribution.** Wallets are addresses, not persons. Trades are attributed to the first signer.
 5. **Holder data.** Beta, capped at 40 holders, and can lag the chain.
 6. **Uncalibrated thresholds.** Thresholds are reasoned defaults without measured error rates (§7).
-7. **No case management, no retention, no access control** (§3, §9, §10).
+7. **Records stay in one browser:** alerts and cases have no server-side retention, no access control and no audit of access (§3, §9, §10).
 
 ## 12. Parameter register
 

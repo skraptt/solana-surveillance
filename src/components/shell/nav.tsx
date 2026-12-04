@@ -9,6 +9,7 @@ import { useAlerts } from "@/lib/alerts/store";
 export const NAV = [
   { href: "/", label: "Overview" },
   { href: "/alerts", label: "Alerts" },
+  { href: "/cases", label: "Cases" },
   { href: "/screen", label: "Screener" },
   { href: "/token", label: "Tokens" },
   { href: "/wallet", label: "Wallets" },
