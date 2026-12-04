@@ -187,3 +187,98 @@ export function relDiff(a: string, b: string): string | null {
   if (y.isZero()) return x.isZero() ? "0" : null;
   return x.minus(y).abs().div(y.abs()).toSignificantDigits(4).toString();
 }
+
+// ---- In-app check of one cited transaction (the "Verify on chain" button) ----
+
+/** What the server returns for one transaction: only what the check needs, no full transaction. */
+export interface ChainTx {
+  signature: string;
+  blockTime: number | null;
+  failed: boolean;
+  signers: string[];
+  /** Non-zero balance changes of the scanned token, per owner, in whole tokens. */
+  deltas: { owner: string; delta: string }[];
+}
+
+export function chainSummary(signature: string, tx: TxWithBalances, mint: string): ChainTx {
+  return {
+    signature,
+    blockTime: tx.blockTime,
+    failed: tx.meta?.err !== null && tx.meta?.err !== undefined,
+    signers: tx.transaction.message.accountKeys.filter((k) => k.signer).map((k) => k.pubkey),
+    deltas: [...mintDeltas(tx, mint).entries()].map(([owner, d]) => ({ owner, delta: d.toString() })),
+  };
+}
+
+export interface RecordLegCheck {
+  side: "buy" | "sell";
+  wallet: string;
+  amount: string;
+  via: TradeLeg["via"];
+  account: string | null;
+  /** On-chain change of that account, when found. */
+  onchain: string | null;
+}
+
+export interface RecordCheck {
+  status: "match" | "cosigner" | "routed" | "mismatch" | "failed";
+  legs: RecordLegCheck[];
+  /** Block time vs the trade time CoinGecko reports, within 1 s. Null when either is missing. */
+  timeMatches: boolean | null;
+}
+
+/**
+ * Checks the token legs CoinGecko reports for one transaction against its on-chain balance changes.
+ * Same attribution rules as checkTrade: per wallet, its own net change first; otherwise each leg is
+ * looked for in the wallet, then in another signer's account (direction must match), then in a
+ * non-signer account such as a pool vault (size only). Token amounts only: USD values are CoinGecko's.
+ */
+export function checkRecord(legs: { side: "buy" | "sell"; wallet: string; tokenAmount: string }[], time: string | null, chain: ChainTx): RecordCheck {
+  const signers = new Set(chain.signers);
+  const deltas = chain.deltas.map((d) => [d.owner, new Decimal(d.delta)] as const);
+  const deltaOf = (o: string) => deltas.find(([x]) => x === o)?.[1] ?? null;
+  const timeMatches = time && chain.blockTime !== null ? Math.abs(Math.round(Date.parse(time) / 1000) - chain.blockTime) <= 1 : null;
+  const used = new Set<string>();
+  const out: RecordLegCheck[] = [];
+
+  const byWallet = new Map<string, typeof legs>();
+  for (const l of legs) byWallet.set(l.wallet, [...(byWallet.get(l.wallet) ?? []), l]);
+
+  for (const [wallet, ls] of byWallet) {
+    const net = ls.reduce((s, l) => (l.side === "buy" ? s.plus(l.tokenAmount) : s.minus(l.tokenAmount)), new Decimal(0));
+    const own = deltaOf(wallet);
+    // A net-zero round trip leaves the wallet unchanged, which proves nothing: attribute per leg then.
+    if (!net.isZero() && own && near(own, net)) {
+      used.add(wallet);
+      for (const l of ls) out.push({ side: l.side, wallet, amount: l.tokenAmount, via: "wallet", account: wallet, onchain: own.toString() });
+      continue;
+    }
+    for (const l of ls) {
+      const amt = new Decimal(l.tokenAmount);
+      const want = l.side === "buy" ? amt : amt.neg();
+      const pick = (pred: (o: string, d: Decimal) => boolean) => deltas.find(([o, d]) => !used.has(o) && pred(o, d));
+      const hit =
+        pick((o, d) => o === wallet && near(d, want)) ??
+        pick((o, d) => o !== wallet && signers.has(o) && near(d, want)) ??
+        pick((o, d) => !signers.has(o) && near(d.abs(), amt));
+      if (!hit) {
+        out.push({ side: l.side, wallet, amount: l.tokenAmount, via: "not found", account: null, onchain: null });
+        continue;
+      }
+      used.add(hit[0]);
+      const via: TradeLeg["via"] = hit[0] === wallet ? "wallet" : signers.has(hit[0]) ? "cosigner" : "pool vault";
+      out.push({ side: l.side, wallet, amount: l.tokenAmount, via, account: hit[0], onchain: hit[1].toString() });
+    }
+  }
+
+  const status: RecordCheck["status"] = chain.failed
+    ? "failed"
+    : out.some((l) => l.via === "not found")
+      ? "mismatch"
+      : out.some((l) => l.via === "cosigner")
+        ? "cosigner"
+        : out.some((l) => l.via === "pool vault")
+          ? "routed"
+          : "match";
+  return { status, legs: out, timeMatches };
+}

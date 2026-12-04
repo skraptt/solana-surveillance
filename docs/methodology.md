@@ -152,6 +152,13 @@ Data integrity rules, enforced in code and tests:
    daily cap on CoinGecko requests (5,000 by default). A scan refused by either limit shows the
    reason; it never shows a partial or default score.
 
+**In-app ledger check.** The self-trading and repeated-size cards can check the transactions they cite against the ledger
+(`/api/verify/[tx]`, `getTransaction`, 60 checks per 10 minutes per connection). Every token leg
+CoinGecko reports must appear as a balance change of the trader, of another signer, or of a
+non-signer account such as a pool vault (same rules and 0.1% tolerance as the script below); the
+block time must agree within 1 s. A net-zero round trip by one wallet is attributed leg by leg,
+since an unchanged balance proves nothing. USD values are not checkable on-chain.
+
 **Accuracy validation** (`npm run verify-accuracy`, results in [accuracy/](accuracy/README.md)):
 supply, FDV, top-10 holder balances and sampled trades are compared with the chain.
 

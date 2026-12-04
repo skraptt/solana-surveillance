@@ -4,6 +4,7 @@ import { formatTime, formatValue } from "@/lib/format";
 import type { AvailableSignal, EvidenceColumn, Signal, Value } from "@/lib/signals/types";
 
 import { AddressLink, CoinGeckoAttribution, TxLink } from "./links";
+import { OnchainCheck } from "./OnchainCheck";
 
 function Cell({ value, unit }: { value: Value; unit: EvidenceColumn["unit"] }): ReactNode {
   if (value === null || value === undefined || value === "") return <span className="text-zinc-400">n/a</span>;
@@ -92,7 +93,7 @@ function groupSources(sources: Signal["sources"]) {
   return [...m.values()];
 }
 
-export function SignalCard({ signal, extra, className = "" }: { signal: Signal; extra?: ReactNode; className?: string }) {
+export function SignalCard({ signal, extra, className = "", mint }: { signal: Signal; extra?: ReactNode; className?: string; mint?: string }) {
   const fromCoinGecko = signal.sources.some((s) => s.url.includes("coingecko.com"));
   return (
     <section
@@ -131,6 +132,7 @@ export function SignalCard({ signal, extra, className = "" }: { signal: Signal; 
 
           {extra}
           <Evidence signal={signal} />
+          {mint && signal.transactions && signal.transactions.length > 0 ? <OnchainCheck records={signal.transactions} mint={mint} /> : null}
 
           <p className="text-xs text-zinc-500">
             Data window: {signal.dataWindow.description}

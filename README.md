@@ -152,7 +152,17 @@ tell which case applies.
 
 ## Are the numbers right?
 
-The track asks for correct numbers, so they are checked against the chain:
+The track asks for correct numbers, so they are checked against the chain, in the app and from
+the command line.
+
+**In the app:** the self-trading and repeated-size cards have **Check against the Solana ledger**. It reads
+each cited transaction with `getTransaction` (server-side, read-only, no CoinGecko credits) and
+looks for every token amount CoinGecko reports in the transaction's on-chain balance changes: in the
+trader's own balance, in a co-signer's, or in a pool vault. It also compares the block time. On QTC
+the sell leg shows up in a co-signer's balance, which is the multi-signer pattern the self-trading
+card describes. USD values cannot be checked on-chain and stay CoinGecko's.
+
+**From the command line:**
 
 ```bash
 npm run verify-accuracy -- <label> <token-address>
@@ -278,7 +288,7 @@ src/lib/screen/             megafilter screener (pure ranking + server collector
 src/lib/alerts/             alert and case model (pure) + browser store (localStorage)
 src/lib/report/             STOR draft builder (pure)
 src/lib/search/             global search routing
-src/lib/verify/             on-chain cross-checks used by verify-accuracy
+src/lib/verify/             on-chain cross-checks (verify-accuracy and the in-app ledger check)
 tests/                      vitest, recorded fixtures, synthetic edge cases
 ```
 

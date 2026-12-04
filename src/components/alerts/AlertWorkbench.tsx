@@ -223,7 +223,7 @@ function Detail({ alert }: { alert: Alert }) {
       {tab === "evidence" ? (
         <div className="min-w-0 overflow-x-auto">
           <p className="mb-2 text-xs text-zinc-500">The signal as it stood when last seen ({formatTime(alert.lastSeenAt)}).</p>
-          <SignalCard signal={s} />
+          <SignalCard signal={s} mint={alert.token.address} />
         </div>
       ) : null}
 

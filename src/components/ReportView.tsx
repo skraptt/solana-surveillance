@@ -162,6 +162,7 @@ export function ReportView({ report }: { report: ScanReport }) {
               <SignalCard
                 key={id}
                 signal={s}
+                mint={t.address}
                 className={hasGraph(s) ? "lg:col-span-2" : ""}
                 extra={hasGraph(s) ? <WalletGraph graph={s.graph} /> : undefined}
               />

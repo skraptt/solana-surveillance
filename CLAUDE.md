@@ -158,7 +158,8 @@ Surveillance workflow (all client-side, localStorage key `lts.alerts.v1`, nothin
 `src/lib/alerts/model.ts` (alerts, pure), `cases.ts` (cases and STOR decisions, pure), `store.ts`
 (browser store). `src/lib/report/stor.ts` builds the STOR draft (2025/885 Annex), filling only
 what the evidence holds and listing the rest as "to be completed". Pages: `/alerts`, `/cases`,
-`/reports`, `/rules` (values read from the signal constants). Global search: `src/lib/search/resolve.ts`
+`/reports`, `/rules` (values read from the signal constants). In-app ledger check: `src/components/OnchainCheck.tsx` → `/api/verify/[tx]?mint=` (RPC only,
+own per-IP limit) → `checkRecord` in `src/lib/verify/onchain.ts`. Global search: `src/lib/search/resolve.ts`
 + `/api/resolve`. A closing or decision always needs a reason. Say "STOR draft", never imply submission.
 
 Next.js 16 with `cacheComponents`: read `AGENTS.md` and the docs in `node_modules/next/dist/docs/`

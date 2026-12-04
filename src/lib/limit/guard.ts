@@ -34,6 +34,21 @@ export function checkRequestLimit(h: Headers): Limited | null {
   };
 }
 
+// On-chain checks cost no CoinGecko credits but do hit the Solana RPC: a looser, separate limit.
+export const VERIFY_LIMIT = { limit: 60, windowMinutes: 10 } as const;
+const shared2 = globalThis as typeof globalThis & { __ltsVerifyLimiter?: RateLimiter };
+const verifyLimiter = (shared2.__ltsVerifyLimiter ??= createRateLimiter({ limit: VERIFY_LIMIT.limit, windowMs: VERIFY_LIMIT.windowMinutes * 60_000 }));
+
+export function checkVerifyLimit(h: Headers): Limited | null {
+  const r = verifyLimiter.hit(clientKey(h), Date.now());
+  if (r.ok) return null;
+  const minutes = Math.ceil(r.retryAfterSeconds / 60);
+  return {
+    retryAfterSeconds: r.retryAfterSeconds,
+    message: `Too many on-chain checks from your connection: this public demo allows ${VERIFY_LIMIT.limit} per ${VERIFY_LIMIT.windowMinutes} minutes. Try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.`,
+  };
+}
+
 /** JSON 429 response for route handlers. */
 export function limitedResponse(l: Limited): Response {
   return Response.json(
