@@ -25,11 +25,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full">
-        <Suspense fallback={<div className="hidden w-56 shrink-0 bg-slate-900 md:block" />}>
-          <Sidebar />
-        </Suspense>
+        <div className="contents print:hidden">
+          <Suspense fallback={<div className="hidden w-56 shrink-0 bg-slate-900 md:block" />}>
+            <Sidebar />
+          </Suspense>
+        </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
+          <header className="sticky top-0 z-10 print:hidden border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
             <div className="flex items-center gap-3 px-4 py-3 sm:px-6">
               <SearchBox />
               <span className="hidden rounded-full border border-teal-600/40 bg-teal-50 px-3 py-1 text-xs font-semibold whitespace-nowrap text-teal-800 sm:inline dark:bg-teal-950 dark:text-teal-300">
@@ -41,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Suspense>
           </header>
           {children}
-          <footer className="px-6 py-4 text-center text-xs text-zinc-500">
+          <footer className="px-6 py-4 text-center text-xs text-zinc-500 print:hidden">
             Data:{" "}
             <a className="underline" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
               CoinGecko

@@ -99,7 +99,10 @@ function CaseDetail({ c }: { c: Case }) {
         </div>
         <Lifecycle c={c} />
         <p className="text-xs text-zinc-500">
-          Opened {formatTime(c.createdAt)} · updated {formatTime(c.updatedAt)}
+          Opened {formatTime(c.createdAt)} · updated {formatTime(c.updatedAt)} ·{" "}
+          <Link href={`/reports?case=${encodeURIComponent(c.id)}`} className="font-semibold text-teal-700 underline dark:text-teal-400">
+            STOR draft →
+          </Link>
         </p>
       </header>
 

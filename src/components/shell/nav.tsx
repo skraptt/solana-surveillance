@@ -13,6 +13,8 @@ export const NAV = [
   { href: "/screen", label: "Screener" },
   { href: "/token", label: "Tokens" },
   { href: "/wallet", label: "Wallets" },
+  { href: "/rules", label: "Rules" },
+  { href: "/reports", label: "Reports" },
 ] as const;
 
 /** Alerts still waiting for a first look. */

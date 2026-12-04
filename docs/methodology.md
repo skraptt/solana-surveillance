@@ -311,6 +311,11 @@ can supply and what only the reporting firm can.
 | | Other persons involved | Co-signers and linked wallets (signal 4) | Identities |
 | 6 Documentation | Attachments | Evidence tables, Solscan links, accuracy report | Internal records |
 
+The `/reports` page builds this draft for any case, as a printable page and as JSON. Every field the
+evidence cannot fill is listed as "to be completed by the reporting entity" rather than guessed. Execution
+time, price and volume are given only where an evidence row is about that one transaction. For sampled
+transactions the draft points to the ledger.
+
 Section 4's "Account number(s) and wallet address(es)" field shows why signal 4 matters: linked
 wallet addresses are exactly what the template asks for.
 
@@ -356,7 +361,7 @@ For this project:
 | Item | Where |
 |---|---|
 | Methodology (this document), versioned in git | `docs/methodology.md` |
-| Parameter register with change log | §12 |
+| Parameter register with change log | §12, and `/rules` in the app (read from the code) |
 | Accuracy validation, re-runnable | `docs/accuracy/`, `npm run verify-accuracy` |
 | Alert and case records (evidence snapshot, notes, status history, decision and reasoning) | `/alerts` and `/cases`, browser storage only: no retention guarantee, no 5-year archive |
 | Review cycle | Before each release; annually in a deployment |
