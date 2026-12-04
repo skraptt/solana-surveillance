@@ -114,7 +114,7 @@ sources[], limitations[] }`.
 | Linked wallets | A(c) | Flagged wallets that co-signed the same transactions (needs both private keys), sent SOL to each other, or share a first funder. Read directly from Solana RPC and drawn as a graph. | ≥ 50% of traced wallets in one linked group |
 | Volume far above liquidity | A(a) | 24h volume ÷ liquidity of the token's top pools (both sides of each pool). Score = log10(turnover) / 2. | 10× daily turnover |
 | Run-up then reversal or liquidity pull | A(e), A(b) | Price rise and the share given back, from pool candles; liquidity removed relative to the pool's reserve. Lists the largest sellers and any removal by the developer address. | Score ≥ 50 (full marks: +100% then −50% of the gain) |
-| Holder concentration and trend | A(b) | Share of supply held by the top 10 holders, excluding liquidity-pool accounts (scored from 20% to 60%), and the fall in holder count over 7 days. | Score ≥ 50 |
+| Trading-holder concentration and trend | A(b) | Share of supply held by those of the top 10 holders (excluding liquidity-pool accounts) that have DEX trades on record, scored from 20% to 60%, and the fall in holder count over 7 days. Treasury, vesting and exchange wallets without trades are shown, not scored. | Score ≥ 50 |
 
 The overall score is a weighted mean of the signals that could be computed. Weights:
 
@@ -174,28 +174,33 @@ summary:
 
 `npm run calibrate` scans two cohorts with the app's own pipeline and writes
 [docs/calibration](docs/calibration/README.md): 12 established tokens chosen before the run, and the
-first 18 tokens the screener lists. The run of 2026-12-04 (30 tokens, 392 CoinGecko requests):
+first 18 tokens the screener lists. Two runs on 2026-12-04, 392 CoinGecko requests each; the
+second after the holder signal was revised (the long-tail cohort is re-read from the live
+screener, so 13 of its 18 tokens are the same):
 
-| Signal | Established: raised | Long tail: raised |
-|---|---:|---:|
-| Self-trading | 2 of 12 | 10 of 18 |
-| Uniform sizes | 1 of 12 | 6 of 18 |
-| Volume / liquidity | 0 of 12 | 17 of 18 |
-| Pump | 0 of 12 | 11 of 18 |
-| Holders | **10 of 12** | 3 of 16 |
-| Overall Elevated or High | 2 of 12 | 15 of 18 |
+| Signal | Established: run 1 | run 2 | Long tail: run 1 | run 2 |
+|---|---:|---:|---:|---:|
+| Self-trading | 2 of 12 | 1 of 12 | 10 of 18 | 10 of 18 |
+| Uniform sizes | 1 of 12 | 1 of 12 | 6 of 18 | 4 of 18 |
+| Volume / liquidity | 0 of 12 | 0 of 12 | 17 of 18 | 16 of 18 |
+| Pump | 0 of 12 | 0 of 12 | 11 of 18 | 11 of 18 |
+| Holders | **10 of 12** | 2 of 12 | 3 of 16 | 0 of 15 |
+| Overall Elevated or High | 2 of 12 | 0 of 12 | 15 of 18 | 14 of 18 |
 
-There is no ground truth, so these are raise rates, not false-positive rates. Two findings:
+There is no ground truth, so these are raise rates, not false-positive rates. Findings:
 
-- **The holder signal does not separate the cohorts.** It fires on 10 of 12 established tokens,
-  where treasury, vesting and exchange wallets hold most of the supply. It works as context, not
-  as a manipulation indicator, and carries the lowest weight (0.10) for that reason.
+- **The trading-pattern signals separate the cohorts.** Self-trading, uniform sizes and pump
+  rarely fire on established tokens and often on screened long-tail tokens.
+- **The first holder signal did not.** It scored all top holders and fired on 10 of 12
+  established tokens, where treasury, vesting and exchange wallets hold most of the supply; on
+  long-tail tokens, unlabelled pool vaults had the same effect. It now counts only holders with
+  DEX trades on record (methodology §5.6). The two established tokens it still raises (RAY, ORCA)
+  are raised by a falling holder count, not by concentration.
 - **Volume / liquidity fires on almost every screened token**, partly by construction: the screener
   ranks by 24 h volume. Like the screener's turnover flag, it ranks tokens; it should not be read
   on its own.
 
-The trading-pattern signals (self-trading, uniform sizes, pump) fire rarely on established
-tokens, and 2 of the 12 established tokens reach the overall Elevated level.
+[docs/calibration](docs/calibration/README.md) holds the latest run; the first is in git history.
 
 Other rules the code follows:
 

@@ -109,7 +109,7 @@ use Annex I as a well-known indicator framework.
 | 3 | Repeated identical sizes, round trips | A(d) position reversals |
 | 4 | Linked wallets: co-signed txs, direct SOL transfers, shared first funder (RPC) | A(c) linked persons |
 | 5 | Price and volume spike, then early buyers or top holders sell | A(e) concentrated then reversed, A(b) |
-| 6 | Holder concentration plus falling holder count | A(b) |
+| 6 | Concentration in top holders that trade (DEX trades on record) plus falling holder count | A(b) |
 
 A(f) (order book spoofing) and A(g) (reference price) do not apply to AMM pools. Say so in
 the UI instead of hiding it.

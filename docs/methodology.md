@@ -222,14 +222,15 @@ limitations. A signal without evidence is not shown as raised.
 | **Score** | Raised at ≥ 0.5. |
 | **Legitimate explanations** | Volatility around news, profit-taking by early buyers, ordinary liquidity rebalancing. |
 
-### 5.6 Holder concentration and holder trend
+### 5.6 Trading-holder concentration and holder trend
 
 | | |
 |---|---|
 | **Indicators** | Annex I A(b): transactions by persons with "a significant buying or selling position". 2016/522 Annex II §1 point 2a. |
-| **Logic** | Share of supply held by the top 10 holders, excluding accounts CoinGecko labels as liquidity pools (scored from 20% to 60%). Fall in holder count over 7 days (full score at −20%, needs ≥ 6 days of history). |
-| **Score** | The larger of the two. Raised at ≥ 0.5. |
-| **Legitimate explanations** | Treasury, vesting and exchange wallets are often unlabeled. |
+| **Logic** | Share of supply held by those of the top 10 holders (excluding accounts CoinGecko labels as liquidity pools) that have DEX buys or sells on record at CoinGecko, scored from 20% to 60%. Holders without any are shown as context and not scored; if no listed holder has a record, concentration is not scored at all, because "never traded" and "no history" cannot be told apart. Fall in holder count over 7 days (full score at −20%, needs ≥ 6 days of history). |
+| **Score** | The larger of the two. Raised at ≥ 0.5. Unavailable when neither part can be measured. |
+| **Legitimate explanations** | Early buyers and market makers can hold large trading positions without acting together. |
+| **Why trading holders only** | Annex I A(b) concerns transactions by persons with a significant position. A static holding by a treasury, vesting or exchange wallet is not such a transaction, and these wallets are usually unlabeled. The first version scored all top holders and was raised on 10 of 12 established tokens in the calibration run (§7). |
 | **Data limits** | CoinGecko holder data is beta, covers at most 40 holders on Solana, and can lag the chain (§4). |
 
 ### 5.7 Indicators not covered
@@ -281,18 +282,30 @@ two-stage surveillance funnel.
 - **Unit tests on real data.** Every signal has unit tests on recorded real responses and on
   synthetic edge cases, kept separate from recorded data.
 - **Accuracy checks against the chain** (§4).
-- **Population run** (`npm run calibrate`, results in [calibration/](calibration/README.md)).
-  On 2026-12-04, 12 established tokens and the first 18 screener tokens were scanned with the
-  app's pipeline (392 CoinGecko requests). Raise rates, established vs long tail:
-  self-trading 2/12 vs 10/18, uniform sizes 1/12 vs 6/18, volume/liquidity 0/12 vs 17/18,
-  pump 0/12 vs 11/18, holders **10/12** vs 3/16. Overall Elevated or High: 2/12 vs 15/18.
-  - The trading-pattern signals separate the cohorts; the holder signal does not. On established
-    tokens, unlabelled treasury, vesting and exchange wallets hold most of the supply, so the
-    concentration part is near full. The signal is kept as context at the lowest weight; a
-    revision would exclude known treasury and exchange wallets or score only the holder trend.
-  - Volume/liquidity is raised on 17 of 18 screener tokens, partly because the screener selects
-    by volume. It ranks; it does not establish suspicion on its own.
-  - No thresholds were changed after the run, so the figures describe the defaults in §12.
+- **Population runs** (`npm run calibrate`, latest results in [calibration/](calibration/README.md)).
+  12 established tokens and the first 18 screener tokens, scanned with the app's pipeline
+  (392 CoinGecko requests per run). Raise rates, established vs long tail:
+
+  | Signal | Run 1 (2026-12-04) | Run 2 (2026-12-04, revised holder signal) |
+  |---|---|---|
+  | Self-trading | 2/12 vs 10/18 | 1/12 vs 10/18 |
+  | Uniform sizes | 1/12 vs 6/18 | 1/12 vs 4/18 |
+  | Volume/liquidity | 0/12 vs 17/18 | 0/12 vs 16/18 |
+  | Pump | 0/12 vs 11/18 | 0/12 vs 11/18 |
+  | Holders | **10/12** vs 3/16 | 2/12 vs 0/15 |
+  | Overall Elevated or High | 2/12 vs 15/18 | 0/12 vs 14/18 |
+
+  - The trading-pattern signals separate the cohorts.
+  - Run 1's holder signal did not: unlabelled treasury, vesting and exchange wallets on
+    established tokens, and unlabelled pool vaults on long-tail tokens (cooked: one unlabelled
+    wallet with 93% of supply and no trades, while pool liquidity exceeded FDV), filled the
+    concentration part. Run 2 counts only holders with DEX trades on record (§5.6). Its two
+    established raises (RAY, ORCA) come from a falling holder count. On long-tail tokens the
+    signal now rarely fires, so it adds little there; it stays at the lowest weight (0.10).
+  - Volume/liquidity is raised on almost every screener token, partly because the screener
+    selects by volume. It ranks; it does not establish suspicion on its own.
+  - The long-tail cohort is re-read from the live screener, so 13 of its 18 tokens are the same
+    in both runs. No threshold was changed.
 
 **What does not exist yet, and would be required before relying on the thresholds:**
 
@@ -413,7 +426,7 @@ For this project:
 | Full price rise / give-back | +100% / 50% | 5.5 | Doubling then losing half the gain |
 | Hourly candles minimum | 48 | 5.5 | Two days of history before using the hourly view |
 | Min seller size | $100 | 5.5 | Excludes dust |
-| Concentration range | 20%–60% of supply | 5.6 | Below 20% is dispersed; above 60% leaves price control with a few holders |
+| Concentration range | 20%–60% of supply, trading holders only | 5.6 | Below 20% is dispersed; above 60% leaves price control with a few holders that trade |
 | Holder decline for full score | −20% in 7 days | 5.6 | A fifth of holders leaving in a week |
 | Overall levels | Elevated 25, High 50 | 6 | Prioritisation bands |
 
@@ -425,6 +438,9 @@ For this project:
   reserve counts only the token's own side and would double turnover.
 - 2026-12-04: limitations added for first-signer attribution and holder snapshot lag (accuracy
   checks).
+- 2026-12-04: holder concentration counts only top holders with DEX trades on record (§5.6). Reason:
+  the calibration run raised the all-holders version on 10 of 12 established tokens, driven by
+  treasury, vesting and exchange wallets. Thresholds unchanged.
 
 ## 13. Sources
 

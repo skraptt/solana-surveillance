@@ -19,7 +19,7 @@ const META: Record<SignalId, { title: string; annex: string[] }> = {
   "uniform-sizes": { title: "Repeated near-identical trade sizes", annex: ["A(d)"] },
   "wallet-cluster": { title: "Linked wallets", annex: ["A(c)"] },
   pump: { title: "Run-up followed by reversal or liquidity pull", annex: ["A(e)", "A(b)"] },
-  holders: { title: "Holder concentration and holder trend", annex: ["A(b)"] },
+  holders: { title: "Trading-holder concentration and holder trend", annex: ["A(b)"] },
 };
 
 export function failureReason(f: CgFailure): string {

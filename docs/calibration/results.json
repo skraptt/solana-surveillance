@@ -1,7 +1,7 @@
 {
   "source": "CoinGecko onchain API (https://www.coingecko.com/en/api)",
-  "startedAt": "2026-12-04T19:50:20.245Z",
-  "finishedAt": "2026-12-04T19:53:44.025Z",
+  "startedAt": "2026-12-04T20:13:26.160Z",
+  "finishedAt": "2026-12-04T20:16:41.322Z",
   "apiRequests": 392,
   "cohorts": [
     {
@@ -20,34 +20,34 @@
       "cohort": "established",
       "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
       "symbol": "JUP",
-      "scannedAt": "2026-12-04T19:50:21.145Z",
-      "fdvUsd": "1511958867.47775",
-      "volume24hUsd": "7236914.95633007",
-      "poolReserveUsd": "1487343.7252",
+      "scannedAt": "2026-12-04T20:13:27.156Z",
+      "fdvUsd": "1483813103.62201",
+      "volume24hUsd": "7207508.7618837",
+      "poolReserveUsd": "1465217.3163",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.10228525810731502,
+          "score": 0.08933605771389025,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 26 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 12 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.0235846578587238,
+          "score": 0.010282797523482618,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 26 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 12 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.234281683793329,
+          "score": 0.23502223385261392,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -65,15 +65,15 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 1,
+          "score": 0.013552919225084803,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.21550476289004364,
+        "score": 0.08575072261478686,
         "level": "low",
         "counted": 5
       }
@@ -82,34 +82,34 @@
       "cohort": "established",
       "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
       "symbol": "Bonk",
-      "scannedAt": "2026-12-04T19:50:28.426Z",
-      "fdvUsd": "171616306.705575",
-      "volume24hUsd": "607830.889207688",
-      "poolReserveUsd": "190915.6994",
+      "scannedAt": "2026-12-04T20:13:34.640Z",
+      "fdvUsd": "169631388.125799",
+      "volume24hUsd": "605677.395855271",
+      "poolReserveUsd": "189442.3061",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.09301883852531624,
+          "score": 0.02354462424173991,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 56 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 57 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.006804137640560558,
+          "score": 0.0057891808246931815,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 56 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 57 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.045563898683224274,
+          "score": 0.04581194362977851,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -127,15 +127,15 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.5175625,
+          "score": 0.023243665735620603,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.13435896333914027,
+        "score": 0.050699118307819376,
         "level": "low",
         "counted": 5
       }
@@ -144,29 +144,29 @@
       "cohort": "established",
       "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
       "symbol": "$WIF",
-      "scannedAt": "2026-12-04T19:50:34.073Z",
-      "fdvUsd": "136280259.981695",
-      "volume24hUsd": "587028.172694375",
-      "poolReserveUsd": "3690937.443",
+      "scannedAt": "2026-12-04T20:13:42.548Z",
+      "fdvUsd": "135115197.784146",
+      "volume24hUsd": "598047.279932411",
+      "poolReserveUsd": "3645244.3996",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.054780745764376644,
+          "score": 0.04002996020438156,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 75 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 68 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.10570488701496364,
+          "score": 0.08574203676295414,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 75 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 68 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -189,15 +189,15 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.6281375,
+          "score": 0.009251338712047842,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.13572284638525456,
+        "score": 0.05000942131451027,
         "level": "low",
         "counted": 5
       }
@@ -206,29 +206,29 @@
       "cohort": "established",
       "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
       "symbol": "RAY",
-      "scannedAt": "2026-12-04T19:50:39.270Z",
-      "fdvUsd": "666747862.914849",
-      "volume24hUsd": "4892184.63411392",
-      "poolReserveUsd": "5339395.0017",
+      "scannedAt": "2026-12-04T20:13:48.071Z",
+      "fdvUsd": "653697303.492105",
+      "volume24hUsd": "4946746.57948505",
+      "poolReserveUsd": "5286691.6744",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.04919321722376664,
+          "score": 0.016984828480159975,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 24 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 11 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.008134225342884329,
+          "score": 0.0005708360159746768,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 24 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 11 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -251,7 +251,7 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 1,
+          "score": 0.9921944800619059,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -259,7 +259,7 @@
         }
       ],
       "overall": {
-        "score": 0.17567869015812634,
+        "score": 0.16321974318469193,
         "level": "low",
         "counted": 5
       }
@@ -268,34 +268,34 @@
       "cohort": "established",
       "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
       "symbol": "PYTH",
-      "scannedAt": "2026-12-04T19:50:44.982Z",
-      "fdvUsd": "428017297.451954",
-      "volume24hUsd": "541783.921120784",
-      "poolReserveUsd": "245770.2505",
+      "scannedAt": "2026-12-04T20:13:57.188Z",
+      "fdvUsd": "416709886.839518",
+      "volume24hUsd": "545079.087217809",
+      "poolReserveUsd": "241538.8868",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.41641633645083037,
+          "score": 0.037963821036851114,
           "threshold": 0.25,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 67 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 64 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.04234293656355534,
+          "score": 0.1347494320977793,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 67 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 64 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.1115362960176855,
+          "score": 0.11688614668208964,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -313,16 +313,16 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.6418975,
+          "score": 0.011253253548716022,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.2768472966837331,
-        "level": "elevated",
+        "score": 0.09774530405617153,
+        "level": "low",
         "counted": 5
       }
     },
@@ -330,29 +330,29 @@
       "cohort": "established",
       "address": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
       "symbol": "JTO",
-      "scannedAt": "2026-12-04T19:50:52.587Z",
-      "fdvUsd": "180888401.924266",
-      "volume24hUsd": "337598.215508051",
-      "poolReserveUsd": "534635.4855",
+      "scannedAt": "2026-12-04T20:14:03.071Z",
+      "fdvUsd": "178475928.80435",
+      "volume24hUsd": "335858.051954948",
+      "poolReserveUsd": "529319.6076",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.007518998558235427,
+          "score": 0.2129749099905989,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 193 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 191 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.2085192815912588,
+          "score": 0.20941322627073988,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 193 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 191 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -375,15 +375,15 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.737115,
+          "score": 0.038046854201792525,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.1716063155816998,
+        "score": 0.14859538430694016,
         "level": "low",
         "counted": 5
       }
@@ -392,29 +392,29 @@
       "cohort": "established",
       "address": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
       "symbol": "ORCA",
-      "scannedAt": "2026-12-04T19:50:59.812Z",
-      "fdvUsd": "85373760.4073834",
-      "volume24hUsd": "617789.288103705",
-      "poolReserveUsd": "605530.1427",
+      "scannedAt": "2026-12-04T20:14:09.240Z",
+      "fdvUsd": "84250920.9859813",
+      "volume24hUsd": "611810.928458745",
+      "poolReserveUsd": "602740.7876",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.2069372406290361,
+          "score": 0.08043876612299822,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 109 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 99 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.12800447819999247,
+          "score": 0.06923033849954942,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 109 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 99 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -437,7 +437,7 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 1,
+          "score": 0.5255654202579223,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -445,7 +445,7 @@
         }
       ],
       "overall": {
-        "score": 0.24403628424554002,
+        "score": 0.13418103730081038,
         "level": "low",
         "counted": 5
       }
@@ -454,29 +454,29 @@
       "cohort": "established",
       "address": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
       "symbol": "W",
-      "scannedAt": "2026-12-04T19:51:08.732Z",
-      "fdvUsd": "79644844.3903644",
-      "volume24hUsd": "71502.8379015507",
-      "poolReserveUsd": "97714.3483",
+      "scannedAt": "2026-12-04T20:14:15.861Z",
+      "fdvUsd": "78595201.6276311",
+      "volume24hUsd": "73612.4170437152",
+      "poolReserveUsd": "97170.0343",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.004356487553544523,
+          "score": 0.4865232190035144,
           "threshold": 0.25,
-          "triggered": false,
+          "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 253 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 262 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.022648656509690026,
+          "score": 0.02902160016224959,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 253 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 262 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -490,7 +490,7 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.036808943637732884,
+          "score": 0.03052300247548874,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -499,7 +499,7 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.3868575,
+          "score": 0.02105881532962273,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -507,7 +507,7 @@
         }
       ],
       "overall": {
-        "score": 0.06316744886548277,
+        "score": 0.1677431585040951,
         "level": "low",
         "counted": 5
       }
@@ -516,29 +516,29 @@
       "cohort": "established",
       "address": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
       "symbol": "POPCAT",
-      "scannedAt": "2026-12-04T19:51:14.926Z",
-      "fdvUsd": "26146230.0510618",
-      "volume24hUsd": "326631.45923497",
-      "poolReserveUsd": "2115151.466",
+      "scannedAt": "2026-12-04T20:14:20.851Z",
+      "fdvUsd": "25778776.2729208",
+      "volume24hUsd": "327985.683373095",
+      "poolReserveUsd": "2087052.5215",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.2915631697706202,
+          "score": 0.07535084647002488,
           "threshold": 0.25,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 138 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 131 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.1360943956606234,
+          "score": 0.10681763415106335,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 138 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 131 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -561,7 +561,7 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.460295,
+          "score": 0.015761757762847283,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -569,7 +569,7 @@
         }
       ],
       "overall": {
-        "score": 0.20505206638479445,
+        "score": 0.07642966729067183,
         "level": "low",
         "counted": 5
       }
@@ -578,29 +578,29 @@
       "cohort": "established",
       "address": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
       "symbol": "RENDER",
-      "scannedAt": "2026-12-04T19:51:21.119Z",
-      "fdvUsd": "563349698.915972",
-      "volume24hUsd": "312459.248142569",
-      "poolReserveUsd": "251243.718",
+      "scannedAt": "2026-12-04T20:14:26.659Z",
+      "fdvUsd": "556069722.277543",
+      "volume24hUsd": "289862.163034869",
+      "poolReserveUsd": "248607.0936",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.000549480069749743,
+          "score": 0.01783680422020187,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 169 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 173 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.05370184918086185,
+          "score": 0.05764872496266783,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 169 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 173 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -614,7 +614,7 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.01885382989328673,
+          "score": 0.012991835209419827,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -623,15 +623,15 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.658255,
+          "score": 0,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.09723614171653008,
+        "score": 0.019631096051668257,
         "level": "low",
         "counted": 5
       }
@@ -640,29 +640,29 @@
       "cohort": "established",
       "address": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
       "symbol": "MEW",
-      "scannedAt": "2026-12-04T19:51:26.498Z",
-      "fdvUsd": "24318236.0316944",
-      "volume24hUsd": "195829.668598294",
-      "poolReserveUsd": "5596964.9456",
+      "scannedAt": "2026-12-04T20:14:32.890Z",
+      "fdvUsd": "24191361.4203117",
+      "volume24hUsd": "196208.183078669",
+      "poolReserveUsd": "5532912.2819",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.09737578629209076,
+          "score": 0.09431997293086451,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 1029 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 1019 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.0000766266348755845,
+          "score": 0.00007690374147917016,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 1029 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 1019 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -685,15 +685,15 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 1,
+          "score": 0.006509419512942257,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.18227398442169873,
+        "score": 0.05713277214292148,
         "level": "low",
         "counted": 5
       }
@@ -702,29 +702,29 @@
       "cohort": "established",
       "address": "TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6",
       "symbol": "TNSR",
-      "scannedAt": "2026-12-04T19:51:33.363Z",
-      "fdvUsd": "12999917.4036306",
-      "volume24hUsd": "5533.1839292536",
-      "poolReserveUsd": "23929.3064",
+      "scannedAt": "2026-12-04T20:14:39.426Z",
+      "fdvUsd": "12905504.2983715",
+      "volume24hUsd": "5503.7029120483",
+      "poolReserveUsd": "23935.8894",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.21796727983567193,
+          "score": 0.21118545806387834,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 951 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 968 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.2512886337318086,
+          "score": 0.25318421946731734,
           "threshold": 0.25,
           "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 951 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 968 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -747,78 +747,16 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 1,
+          "score": 0,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
         }
       ],
       "overall": {
-        "score": 0.3341140219437135,
-        "level": "elevated",
-        "counted": 5
-      }
-    },
-    {
-      "cohort": "long-tail",
-      "address": "3cHV8ycpo5jYMMUF5S7Pq16DKCXd5etXC29YVbikUjFH",
-      "symbol": "ACR",
-      "scannedAt": "2026-12-04T19:51:39.633Z",
-      "fdvUsd": "207946.25806092",
-      "volume24hUsd": "32527122.6677895",
-      "poolReserveUsd": "180117.4012",
-      "error": null,
-      "signals": [
-        {
-          "id": "self-trading",
-          "status": "ok",
-          "score": 0.9999917391263654,
-          "threshold": 0.25,
-          "triggered": true,
-          "reason": null,
-          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "uniform-sizes",
-          "status": "ok",
-          "score": 0.9999917391263654,
-          "threshold": 0.25,
-          "triggered": true,
-          "reason": null,
-          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "volume-liquidity",
-          "status": "ok",
-          "score": 1,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "CoinGecko 24h rolling volume and current liquidity"
-        },
-        {
-          "id": "pump",
-          "status": "ok",
-          "score": 0.500606242606075,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "59 5m candles of the deepest pool, plus its latest liquidity events"
-        },
-        {
-          "id": "holders",
-          "status": "ok",
-          "score": 0.01091,
-          "threshold": 0.5,
-          "triggered": false,
-          "reason": null,
-          "window": "top 40 holders now"
-        }
-      ],
-      "overall": {
-        "score": 0.7515111802147015,
-        "level": "high",
+        "score": 0.2073501249654359,
+        "level": "low",
         "counted": 5
       }
     },
@@ -826,10 +764,10 @@
       "cohort": "long-tail",
       "address": "HbSbUbF4hCMKEQUHgAi3TgyZrAqNZKqwaNNk2LVNb9gc",
       "symbol": "WOLF",
-      "scannedAt": "2026-12-04T19:51:45.412Z",
+      "scannedAt": "2026-12-04T20:14:50.369Z",
       "fdvUsd": "149705.280514304",
       "volume24hUsd": "1800829.92029107",
-      "poolReserveUsd": "11095.2684",
+      "poolReserveUsd": "11024.6023",
       "error": null,
       "signals": [
         {
@@ -886,31 +824,31 @@
     },
     {
       "cohort": "long-tail",
-      "address": "Dg7vgLgKvtYcCbzkVZZxMKBqnusT9rzfdmrnQiFiTy6N",
-      "symbol": "QRL",
-      "scannedAt": "2026-12-04T19:51:51.333Z",
-      "fdvUsd": "115046.861577025",
-      "volume24hUsd": "20189443.9065456",
-      "poolReserveUsd": "190478.4092",
+      "address": "EGtnHN5ZeB7avsSvC3aBgmcvzjxheVfd4Y6TJUMmBNYS",
+      "symbol": "机遇",
+      "scannedAt": "2026-12-04T20:14:56.797Z",
+      "fdvUsd": "965986.83999789",
+      "volume24hUsd": "2201394.57710843",
+      "poolReserveUsd": "18254.5545",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.9999684713169547,
+          "score": 0.5815302976048944,
           "threshold": 0.25,
           "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 3 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.9999684713169547,
+          "score": 0.0000057675139131526805,
           "threshold": 0.25,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 3 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
@@ -924,11 +862,11 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.028424527738803246,
+          "score": 1,
           "threshold": 0.5,
-          "triggered": false,
+          "triggered": true,
           "reason": null,
-          "window": "42 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "13 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
@@ -941,7 +879,7 @@
         }
       ],
       "overall": {
-        "score": 0.7223889915350608,
+        "score": 0.6362620564690152,
         "level": "high",
         "counted": 4
       }
@@ -950,34 +888,34 @@
       "cohort": "long-tail",
       "address": "D5fZQPVP9pY7TExz6BK77h2yvniURPQuEDY5JWVm2GHi",
       "symbol": "MRV",
-      "scannedAt": "2026-12-04T19:51:57.546Z",
-      "fdvUsd": "375117.283504575",
-      "volume24hUsd": "18701057.168056",
-      "poolReserveUsd": "217362.9923",
+      "scannedAt": "2026-12-04T20:15:02.812Z",
+      "fdvUsd": "377817.804982391",
+      "volume24hUsd": "18977588.6972948",
+      "poolReserveUsd": "218186.5001",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.9999998233448331,
+          "score": 0.9999997283309979,
           "threshold": 0.25,
           "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 45 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 57 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.006590579656458283,
+          "score": 0,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 45 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 57 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.9677412971441661,
+          "score": 0.9698711274158516,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -986,24 +924,24 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.35571433247109435,
+          "score": 0.3543717492808994,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
-          "window": "60 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "64 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.6588275,
+          "score": 0.12874,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 40 holders now"
         }
       ],
       "overall": {
-        "score": 0.6059853612416407,
+        "score": 0.5384192433506432,
         "level": "high",
         "counted": 5
       }
@@ -1012,16 +950,16 @@
       "cohort": "long-tail",
       "address": "9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump",
       "symbol": "QEPE",
-      "scannedAt": "2026-12-04T19:52:04.433Z",
-      "fdvUsd": "627767.560872544",
-      "volume24hUsd": "3929652.73721545",
-      "poolReserveUsd": "59169.7458",
+      "scannedAt": "2026-12-04T20:15:07.909Z",
+      "fdvUsd": "558543.019661318",
+      "volume24hUsd": "3645015.93905583",
+      "poolReserveUsd": "54573.2345",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.0031051115881990405,
+          "score": 0.011572925904283923,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
@@ -1030,7 +968,7 @@
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.005720087765386867,
+          "score": 0.0010270083573351591,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
@@ -1039,7 +977,7 @@
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.9110168006247495,
+          "score": 0.9120380952699566,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1052,7 +990,7 @@
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
-          "window": "285 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "288 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
@@ -1065,8 +1003,70 @@
         }
       ],
       "overall": {
-        "score": 0.371215901405416,
+        "score": 0.37310980282083367,
         "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG",
+      "symbol": "wNEAR",
+      "scannedAt": "2026-12-04T20:15:17.445Z",
+      "fdvUsd": "8878644.95774447",
+      "volume24hUsd": "4538902.41925628",
+      "poolReserveUsd": "1370510.5728",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.06926298458062202,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 41 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.06195907083563331,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 41 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.3157351133132125,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "168 1h candles of the deepest pool"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0.27752182879206705,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 40 holders now, holder count from 2026-11-27 to 2026-12-04"
+        }
+      ],
+      "overall": {
+        "score": 0.14688601539043716,
+        "level": "low",
         "counted": 5
       }
     },
@@ -1074,34 +1074,34 @@
       "cohort": "long-tail",
       "address": "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh",
       "symbol": "OPCAT",
-      "scannedAt": "2026-12-04T19:52:10.953Z",
-      "fdvUsd": "117874.645646393",
-      "volume24hUsd": "2233190.0337062",
-      "poolReserveUsd": "30562.6986",
+      "scannedAt": "2026-12-04T20:15:23.464Z",
+      "fdvUsd": "80415.1447214892",
+      "volume24hUsd": "2243442.87052193",
+      "poolReserveUsd": "25268.8789",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.00980735584597783,
+          "score": 0.011688210068800334,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 231 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 228 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.03166783609995956,
+          "score": 0.0015087172223236334,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 231 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 228 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.8971171513798333,
+          "score": 0.9353410034744032,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1114,12 +1114,12 @@
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
-          "window": "271 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "275 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
           "status": "ok",
-          "score": 0.1320475,
+          "score": 0,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -1127,8 +1127,132 @@
         }
       ],
       "overall": {
-        "score": 0.38764809939308964,
+        "score": 0.37085307555998626,
         "level": "elevated",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "He7DTMP8exAaky86cF4TCqzMxDptCnvWBCXo9UgZS866",
+      "symbol": "QRL",
+      "scannedAt": "2026-12-04T20:15:29.026Z",
+      "fdvUsd": "72940.7353411372",
+      "volume24hUsd": "9821753.39966735",
+      "poolReserveUsd": "125234.441",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 11 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 11 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.9497561290420317,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 0.02998049337231379,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "30 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "unavailable",
+          "score": null,
+          "threshold": null,
+          "triggered": false,
+          "reason": "CoinGecko returned no holder data for this token.",
+          "window": null
+        }
+      ],
+      "overall": {
+        "score": 0.7156738736838085,
+        "level": "high",
+        "counted": 4
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "CvxvhhkYTRKR4QbktPF3DU4wLfxRPDrk6MfmBJtzv4Ka",
+      "symbol": "SEYONG",
+      "scannedAt": "2026-12-04T20:15:33.582Z",
+      "fdvUsd": "94792.0290757943",
+      "volume24hUsd": "1752379.20454917",
+      "poolReserveUsd": "23184.5082",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.939731231605724,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.9392149387626718,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "15 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 19 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.6610678772221228,
+        "level": "high",
         "counted": 5
       }
     },
@@ -1136,7 +1260,7 @@
       "cohort": "long-tail",
       "address": "FnTHvrhifpF8n8QEannssKqG8r1eW9MFz4rxdpfNTTWW",
       "symbol": "cooked",
-      "scannedAt": "2026-12-04T19:52:16.114Z",
+      "scannedAt": "2026-12-04T20:15:39.098Z",
       "fdvUsd": "96932.3122984409",
       "volume24hUsd": "10722141.4634691",
       "poolReserveUsd": "158909.3616",
@@ -1181,15 +1305,77 @@
         {
           "id": "holders",
           "status": "ok",
-          "score": 1,
+          "score": 0,
           "threshold": 0.5,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
           "window": "top 24 holders now"
         }
       ],
       "overall": {
-        "score": 0.9893151825945127,
+        "score": 0.8643151825945127,
+        "level": "high",
+        "counted": 5
+      }
+    },
+    {
+      "cohort": "long-tail",
+      "address": "8nA4e9Tvtn88rq7epQVsBH6mqLeQxotGEXFhHAsExS5G",
+      "symbol": "JESUS",
+      "scannedAt": "2026-12-04T20:15:44.722Z",
+      "fdvUsd": "111263.155095683",
+      "volume24hUsd": "1705836.89469659",
+      "poolReserveUsd": "26509.9389",
+      "error": null,
+      "signals": [
+        {
+          "id": "self-trading",
+          "status": "ok",
+          "score": 0.8982024517460139,
+          "threshold": 0.25,
+          "triggered": true,
+          "reason": null,
+          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "uniform-sizes",
+          "status": "ok",
+          "score": 0.07739325246850334,
+          "threshold": 0.25,
+          "triggered": false,
+          "reason": null,
+          "window": "1500 trades across all pools over 8 min (most recent only: more trades existed)"
+        },
+        {
+          "id": "volume-liquidity",
+          "status": "ok",
+          "score": 0.904264170118784,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "CoinGecko 24h rolling volume and current liquidity"
+        },
+        {
+          "id": "pump",
+          "status": "ok",
+          "score": 1,
+          "threshold": 0.5,
+          "triggered": true,
+          "reason": null,
+          "window": "13 5m candles of the deepest pool, plus its latest liquidity events"
+        },
+        {
+          "id": "holders",
+          "status": "ok",
+          "score": 0,
+          "threshold": 0.5,
+          "triggered": false,
+          "reason": null,
+          "window": "top 21 holders now"
+        }
+      ],
+      "overall": {
+        "score": 0.6582325222733219,
         "level": "high",
         "counted": 5
       }
@@ -1198,10 +1384,10 @@
       "cohort": "long-tail",
       "address": "9hqbTzRhLYysW4xGjx2fDJ4AtJavunYcpSdhktbP6qbV",
       "symbol": "PUFF",
-      "scannedAt": "2026-12-04T19:52:22.350Z",
+      "scannedAt": "2026-12-04T20:15:50.903Z",
       "fdvUsd": "21397.6522274177",
       "volume24hUsd": "2038259.04448367",
-      "poolReserveUsd": "33361.5076",
+      "poolReserveUsd": "32941.4047",
       "error": null,
       "signals": [
         {
@@ -1225,7 +1411,7 @@
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.8930050073308328,
+          "score": 0.8957567840865911,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1251,43 +1437,43 @@
         }
       ],
       "overall": {
-        "score": 0.470245998942232,
+        "score": 0.4705899710367018,
         "level": "elevated",
         "counted": 5
       }
     },
     {
       "cohort": "long-tail",
-      "address": "7zdxqZNyGeyQyy2PaQKnfti3mS9pjRmbUYqPWCaccbmk",
-      "symbol": "PASCAL",
-      "scannedAt": "2026-12-04T19:52:28.357Z",
-      "fdvUsd": "125997.52049193",
-      "volume24hUsd": "10112841.0420988",
-      "poolReserveUsd": "174036.803",
+      "address": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
+      "symbol": "Jesus",
+      "scannedAt": "2026-12-04T20:15:56.903Z",
+      "fdvUsd": "740914.536984928",
+      "volume24hUsd": "5195451.29990292",
+      "poolReserveUsd": "78377.586",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.9999999999995409,
+          "score": 0.1442314138286975,
           "threshold": 0.25,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.25614880676329477,
+          "score": 0.061653132387105146,
           "threshold": 0.25,
-          "triggered": true,
+          "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 6 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.8836061049593443,
+          "score": 0.7408698886385737,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1300,69 +1486,7 @@
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
-          "window": "21 5m candles of the deepest pool, plus its latest liquidity events"
-        },
-        {
-          "id": "holders",
-          "status": "ok",
-          "score": 0.087715,
-          "threshold": 0.5,
-          "triggered": false,
-          "reason": null,
-          "window": "top 40 holders now"
-        }
-      ],
-      "overall": {
-        "score": 0.7319430393878925,
-        "level": "high",
-        "counted": 5
-      }
-    },
-    {
-      "cohort": "long-tail",
-      "address": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
-      "symbol": "Jesus",
-      "scannedAt": "2026-12-04T19:52:35.216Z",
-      "fdvUsd": "881577.735396934",
-      "volume24hUsd": "5083417.11386112",
-      "poolReserveUsd": "83127.4078",
-      "error": null,
-      "signals": [
-        {
-          "id": "self-trading",
-          "status": "ok",
-          "score": 0.08184363211040539,
-          "threshold": 0.25,
-          "triggered": false,
-          "reason": null,
-          "window": "1500 trades across all pools over 14 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "uniform-sizes",
-          "status": "ok",
-          "score": 0.012103492499293066,
-          "threshold": 0.25,
-          "triggered": false,
-          "reason": null,
-          "window": "1500 trades across all pools over 14 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "volume-liquidity",
-          "status": "ok",
-          "score": 0.7222675885074462,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "CoinGecko 24h rolling volume and current liquidity"
-        },
-        {
-          "id": "pump",
-          "status": "ok",
-          "score": 0.7634021074139064,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "158 5m candles of the deepest pool"
+          "window": "162 5m candles of the deepest pool"
         },
         {
           "id": "holders",
@@ -1375,7 +1499,7 @@
         }
       ],
       "overall": {
-        "score": 0.30897951529502654,
+        "score": 0.39924101522387195,
         "level": "elevated",
         "counted": 5
       }
@@ -1384,34 +1508,34 @@
       "cohort": "long-tail",
       "address": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
       "symbol": "ANT",
-      "scannedAt": "2026-12-04T19:52:42.587Z",
+      "scannedAt": "2026-12-04T20:16:02.186Z",
       "fdvUsd": "0.0",
-      "volume24hUsd": "59993648.2743676",
-      "poolReserveUsd": "3126686.6745",
+      "volume24hUsd": "61848470.4908673",
+      "poolReserveUsd": "3134198.7304",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.2296301897462951,
+          "score": 0.0217646270573144,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 16 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 5 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.09542112588495552,
+          "score": 0.11882277644428389,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 16 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 5 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.5394715148485341,
+          "score": 0.5457718871175474,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1420,7 +1544,7 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.29133961001150327,
+          "score": 0.13901838879913242,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -1437,19 +1561,19 @@
         }
       ],
       "overall": {
-        "score": 0.22991973725808895,
+        "score": 0.13205679962819053,
         "level": "low",
         "counted": 5
       }
     },
     {
       "cohort": "long-tail",
-      "address": "AYcuapGC9x1mmKrWY2aSRiPtyseK4otP7JnLtqDLyUHF",
-      "symbol": "G0TF",
-      "scannedAt": "2026-12-04T19:52:50.285Z",
-      "fdvUsd": "101444.168036434",
-      "volume24hUsd": "6626109.2062425",
-      "poolReserveUsd": "131396.7324",
+      "address": "6FP1oJMzicsMezuoagnBL3K1LeY7dNDUtQ661jXyjC9m",
+      "symbol": "Counterpar",
+      "scannedAt": "2026-12-04T20:16:09.256Z",
+      "fdvUsd": "88283.197426399",
+      "volume24hUsd": "5434737.98137574",
+      "poolReserveUsd": "120380.5075",
       "error": null,
       "signals": [
         {
@@ -1459,21 +1583,21 @@
           "threshold": 0.25,
           "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 13 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.1535170590837367,
+          "score": 0.25056187799030716,
           "threshold": 0.25,
-          "triggered": false,
+          "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 13 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.8597697232820078,
+          "score": 0.8319778307411063,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1482,122 +1606,60 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.005233957977082541,
+          "score": 0.01658930221798559,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
-          "window": "20 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "19 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
-          "status": "ok",
-          "score": 0,
-          "threshold": 0.5,
+          "status": "unavailable",
+          "score": null,
+          "threshold": null,
           "triggered": false,
-          "reason": null,
-          "window": "top 40 holders now"
+          "reason": "CoinGecko returned no holder data for this token.",
+          "window": null
         }
       ],
       "overall": {
-        "score": 0.4500641534827223,
-        "level": "elevated",
-        "counted": 5
-      }
-    },
-    {
-      "cohort": "long-tail",
-      "address": "5HSxYQdBwTvF16JczDbAn6aWLh4Ko1nQ78cncjLoHfUb",
-      "symbol": "PQM",
-      "scannedAt": "2026-12-04T19:52:56.432Z",
-      "fdvUsd": "134479.90723192",
-      "volume24hUsd": "6232805.36631482",
-      "poolReserveUsd": "212192.5117",
-      "error": null,
-      "signals": [
-        {
-          "id": "self-trading",
-          "status": "ok",
-          "score": 0.9999999999993607,
-          "threshold": 0.25,
-          "triggered": true,
-          "reason": null,
-          "window": "1500 trades across all pools over 17 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "uniform-sizes",
-          "status": "ok",
-          "score": 0.9999999999993607,
-          "threshold": 0.25,
-          "triggered": true,
-          "reason": null,
-          "window": "1500 trades across all pools over 17 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "volume-liquidity",
-          "status": "ok",
-          "score": 0.7339767558648932,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "CoinGecko 24h rolling volume and current liquidity"
-        },
-        {
-          "id": "pump",
-          "status": "ok",
-          "score": 1,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "39 5m candles of the deepest pool, plus its latest liquidity events"
-        },
-        {
-          "id": "holders",
-          "status": "ok",
-          "score": 1,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "top 24 holders now"
-        }
-      ],
-      "overall": {
-        "score": 0.9667470944827921,
+        "score": 0.5344284645946483,
         "level": "high",
-        "counted": 5
+        "counted": 4
       }
     },
     {
       "cohort": "long-tail",
       "address": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
       "symbol": "Pois",
-      "scannedAt": "2026-12-04T19:53:06.455Z",
-      "fdvUsd": "1887932.53723946",
-      "volume24hUsd": "4679429.82802381",
-      "poolReserveUsd": "183738.8163",
+      "scannedAt": "2026-12-04T20:16:13.503Z",
+      "fdvUsd": "2080727.55229648",
+      "volume24hUsd": "4725164.44065628",
+      "poolReserveUsd": "189589.6248",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.014042903676572828,
+          "score": 0.03404673303867404,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 42 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 43 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.021117746754188396,
+          "score": 0.06844886119327206,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 42 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 43 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.5454014908682012,
+          "score": 0.5409572769601124,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1606,11 +1668,11 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.9747022575063667,
+          "score": 0.846070466751062,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
-          "window": "153 1h candles of the deepest pool"
+          "window": "154 1h candles of the deepest pool"
         },
         {
           "id": "holders",
@@ -1623,7 +1685,7 @@
         }
       ],
       "overall": {
-        "score": 0.33501311065045625,
+        "score": 0.31742541685610376,
         "level": "elevated",
         "counted": 5
       }
@@ -1632,34 +1694,34 @@
       "cohort": "long-tail",
       "address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
       "symbol": "HYPE",
-      "scannedAt": "2026-12-04T19:53:13.872Z",
-      "fdvUsd": "39012623.1464343",
-      "volume24hUsd": "30700191.9827804",
-      "poolReserveUsd": "2631900.0243",
+      "scannedAt": "2026-12-04T20:16:22.324Z",
+      "fdvUsd": "38343521.8817898",
+      "volume24hUsd": "29630536.9823563",
+      "poolReserveUsd": "2604251.8979",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.09200081583394938,
+          "score": 0.10691897977260431,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 19 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.07845305828496912,
+          "score": 0.2193882938079448,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 19 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.3213930786720737,
+          "score": 0.3175348007458696,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
@@ -1685,7 +1747,7 @@
         }
       ],
       "overall": {
-        "score": 0.14076437625996582,
+        "score": 0.1713693744105779,
         "level": "low",
         "counted": 5
       }
@@ -1694,34 +1756,34 @@
       "cohort": "long-tail",
       "address": "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump",
       "symbol": "QI",
-      "scannedAt": "2026-12-04T19:53:19.816Z",
-      "fdvUsd": "3412246.86623937",
-      "volume24hUsd": "2231953.39155832",
-      "poolReserveUsd": "130608.2135",
+      "scannedAt": "2026-12-04T20:16:29.006Z",
+      "fdvUsd": "3419272.42061084",
+      "volume24hUsd": "2449562.89627165",
+      "poolReserveUsd": "128856.39",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.12476658490953725,
+          "score": 0.0006652034808245985,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 4 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.00004974778433217744,
+          "score": 0.0010332856941763179,
           "threshold": 0.25,
           "triggered": false,
           "reason": null,
-          "window": "1500 trades across all pools over 4 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 9 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 0.6238291585567406,
+          "score": 0.6390086661006089,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1730,11 +1792,11 @@
         {
           "id": "pump",
           "status": "ok",
-          "score": 0.15490818245338156,
+          "score": 0.3467921183524972,
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
-          "window": "209 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "214 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
@@ -1747,43 +1809,43 @@
         }
       ],
       "overall": {
-        "score": 0.17165613842673064,
+        "score": 0.18292729250611617,
         "level": "low",
         "counted": 5
       }
     },
     {
       "cohort": "long-tail",
-      "address": "AwkjRLtSeoJ3mjdxATSpkG2z9oW4JP9L9dheqTp2pump",
-      "symbol": "Jordglob",
-      "scannedAt": "2026-12-04T19:53:25.444Z",
-      "fdvUsd": "34846.8707845095",
-      "volume24hUsd": "4179808.69033425",
-      "poolReserveUsd": "13742.7401",
+      "address": "5HSxYQdBwTvF16JczDbAn6aWLh4Ko1nQ78cncjLoHfUb",
+      "symbol": "PQM",
+      "scannedAt": "2026-12-04T20:16:35.008Z",
+      "fdvUsd": "134479.90723192",
+      "volume24hUsd": "3416487.51877174",
+      "poolReserveUsd": "210913.8694",
       "error": null,
       "signals": [
         {
           "id": "self-trading",
           "status": "ok",
-          "score": 0.006447100704880799,
+          "score": 0.9999999999993607,
           "threshold": 0.25,
-          "triggered": false,
+          "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 191 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 17 min (most recent only: more trades existed)"
         },
         {
           "id": "uniform-sizes",
           "status": "ok",
-          "score": 0.04715285874333198,
+          "score": 0.9999999999993607,
           "threshold": 0.25,
-          "triggered": false,
+          "triggered": true,
           "reason": null,
-          "window": "1500 trades across all pools over 191 min (most recent only: more trades existed)"
+          "window": "1500 trades across all pools over 17 min (most recent only: more trades existed)"
         },
         {
           "id": "volume-liquidity",
           "status": "ok",
-          "score": 1,
+          "score": 0.6047373496041042,
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
@@ -1796,7 +1858,7 @@
           "threshold": 0.5,
           "triggered": true,
           "reason": null,
-          "window": "226 5m candles of the deepest pool, plus its latest liquidity events"
+          "window": "39 5m candles of the deepest pool, plus its latest liquidity events"
         },
         {
           "id": "holders",
@@ -1805,75 +1867,13 @@
           "threshold": 0.5,
           "triggered": false,
           "reason": null,
-          "window": "top 40 holders now"
+          "window": "top 24 holders now"
         }
       ],
       "overall": {
-        "score": 0.38585587998465004,
-        "level": "elevated",
-        "counted": 5
-      }
-    },
-    {
-      "cohort": "long-tail",
-      "address": "He7DTMP8exAaky86cF4TCqzMxDptCnvWBCXo9UgZS866",
-      "symbol": "QRL",
-      "scannedAt": "2026-12-04T19:53:36.644Z",
-      "fdvUsd": "67979.6284083097",
-      "volume24hUsd": "8620116.27179481",
-      "poolReserveUsd": "118904.112",
-      "error": null,
-      "signals": [
-        {
-          "id": "self-trading",
-          "status": "ok",
-          "score": 1,
-          "threshold": 0.25,
-          "triggered": true,
-          "reason": null,
-          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "uniform-sizes",
-          "status": "ok",
-          "score": 1,
-          "threshold": 0.25,
-          "triggered": true,
-          "reason": null,
-          "window": "1500 trades across all pools over 15 min (most recent only: more trades existed)"
-        },
-        {
-          "id": "volume-liquidity",
-          "status": "ok",
-          "score": 0.9301581249754555,
-          "threshold": 0.5,
-          "triggered": true,
-          "reason": null,
-          "window": "CoinGecko 24h rolling volume and current liquidity"
-        },
-        {
-          "id": "pump",
-          "status": "ok",
-          "score": 0.06764487074895367,
-          "threshold": 0.5,
-          "triggered": false,
-          "reason": null,
-          "window": "25 5m candles of the deepest pool, plus its latest liquidity events"
-        },
-        {
-          "id": "holders",
-          "status": "unavailable",
-          "score": null,
-          "threshold": null,
-          "triggered": false,
-          "reason": "CoinGecko returned no holder data for this token.",
-          "window": null
-        }
-      ],
-      "overall": {
-        "score": 0.7236354094961948,
+        "score": 0.8255921687001935,
         "level": "high",
-        "counted": 4
+        "counted": 5
       }
     }
   ]

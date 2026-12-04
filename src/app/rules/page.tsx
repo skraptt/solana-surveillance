@@ -91,12 +91,13 @@ const RULES: Rule[] = [
   },
   {
     id: "holders",
-    title: "Holder concentration and holder trend",
+    title: "Trading-holder concentration and holder trend",
     annex: "A(b)",
     practice: "2016/522 Annex II 1.2a significant buying or selling position",
-    score: "Larger of: top-holder concentration score, and 7-day holder decline score",
+    score: "Larger of: concentration in top holders with DEX trades on record, and 7-day holder decline",
     params: [
-      ["Top holders counted (pools excluded)", String(HOLDERS.topN)],
+      ["Top holders considered (pools excluded)", String(HOLDERS.topN)],
+      ["Counted towards concentration", "holders with DEX buys or sells on record"],
       ["Concentration scored from / to", `${HOLDERS.concentrationFloorPct}% / ${HOLDERS.concentrationFullPct}% of supply`],
       ["Holder decline for full score", `−${pct(HOLDERS.fullDecline)} in ${HOLDERS.trendDays} days`],
       ["History needed for the trend", `${HOLDERS.minHistoryDays} days`],
