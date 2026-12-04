@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { formatNumber, formatPct, formatUsdAmount, shortAddress, solscanAccount } from "@/lib/format";
+import { recordScan } from "@/lib/alerts/store";
 import { overallRisk, type RiskLevel } from "@/lib/scan/overall";
 import { SCREEN, type ScreenFlag, type ScreenRow } from "@/lib/screen/screen";
 import type { Signal } from "@/lib/signals/types";
@@ -44,7 +45,9 @@ export function ScreenTable({ rows }: { rows: ScreenRow[] }) {
         const res = await fetch(`/api/scan/${r.token.address}`);
         const body = await res.json();
         if (!res.ok) throw new Error(body?.error?.message ?? `HTTP ${res.status}`);
-        const o = overallRisk(body.report.signals as Signal[]);
+        const signals = body.report.signals as Signal[];
+        recordScan({ address: r.token.address, symbol: body.report.token.symbol ?? r.token.symbol, name: body.report.token.name ?? r.token.name }, signals);
+        const o = overallRisk(signals);
         setScans((s) => ({ ...s, [r.token.address]: { state: "done", level: o.level, score: o.score, raised: o.triggered.length, counted: o.counted } }));
       } catch (e) {
         setScans((s) => ({ ...s, [r.token.address]: { state: "error", message: (e as Error).message } }));

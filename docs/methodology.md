@@ -120,7 +120,7 @@ requirement, what the app does and what a deploying firm would still need.
 | Recital 11: analysis should use "all the information publicly available, including information about transactions embedded in a public ledger system" | Public ledger data is the app's main input. | Should be combined with the firm's internal data. |
 | Art. 3(2) and 5(1): "an appropriate level of human analysis" | Every signal shows its evidence and limitations so that a person can analyse it. No decision is automated. | Trained analysts and a case workflow (Art. 4, training). |
 | Recital 10: firms "should not notify all orders received or transactions conducted that have triggered an internal alert" | Output is worded as "risk signal", never as a finding. Raised signals are a reason to analyse, not to report. | — |
-| Art. 3(5): keep the analysis "and the reasons for submitting or not submitting a STOR" for 5 years | Not implemented. Scans are not stored. | Case records with disposition and rationale (§10). |
+| Art. 3(5): keep the analysis "and the reasons for submitting or not submitting a STOR" for 5 years | Partly. Every raised signal becomes an alert in the analyst's browser with its evidence snapshot, a status history, and a required reason for closing. | Server-side records kept for 5 years, with access control (§10). |
 | Art. 2(3)(b)-(c): annual audit and internal review; documented in writing, kept 5 years | This document, the parameter register (§12) and the accuracy reports. | A review owner, a cycle and versioned records. |
 | Art. 5(3): no tipping-off | The app is public. | Alert access must be restricted and logged (recital 2). See §9. |
 
@@ -342,7 +342,7 @@ For this project:
 | Methodology (this document), versioned in git | `docs/methodology.md` |
 | Parameter register with change log | §12 |
 | Accuracy validation, re-runnable | `docs/accuracy/`, `npm run verify-accuracy` |
-| Case records (analysis, disposition, reasons, 5-year retention) | **Not implemented**: next step for a deployment |
+| Alert records (evidence snapshot, status history, closing reason) | `/alerts`, browser storage only: no retention guarantee, no 5-year archive |
 | Review cycle | Before each release; annually in a deployment |
 
 ## 11. Known limitations

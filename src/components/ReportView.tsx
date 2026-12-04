@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { formatNumber, formatTime, formatUsd, formatUsdAmount, shortAddress, solscanToken } from "@/lib/format";
+import { recordScan } from "@/lib/alerts/store";
 import { LEVELS, overallRisk, type RiskLevel } from "@/lib/scan/overall";
 import type { ScanReport } from "@/lib/scan/report";
 import type { AvailableSignal, Signal } from "@/lib/signals/types";
@@ -62,6 +63,10 @@ export function ReportView({ report }: { report: ScanReport }) {
   const overall = useMemo(() => overallRisk(signals), [signals]);
   const style = LEVEL_STYLE[overall.level];
   const t = report.token;
+  // Raised signals go to the alert queue (this browser only).
+  useEffect(() => {
+    recordScan({ address: t.address, symbol: t.symbol, name: t.name }, signals);
+  }, [signals, t.address, t.symbol, t.name]);
   const byId = new Map(signals.map((s) => [s.id, s]));
 
   return (
