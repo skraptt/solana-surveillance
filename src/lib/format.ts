@@ -13,12 +13,15 @@ const group = (s: string) => {
 };
 
 /** 1,234 / 12.35 / 0.00003264: large numbers to a fixed scale, small ones to significant digits. */
-export function formatNumber(v: string | number, opts: { decimals?: number; sig?: number } = {}): string {
+export function formatNumber(v: string | number, opts: { decimals?: number; sig?: number; trim?: boolean } = {}): string {
   const d = new Decimal(v);
   if (d.isZero()) return "0";
   const abs = d.abs();
   if (abs.gte(1000)) return group(d.toFixed(0));
-  if (abs.gte(1)) return group(d.toFixed(opts.decimals ?? 2));
+  if (abs.gte(1)) {
+    const fixed = d.toFixed(opts.decimals ?? 2);
+    return group(opts.trim && fixed.includes(".") ? fixed.replace(/\.?0+$/, "") : fixed);
+  }
   return d.toSignificantDigits(opts.sig ?? 4).toFixed();
 }
 
@@ -66,7 +69,7 @@ export function formatValue(value: Value, unit: Unit): string {
     case "count":
       return typeof value === "number" ? group(String(value)) : String(value);
     case "token":
-      return formatNumber(value, { decimals: 4, sig: 6 });
+      return formatNumber(value, { decimals: 4, sig: 6, trim: true });
     case "time":
       return formatTime(String(value));
     default:

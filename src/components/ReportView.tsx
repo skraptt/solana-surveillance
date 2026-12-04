@@ -5,11 +5,12 @@ import { useEffect, useMemo, useState } from "react";
 import { formatNumber, formatTime, formatUsd, formatUsdAmount, shortAddress, solscanToken } from "@/lib/format";
 import { LEVELS, overallRisk, type RiskLevel } from "@/lib/scan/overall";
 import type { ScanReport } from "@/lib/scan/report";
-import type { Signal } from "@/lib/signals/types";
+import type { AvailableSignal, Signal } from "@/lib/signals/types";
 
 import { CoinGeckoAttribution } from "./links";
 import { PriceChart } from "./PriceChart";
 import { SignalCard } from "./SignalCard";
+import { WalletGraph } from "./WalletGraph";
 
 const LEVEL_STYLE: Record<RiskLevel, { label: string; cls: string }> = {
   high: { label: "High risk signals", cls: "bg-red-600 text-white" },
@@ -39,6 +40,9 @@ function useClusterSignal(address: string): ClusterState {
   }, [address]);
   return s;
 }
+
+const hasGraph = (s: Signal): s is Signal & { status: "ok"; graph: NonNullable<AvailableSignal["graph"]> } =>
+  s.status === "ok" && !!s.graph && s.graph.edges.length > 0;
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -119,7 +123,15 @@ export function ReportView({ report }: { report: ScanReport }) {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {ORDER.map((id) => {
           const s = byId.get(id);
-          if (s) return <SignalCard key={id} signal={s} />;
+          if (s)
+            return (
+              <SignalCard
+                key={id}
+                signal={s}
+                className={hasGraph(s) ? "lg:col-span-2" : ""}
+                extra={hasGraph(s) ? <WalletGraph graph={s.graph} /> : undefined}
+              />
+            );
           if (id === "wallet-cluster") {
             return (
               <section key={id} className="flex flex-col gap-2 rounded-xl border border-dashed border-zinc-300 p-5 dark:border-zinc-700">

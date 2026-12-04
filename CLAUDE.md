@@ -58,6 +58,7 @@ JSON:API envelope: `{ data, included?, meta? }`. Paging uses an opaque `meta.nex
 | Holders chart | `/networks/solana/tokens/{addr}/holders_chart?days=7\|30\|max` | Analyst+, beta | `token_holders_list: [[ts, count]]` |
 | Top traders | `/networks/solana/tokens/{addr}/top_traders` | Analyst+, beta | buy/sell counts and USD, realized pnl. Only tokens created after Sep 2023 |
 | Liquidity events | `/networks/solana/pools/{pool}/liquidity_events` | Analyst+ | Solana only, PumpSwap and Meteora DAMM v2 only, data from May 2026 |
+| Multi-token market data | `/networks/solana/tokens/multi/{a,b,...}` | all paid | ≤ 30 addresses, one credit. Unknown mints are simply absent (28 of 30 returned for a real wallet) |
 | Megafilter | `/pools/megafilter?networks=solana` | Analyst+ | 20 per page. The `no_honeypot` check is **not supported on Solana** |
 
 Our key is on the **Analyst plan or higher**, so all endpoints above are in use. A judge's key may be
@@ -121,9 +122,10 @@ the UI instead of hiding it.
 
 ## Stack
 
-Next.js App Router + TypeScript (strict), Tailwind, deploy on Vercel. Solana: `@solana/web3.js`
-plus wallet-adapter (Phantom). Charts: lightweight-charts (price with markers). Cluster graph:
-react-force-graph or a small d3 force layout. Tests: vitest. Signal functions are **pure**
+Next.js App Router + TypeScript (strict), Tailwind, deploy on Vercel. Solana: our own minimal JSON-RPC
+client (`src/lib/solana/rpc.ts`) and Phantom's injected provider (`connect()` for the public key only,
+never a signature). Wallet holdings: `getTokenAccountsByOwner` for Token and Token-2022, then tokens/multi. Charts: lightweight-charts (price with markers). Cluster graph: own deterministic force layout
+(`src/lib/graph/layout.ts`) drawn as SVG. Tests: vitest. Signal functions are **pure**
 (input: parsed API data; output: a Signal) and get unit tests against recorded real fixtures.
 
 ## Commands

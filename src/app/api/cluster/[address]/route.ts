@@ -6,7 +6,14 @@ import { buildTradeSignals, traceCandidates } from "@/lib/scan/signals";
 import { walletClusterSignal } from "@/lib/signals/walletCluster";
 import { isSolanaAddress } from "@/lib/solana/address";
 import { solanaRpc } from "@/lib/solana/client";
-import { traceWallets } from "@/lib/solana/trace";
+import { traceWallets, type TraceData } from "@/lib/solana/trace";
+import { singleFlight } from "@/lib/cache/singleFlight";
+
+// One trace per token at a time, reused for 60s (same lifetime as the cached trades it is built from).
+const traces = singleFlight<TraceData>(60_000);
+
+// Tracing over the public RPC (concurrency 1) takes ~30s; leave headroom on the host.
+export const maxDuration = 90;
 
 // Separate from /api/scan because tracing wallets over RPC takes several seconds.
 // The trade data comes from the same server cache, so this does not re-spend CoinGecko credits within a minute.
@@ -23,7 +30,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext<"/api/cluster/[ad
 
   const candidates = traceCandidates(buildTradeSignals(scan.data));
   const rpc = solanaRpc();
-  const trace = await traceWallets(rpc, candidates);
+  const trace = await traces(address, () => traceWallets(rpc, candidates));
   const signal = walletClusterSignal({
     trace,
     sources: [{ label: `Solana RPC (${rpc.label === "public" ? "public endpoint" : "configured endpoint"})`, url: "https://solana.com/docs/rpc", fetchedAt: trace.fetchedAt }],

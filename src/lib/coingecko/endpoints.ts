@@ -31,6 +31,13 @@ export function getToken(c: CgClient, address: string) {
   return c.get<Envelope<Token, Pool>>(`${N}/tokens/${enc(address)}`, { include: "top_pools" }, { ttlSeconds: TTL_MARKET });
 }
 
+/** Market data for up to 30 tokens in one call (one credit). Tokens CoinGecko does not know are simply absent. */
+export const MULTI_MAX = 30;
+export function getTokensMulti(c: CgClient, addresses: string[]) {
+  if (addresses.length === 0 || addresses.length > MULTI_MAX) throw new Error(`getTokensMulti takes 1 to ${MULTI_MAX} addresses`);
+  return c.get<Envelope<Token[]>>(`${N}/tokens/multi/${addresses.map(enc).join(",")}`, {}, { ttlSeconds: TTL_MARKET });
+}
+
 export function getTokenInfo(c: CgClient, address: string) {
   return c.get<Envelope<TokenInfo>>(`${N}/tokens/${enc(address)}/info`, {}, { ttlSeconds: TTL_SLOW });
 }

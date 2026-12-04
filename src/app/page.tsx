@@ -1,3 +1,4 @@
+import { ConnectPhantom } from "@/components/ConnectPhantom";
 import { ScanForm } from "@/components/ScanForm";
 
 export default function Home() {
@@ -12,6 +13,11 @@ export default function Home() {
       </div>
       {/* Example: an established token, as a reference point. */}
       <ScanForm examples={[{ label: "JUP (Jupiter)", address: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" }]} />
+      <div className="flex flex-col gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
+        <h2 className="text-sm font-semibold">Or check the tokens in a wallet</h2>
+        <ConnectPhantom />
+        <ScanForm basePath="/wallet" placeholder="Solana wallet address" button="List tokens" hint="Paste a Solana wallet address (base58, 32 to 44 characters)." />
+      </div>
     </main>
   );
 }

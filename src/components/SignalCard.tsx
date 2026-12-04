@@ -92,12 +92,12 @@ function groupSources(sources: Signal["sources"]) {
   return [...m.values()];
 }
 
-export function SignalCard({ signal, extra }: { signal: Signal; extra?: ReactNode }) {
+export function SignalCard({ signal, extra, className = "" }: { signal: Signal; extra?: ReactNode; className?: string }) {
   const fromCoinGecko = signal.sources.some((s) => s.url.includes("coingecko.com"));
   return (
     <section
       id={`signal-${signal.id}`}
-      className={`flex flex-col gap-4 rounded-xl border p-5 ${
+      className={`flex flex-col gap-4 rounded-xl border p-5 ${className} ${
         signal.status === "ok" && signal.triggered ? "border-red-300 dark:border-red-900" : "border-zinc-200 dark:border-zinc-800"
       }`}
     >
