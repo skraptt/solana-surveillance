@@ -12,6 +12,7 @@ const shared = globalThis as typeof globalThis & { __ltsCgClient?: CgClient };
 export function cg(): CgClient {
   shared.__ltsCgClient ??= createCgClient({
     apiKey: process.env.COINGECKO_API_KEY?.trim() || undefined,
+    plan: process.env.COINGECKO_API_KEY_TYPE?.trim().toLowerCase() === "demo" ? "demo" : "pro",
     budget: createDailyBudget(dailyCreditBudget(process.env.COINGECKO_DAILY_CREDIT_BUDGET)),
   });
   return shared.__ltsCgClient;

@@ -26,8 +26,9 @@ draft suspicious transaction and order report (STOR) in the shape of the regulat
 
 ## Try it in two minutes
 
-Requirements: Node.js 20.9 or newer, npm, and a CoinGecko API key on a paid plan.
-The Analyst plan or higher unlocks every signal; see [API plans](#api-plans) below.
+Requirements: Node.js 20.9 or newer, npm, and a CoinGecko API key. A free **Demo** key works
+(set `COINGECKO_API_KEY_TYPE=demo`) and gives the pool-level signals; the Analyst plan or higher
+unlocks every signal. See [API plans](#api-plans) below.
 
 ```bash
 git clone https://github.com/skraptt/solana-surveillance.git
@@ -36,7 +37,8 @@ npm install
 cp .env.example .env.local
 ```
 
-Open `.env.local` and set `COINGECKO_API_KEY=` to your key. `SOLANA_RPC_URL` is optional: leave
+Open `.env.local` and set `COINGECKO_API_KEY=` to your key. With a free Demo key, also set
+`COINGECKO_API_KEY_TYPE=demo`: Demo keys use another host (`api.coingecko.com`) and header. `SOLANA_RPC_URL` is optional: leave
 it empty to use the public Solana RPC, or set a provider URL (e.g. Helius) for faster wallet
 tracing. Then:
 
@@ -227,16 +229,24 @@ Other rules the code follows:
 
 ## API plans
 
-The app detects what the key's plan allows. A 401/403 on an endpoint marks the affected signals
-"unavailable on this API plan".
+The app works with what the key's plan allows. A 401/403 on an endpoint marks the affected
+signals "unavailable on this API plan". With `COINGECKO_API_KEY_TYPE=demo` the app does not
+request the endpoints the Demo plan lacks and shows them as unavailable with that reason.
 
 | Endpoint | Plan | Used for |
 |---|---|---|
-| Token, token info, pools, pool trades, OHLCV, tokens/multi | all paid plans | Header facts, volume/liquidity, price pattern, wallet holdings |
+| Token, token info, pools, pool trades, OHLCV, tokens/multi | all plans, including the free Demo | Header facts, volume/liquidity, price pattern, wallet holdings |
 | Token trades (all pools) | Analyst+ | Self-trading, repeated sizes, linked wallets. **Below Analyst the app falls back to the deepest pool's last 300 trades** and says so on the card. |
 | Top holders, holders chart | Analyst+ | Holder concentration and trend |
 | Top traders, liquidity events | Analyst+ | Sellers and liquidity removals in the run-up signal |
 | Pools megafilter | Analyst+ | The `/screen` page (2 calls, cached 5 minutes); below Analyst the page says it is unavailable |
+
+What a **Demo key** gives: volume/liquidity, the price part of the run-up signal, and
+self-trading and repeated sizes on the deepest pool's last 300 trades. Holder signal, sellers,
+liquidity removals and the screener need Analyst or higher. Linked wallets needs no CoinGecko plan
+beyond the trades it starts from (Solana RPC). Demo plan facts are from docs.coingecko.com
+(Demo endpoint overview and authentication pages, read 2026-12-04); the Demo mode is tested
+against recorded responses, not yet with a live Demo key.
 
 Credit use:
 
@@ -250,7 +260,8 @@ Credit use:
 
 - **Server only.** CoinGecko is called only on the server: from route handlers, server
   components and the modules under `src/lib/coingecko/`. The API key never reaches the browser,
-  and the browser never calls `pro-api.coingecko.com`.
+  and the browser never calls CoinGecko (`pro-api.coingecko.com` or, with a Demo key,
+`api.coingecko.com`).
 - **Data collection.** `src/lib/scan/collect.ts` resolves the address (token or pool) and picks
   the deepest pool. It then fetches trades, candles, holders, traders and liquidity events in
   parallel.

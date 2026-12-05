@@ -41,6 +41,9 @@ token or pool address, or connects Phantom to scan the tokens they hold, and get
 ## CoinGecko API facts (verified 2026-12-03 against docs.coingecko.com and live responses)
 
 Base: `https://pro-api.coingecko.com/api/v3/onchain`. Header: `x-cg-pro-api-key`.
+Demo keys (`COINGECKO_API_KEY_TYPE=demo`): `https://api.coingecko.com/api/v3/onchain`, header
+`x-cg-demo-api-key`; keyless calls get 401. Demo has token, info, pools, pool, pool trades (last 300),
+OHLCV, tokens/multi; `notOnDemo()` in core.ts skips the Analyst+ paths without a request.
 JSON:API envelope: `{ data, included?, meta? }`. Paging uses an opaque `meta.next_cursor`.
 
 | Use | Path | Plan | Notes |

@@ -5,6 +5,29 @@
 import type { CreditBudget } from "./budget";
 
 export const CG_BASE_URL = "https://pro-api.coingecko.com/api/v3/onchain";
+/** Free Demo plan: other host and header (docs.coingecko.com, "Authentication (Demo API)"). */
+export const CG_DEMO_BASE_URL = "https://api.coingecko.com/api/v3/onchain";
+
+export type CgPlan = "pro" | "demo";
+
+/**
+ * Onchain endpoints the Demo plan lacks: absent from the Demo endpoint overview and marked
+ * Analyst+ in the Pro one (checked 2026-12-04). On a Demo key they are not requested at all.
+ */
+const NOT_ON_DEMO = [
+  /\/top_holders$/,
+  /\/holders_chart$/,
+  /\/top_traders$/,
+  /\/tokens\/[^/]+\/trades$/,
+  /\/trades\/range$/,
+  /\/wallets\//,
+  /\/liquidity_events$/,
+  /^\/pools\/megafilter$/,
+];
+
+export function notOnDemo(path: string): boolean {
+  return NOT_ON_DEMO.some((re) => re.test(path));
+}
 export const CG_ATTRIBUTION_URL = "https://www.coingecko.com/en/api";
 
 export type CgFailureKind =
@@ -42,6 +65,8 @@ export interface CgClientOptions {
   fetchImpl?: typeof fetch;
   now?: () => number;
   timeoutMs?: number;
+  /** "demo" uses the free Demo API host and header. Default "pro". */
+  plan?: CgPlan;
   /** Optional daily cap on requests that reach the API. Absent: no cap (scripts, tests). */
   budget?: CreditBudget;
 }
@@ -92,7 +117,9 @@ function errorMessage(body: unknown, status: number): string {
 }
 
 export function createCgClient(options: CgClientOptions): CgClient {
-  const baseUrl = options.baseUrl ?? CG_BASE_URL;
+  const plan = options.plan ?? "pro";
+  const baseUrl = options.baseUrl ?? (plan === "demo" ? CG_DEMO_BASE_URL : CG_BASE_URL);
+  const keyHeader = plan === "demo" ? "x-cg-demo-api-key" : "x-cg-pro-api-key";
   const doFetch = options.fetchImpl ?? fetch;
   const now = options.now ?? Date.now;
   const timeoutMs = options.timeoutMs ?? 15_000;
@@ -103,6 +130,10 @@ export function createCgClient(options: CgClientOptions): CgClient {
 
     if (!options.apiKey) {
       return { ok: false, kind: "config", status: null, message: "COINGECKO_API_KEY is not set", url };
+    }
+
+    if (plan === "demo" && notOnDemo(path)) {
+      return { ok: false, kind: "plan", status: null, message: "Not included in the CoinGecko Demo plan (Analyst plan or higher); not requested", url };
     }
 
     const ttl = opts.ttlSeconds ?? 0;
@@ -127,7 +158,7 @@ export function createCgClient(options: CgClientOptions): CgClient {
     let res: Response;
     try {
       res = await doFetch(url, {
-        headers: { accept: "application/json", "x-cg-pro-api-key": options.apiKey },
+        headers: { accept: "application/json", [keyHeader]: options.apiKey },
         signal: AbortSignal.timeout(timeoutMs),
         cache: "no-store",
       });
