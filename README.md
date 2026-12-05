@@ -54,7 +54,9 @@ Open http://localhost:3000 (or the live site) and scan two tokens:
    flags, and click "Open scan". The signals read the last 24 hours, so a fixed example goes quiet
    once it stops trading; the screener always lists what is active. In the 2026-12-04
    [calibration run](docs/calibration/README.md), 14 of the first 18 screener tokens reached
-   Elevated or High.
+   Elevated or High. The screener needs the Analyst plan; **with a Demo key**, copy the token
+   address of a busy small-cap pool from [GeckoTerminal's Solana pools](https://www.geckoterminal.com/solana/pools)
+   and paste it into the search bar instead.
 
 On the long-tail token's page, open "Check against the Solana ledger" on the self-trading card and
 click "Verify 5 on chain": each cited transaction is read from the ledger and every token amount
@@ -115,8 +117,9 @@ Other ways in:
   Restart `npm run dev` after editing the file.
 - **"not included in the configured API plan"** on some cards: the key's plan lacks that endpoint.
   See [API plans](#api-plans).
-- **Linked wallets takes ~30 s or reports rate limits**: the public Solana RPC is throttled. Set
-  `SOLANA_RPC_URL` to a provider endpoint.
+- **Linked wallets takes 30–90 s, or the ledger check is slow or reports rate limits**: the public
+  Solana RPC is throttled. Click "Try again" on a row that failed, or set `SOLANA_RPC_URL` to a
+  provider endpoint (a free Helius key is enough).
 - **"Too many scans from your connection"** or **"daily budget of … CoinGecko requests is used
   up"**: the usage limits below. Raise `COINGECKO_DAILY_CREDIT_BUDGET` in `.env.local` if needed.
 

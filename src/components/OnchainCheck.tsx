@@ -98,9 +98,14 @@ export function OnchainCheck({ records, mint }: { records: TxRecord[]; mint: str
                       Verify
                     </button>
                   ) : st.state === "loading" ? (
-                    <span className="text-zinc-500">Reading the ledger…</span>
+                    <span className="text-zinc-500">Reading the ledger… On the public Solana RPC this can take up to a minute while the wallet-link trace on this page runs.</span>
                   ) : st.state === "error" ? (
-                    <span className="text-amber-700 dark:text-amber-400">Could not check: {st.message}</span>
+                    <>
+                      <span className="text-amber-700 dark:text-amber-400">Could not check: {st.message}</span>
+                      <button type="button" onClick={() => verify(r)} className="rounded border border-zinc-300 px-2 py-0.5 dark:border-zinc-700">
+                        Try again
+                      </button>
+                    </>
                   ) : (
                     <span className={`font-semibold ${STATUS[st.check.status].cls}`}>{STATUS[st.check.status].label}</span>
                   )}
