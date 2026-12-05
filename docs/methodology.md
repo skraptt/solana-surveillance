@@ -109,7 +109,8 @@ analogy to this app (§3).
 
 2025/885 describes a chain: monitoring → alerts → human analysis → decision → STOR or documented
 non-report. The app automates only the first two links. The table shows, requirement by
-requirement, what the app does and what a deploying firm would still need.
+requirement, what the app does and what a deploying firm would still need. The full article-by-article
+control matrix, with test steps and a gap register, is in [compliance/control-matrix.md](compliance/control-matrix.md).
 
 | 2025/885 requirement | What the app does | Gap for a regulated deployment |
 |---|---|---|
