@@ -19,6 +19,11 @@ draft suspicious transaction and order report (STOR) in the shape of the regulat
 
 **Live:** https://solana-surveillance.vercel.app · Data: [CoinGecko](https://www.coingecko.com/en/api)
 
+![Token page for Quantum Cat (QC): High risk signals, 83/100, 5 of 6 signals raised, with a plain-words summary of each](docs/img/token.png)
+
+*Quantum Cat (QC), the screener's top long-tail token when captured from the live site on
+2026-12-05 at 13:00 UTC. Live data changes; each signal reads the last 24 hours.*
+
 > Signals are indicators, not findings. MAR Annex I says its indicators "shall not necessarily be
 > deemed, in themselves, to constitute market manipulation", and this app presents them that way.
 > Most tokens are crypto-assets, not MAR financial instruments; for them the EU rules are in
@@ -84,6 +89,11 @@ Then follow the surveillance workflow on the long-tail token you scanned:
    template. Print it or download it as JSON. Fields only a reporting firm can supply, such as
    its LEI, the token's DTI or a person's identity, are marked "to be completed".
 4. **Rules:** shows every threshold and weight, read from the signal code.
+
+![STOR draft for a case on QC: marked "Draft · not a submission", Section 1 left to the reporting entity, Section 2 filled from the evidence with the crypto-asset, ledger, pool and each signal's data window](docs/img/stor-draft.png)
+
+*The top of a STOR draft built from QC's five alerts. The case was left open with no decision:
+the draft can be built at any stage, and the decision is always the analyst's.*
 
 Alerts and cases are stored only in your browser (localStorage). Nothing is sent to a server, and
 "Clear alerts and cases" at the bottom of the queue resets them.
@@ -181,6 +191,11 @@ looks for every token amount CoinGecko reports in the transaction's on-chain bal
 trader's own balance, in a co-signer's, or in a pool vault. It also compares the block time. On QTC
 the sell leg shows up in a co-signer's balance, which is the multi-signer pattern the self-trading
 card describes. USD values cannot be checked on-chain and stay CoinGecko's.
+
+<img src="docs/img/ledger-check.png" width="486" alt="Ledger check on QC's self-trading card: 5 of 5 cited transactions confirmed on-chain, each sell leg found in a co-signer's balance and each buy leg in the trader's own balance">
+
+*The same QC scan: 5 of 5 cited transactions confirmed. Each sell leg moved through a co-signer's
+account, the pattern the self-trading card describes.*
 
 **From the command line:**
 
