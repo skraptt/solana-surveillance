@@ -84,68 +84,59 @@ export function OnchainCheck({ records, mint }: { records: TxRecord[]; mint: str
             </span>
           ) : null}
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-zinc-200 text-zinc-500 dark:border-zinc-800">
-                <th className="py-1.5 pr-3 font-medium">Transaction</th>
-                <th className="py-1.5 pr-3 font-medium">CoinGecko legs (token)</th>
-                <th className="py-1.5 pr-3 font-medium">On-chain</th>
-              </tr>
-            </thead>
-            <tbody>
-              {records.map((r) => {
-                const st = rows[r.hash] ?? { state: "idle" };
-                return (
-                  <tr key={r.hash} className="border-b border-zinc-100 align-top last:border-0 dark:border-zinc-900">
-                    <td className="py-1.5 pr-3 whitespace-nowrap">
-                      <TxLink signature={r.hash} />
-                      <span className="block text-zinc-500">{formatTime(r.time)}</span>
-                    </td>
-                    <td className="py-1.5 pr-3 font-mono whitespace-nowrap tabular-nums">
-                      {r.legs.map((l, i) => (
-                        <span key={i} className="block">
-                          {l.side} {amt(l.tokenAmount)} · <AddressLink address={l.wallet} />
-                        </span>
-                      ))}
-                    </td>
-                    <td className="py-1.5 pr-3">
-                      {st.state === "idle" ? (
-                        <button type="button" onClick={() => verify(r)} className="rounded border border-zinc-300 px-2 py-0.5 dark:border-zinc-700">
-                          Verify
-                        </button>
-                      ) : st.state === "loading" ? (
-                        <span className="text-zinc-500">Reading the ledger…</span>
-                      ) : st.state === "error" ? (
-                        <span className="text-amber-700 dark:text-amber-400">Could not check: {st.message}</span>
-                      ) : (
-                        <div className="flex flex-col gap-0.5">
-                          <span className={`font-semibold ${STATUS[st.check.status].cls}`}>{STATUS[st.check.status].label}</span>
-                          {st.check.legs.map((l, i) => (
-                            <span key={i} className="font-mono tabular-nums">
-                              {l.side} {amt(l.amount)}: {VIA[l.via]}
-                              {l.account && l.via !== "wallet" ? (
-                                <>
-                                  {" "}
-                                  <AddressLink address={l.account} />
-                                </>
-                              ) : null}
-                              {l.onchain ? ` (${l.onchain.startsWith("-") ? "" : "+"}${amt(l.onchain)})` : ""}
-                            </span>
-                          ))}
-                          <span className="text-zinc-500">
-                            {st.check.timeMatches === null ? "Block time not compared" : st.check.timeMatches ? "Block time matches" : "Block time differs"} ·{" "}
-                            {st.source}, {formatTime(st.fetchedAt)}
+        <ul className="flex flex-col">
+          {records.map((r) => {
+            const st = rows[r.hash] ?? { state: "idle" };
+            const checked = st.state === "done" ? st.check : null;
+            return (
+              <li key={r.hash} className="flex flex-col gap-1 border-b border-zinc-100 py-2 last:border-0 dark:border-zinc-900">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <TxLink signature={r.hash} />
+                  <span className="text-zinc-500">{formatTime(r.time)}</span>
+                  {st.state === "idle" ? (
+                    <button type="button" onClick={() => verify(r)} className="rounded border border-zinc-300 px-2 py-0.5 dark:border-zinc-700">
+                      Verify
+                    </button>
+                  ) : st.state === "loading" ? (
+                    <span className="text-zinc-500">Reading the ledger…</span>
+                  ) : st.state === "error" ? (
+                    <span className="text-amber-700 dark:text-amber-400">Could not check: {st.message}</span>
+                  ) : (
+                    <span className={`font-semibold ${STATUS[st.check.status].cls}`}>{STATUS[st.check.status].label}</span>
+                  )}
+                </div>
+                <ul className="flex flex-col gap-1 pl-3">
+                  {r.legs.map((l, i) => {
+                    const c = checked?.legs.find((x) => x.side === l.side && x.wallet === l.wallet && x.amount === l.tokenAmount);
+                    return (
+                      <li key={i} className="font-mono tabular-nums">
+                        <span className="text-zinc-500">CoinGecko:</span> {l.side} {amt(l.tokenAmount)} · <AddressLink address={l.wallet} />
+                        {c ? (
+                          <span className={`block ${c.via === "not found" ? "text-red-700 dark:text-red-400" : ""}`}>
+                            <span className="text-zinc-500">Ledger:</span> {VIA[c.via]}
+                            {c.account && c.via !== "wallet" ? (
+                              <>
+                                {" "}
+                                <AddressLink address={c.account} />
+                              </>
+                            ) : null}
+                            {c.onchain ? ` (${c.onchain.startsWith("-") ? "" : "+"}${amt(c.onchain)})` : ""}
                           </span>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {st.state === "done" ? (
+                  <span className="pl-3 text-zinc-500">
+                    {st.check.timeMatches === null ? "Block time not compared" : st.check.timeMatches ? "Block time matches" : "Block time differs"} · {st.source},{" "}
+                    {formatTime(st.fetchedAt)}
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </details>
   );

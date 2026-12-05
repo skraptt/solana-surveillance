@@ -46,16 +46,31 @@ tracing. Then:
 npm run dev
 ```
 
-Open http://localhost:3000 and scan:
+Open http://localhost:3000 (or the live site) and scan two tokens:
 
-| Token | Address | What you should see |
-|---|---|---|
-| Jupiter (JUP) | `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | An established token as a reference point: mostly low scores |
-| Quantus (QTC) | `BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr` | A token whose trading raises the wash-trading signals, with linked co-signing wallets |
+1. **A reference point:** Jupiter (JUP), `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`, an
+   established token. Expect Low.
+2. **A long-tail token trading right now:** open **Screener**, pick a token with several screening
+   flags, and click "Open scan". The signals read the last 24 hours, so a fixed example goes quiet
+   once it stops trading; the screener always lists what is active. In the 2026-12-04
+   [calibration run](docs/calibration/README.md), 14 of the first 18 screener tokens reached
+   Elevated or High.
+
+On the long-tail token's page, open "Check against the Solana ledger" on the self-trading card and
+click "Verify 5 on chain": each cited transaction is read from the ledger and every token amount
+CoinGecko reports is looked up in its balance changes.
+
+**A recorded case: Quantus (QTC),** `BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr`. On
+2026-12-03 it raised every wash-trading signal: 8 wallets that co-sign each other's transactions
+traded back and forth to a flat position, then the developer address removed the liquidity. Its
+responses are recorded in `tests/fixtures/suspicious-qtc/` (with capture times) and checked
+on-chain in [docs/accuracy/qtc.md](docs/accuracy/qtc.md). It stopped trading on 2026-12-03 at
+21:21 UTC, so a live scan now shows only the liquidity pull; the trade signals say "no trades in
+the window" rather than a score.
 
 Live data changes, so your numbers will differ from the ones quoted in this README.
 
-Then follow the surveillance workflow on QTC:
+Then follow the surveillance workflow on the long-tail token you scanned:
 
 1. **Alerts:** the sidebar's Alerts badge counts the new alerts. Open the queue to see each raised
    signal with its severity, then click an alert to see its summary, evidence and history. You

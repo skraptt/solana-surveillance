@@ -9,20 +9,28 @@ drafts the report in the shape of the EU template.
 
 ## Before recording
 
-1. **Clean state.** In the recording browser, open `/alerts` and click "Clear alerts and cases",
+1. **Pick the token on the day (about 15 minutes before recording).** Signals read the last
+   24 hours, so a token that was active last week may be quiet now (QTC stopped trading on
+   2026-12-03). Open **Screener**, then "Open scan" on the flagged tokens one by one until one
+   shows **High risk signals** with self-trading, repeated sizes and linked wallets raised.
+   Copy its address. That is "the token" below. If none qualifies, use the one with the most
+   raised signals and adjust the script's lines to what it shows.
+2. **Clean state.** In the recording browser, open `/alerts` and click "Clear alerts and cases",
    so the queue starts empty.
-2. **Warm the cache.** Open QTC (`/token/BBKiikVgRGe4SMdekKUGQ3AKqwJ8xdM1nfD2gtHDANbr`) and wait
-   for "Linked wallets" to finish, so in the recording the card loads in seconds instead of
-   ~30 s. Then clear the queue again: the warm-up scan has already filled it.
-3. **Keep the page open.** In the recording, stay on the QTC page until "Linked wallets" has
+3. **Warm the cache.** Open the token's page and wait for "Linked wallets" to finish, so in the
+   recording the card loads in seconds instead of ~30 s. Then clear the queue again: the warm-up
+   scan has already filled it. Record within a few minutes, while the server cache is warm and
+   the data has not moved.
+4. **Keep the page open.** In the recording, stay on the token's page until "Linked wallets" has
    loaded. That alert is added only once tracing finishes.
-4. **Prepare text to paste.** Writing on camera is slow, so have these ready:
-   - Note: "8 flagged wallets co-sign each other's trades; one buys and its co-signer sells in
-     the same transaction."
-   - Reasoning: "Repeated round trips between co-signing wallets, 100% of volume in the window,
-     no change in beneficial ownership."
-5. **Second tab.** Open `docs/methodology.md` on GitHub, scrolled to §3 (the 2025/885 table).
-6. **Window size.** Use a browser window about 1280 px wide, zoomed to 110%, so the cards are
+5. **Prepare text to paste.** Writing on camera is slow. Write these from what the token's cards
+   show, for example:
+   - Note: "N flagged wallets co-sign each other's trades; the ledger check finds a sell leg in a
+     co-signer's balance."
+   - Reasoning: "Repeated round trips between linked wallets, X% of volume in the window, no
+     change in beneficial ownership."
+6. **Second tab.** Open `docs/methodology.md` on GitHub, scrolled to §3 (the 2025/885 table).
+7. **Window size.** Use a browser window about 1280 px wide, zoomed to 110%, so the cards are
    readable.
 
 ## Script
@@ -30,9 +38,9 @@ drafts the report in the shape of the EU template.
 | Time | Show | Say |
 |---|---|---|
 | 0:00–0:15 | Overview: the two "For …" boxes | "Long-tail Solana tokens are where wash trading and pump-and-dumps happen, and where nobody runs surveillance. This is for the compliance and listing teams at exchanges, launchpads and aggregators who have to report it under MiCA, and for traders who want to check a token before they buy. Built on CoinGecko's onchain API and the Solana chain." |
-| 0:15–0:30 | Paste the QTC address in the top search bar | "Search takes any token, pool, wallet or transaction. The server pulls CoinGecko trades, candles, holders and traders; the API key never leaves the server." |
-| 0:30–0:50 | QTC header: score, "High risk signals", then the "In plain words" box | "Six signals modelled on MAR Annex I indicators, combined into a weighted score. For a trader, the box says in plain words what stands out, and each line jumps to its evidence. Each is an indicator, never a verdict." |
-| 0:50–1:10 | Self-trading card: evidence table, then "Check against the Solana ledger" → "Verify 5 on chain", point at "What this cannot show" | "Eight wallets bought and sold back to a flat position again and again. And we don't just trust the feed: each cited transaction is read from the Solana ledger and every token amount is found there, here in a co-signer's balance. Each card says what the data cannot show." |
+| 0:15–0:30 | Paste the token's address in the top search bar | "Search takes any token, pool, wallet or transaction. The server pulls CoinGecko trades, candles, holders and traders; the API key never leaves the server." |
+| 0:30–0:50 | Token header: score, "High risk signals", then the "In plain words" box | "Six signals modelled on MAR Annex I indicators, combined into a weighted score. For a trader, the box says in plain words what stands out, and each line jumps to its evidence. Each is an indicator, never a verdict." |
+| 0:50–1:10 | Self-trading card: evidence table, then "Check against the Solana ledger" → "Verify 5 on chain", point at "What this cannot show" | "These wallets bought and sold back to a flat position again and again. And we don't just trust the feed: each cited transaction is read from the Solana ledger and every token amount is found there. Each card says what the data cannot show." (If a leg shows "in a co-signer's balance", say so: the trade ran through a second wallet that signed the same transaction.) |
 | 1:10–1:25 | Linked wallets card: graph | "From the chain itself: these wallets co-sign each other's transactions, which needs both private keys." |
 | 1:25–1:40 | Sidebar Alerts badge → queue → click Self-trading | "Every raised signal became an alert. The queue is what an analyst works from: severity, status, filters, and the evidence snapshot behind each alert." |
 | 1:40–2:10 | Select all → Open case → assignee, paste the note → Close with decision → "STOR to be submitted", paste the reasoning | "The analyst opens a case, records what was checked and decides. A decision always needs its reasoning: Delegated Regulation 2025/885 asks firms to keep the reasons for reporting or not reporting." |
