@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ScanForm } from "@/components/ScanForm";
 
 const START = [
+  { href: "/study", title: "Study", body: "How often the signals fire on long-tail tokens against established ones: 30 tokens, one recorded run, every number computed." },
   { href: "/screen", title: "Screener", body: "Rank long-tail Solana pools by turnover, trades per trader and run-up, then run full scans on the flagged ones." },
   { href: "/token", title: "Tokens", body: "Scan one token or pool: six risk signals, each with wallets, transactions and amounts you can check on Solscan." },
   { href: "/wallet", title: "Wallets", body: "Connect Phantom (public key only) or paste a wallet to list its tokens and scan them." },
@@ -44,7 +45,7 @@ export default function Overview() {
         <ScanForm examples={[{ label: "JUP (Jupiter)", address: "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN" }]} />
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {START.map((s) => (
           <Link key={s.href} href={s.href} className="flex flex-col gap-1.5 rounded-xl border border-zinc-200 p-4 hover:border-teal-600 dark:border-zinc-800">
             <span className="font-semibold">{s.title} →</span>

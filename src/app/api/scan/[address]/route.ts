@@ -33,5 +33,5 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/scan/[addres
     return Response.json({ error: { kind, message, source: url } }, { status: STATUS_BY_KIND[kind] });
   }
 
-  return Response.json({ attribution: { text: "Data: CoinGecko", url: CG_ATTRIBUTION_URL }, report: buildReport(result.data) });
+  return Response.json({ attribution: { text: "Powered by Coingecko API", url: CG_ATTRIBUTION_URL }, report: buildReport(result.data) });
 }

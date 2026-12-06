@@ -13,7 +13,7 @@ import type { TraceCandidate } from "@/lib/solana/trace";
 
 import type { ScanData } from "./gather";
 
-const META: Record<SignalId, { title: string; annex: string[] }> = {
+export const SIGNAL_META: Record<SignalId, { title: string; annex: string[] }> = {
   "self-trading": { title: "Self-trading round trips", annex: ["A(c)", "A(d)"] },
   "volume-liquidity": { title: "Volume far above liquidity", annex: ["A(a)"] },
   "uniform-sizes": { title: "Repeated near-identical trade sizes", annex: ["A(d)"] },
@@ -40,7 +40,7 @@ export function failureReason(f: CgFailure): string {
 }
 
 export function unavailable(id: SignalId, reason: string, sources: Source[] = []): UnavailableSignal {
-  return { id, ...META[id], status: "unavailable", reason, limitations: [], sources };
+  return { id, ...SIGNAL_META[id], status: "unavailable", reason, limitations: [], sources };
 }
 
 const src = (r: CgResult<unknown>, label: string): Source[] => (r.ok ? [{ label, url: r.url, fetchedAt: r.fetchedAt }] : []);

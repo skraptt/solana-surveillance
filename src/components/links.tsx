@@ -21,9 +21,9 @@ export function TxLink({ signature }: { signature: string }) {
 export function CoinGeckoAttribution({ className = "" }: { className?: string }) {
   return (
     <span className={`text-xs text-zinc-500 ${className}`}>
-      Data:{" "}
+      Powered by{" "}
       <a className="underline" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
-        CoinGecko
+        Coingecko API
       </a>
     </span>
   );

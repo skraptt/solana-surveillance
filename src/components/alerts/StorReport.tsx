@@ -215,7 +215,7 @@ function Draft({ d }: { d: StorDraft }) {
             </li>
           ))}
         </ul>
-        <p className="text-xs text-zinc-500">Data: CoinGecko (https://www.coingecko.com/en/api) and the Solana ledger.</p>
+        <p className="text-xs text-zinc-500">Sources: the Solana ledger, and market data powered by Coingecko API (https://www.coingecko.com/en/api).</p>
       </Section>
     </article>
   );

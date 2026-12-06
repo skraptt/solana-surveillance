@@ -14,5 +14,5 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/holdings/[wa
   const limited = checkRequestLimit(req.headers);
   if (limited) return limitedResponse(limited);
   const report = await collectHoldings(wallet);
-  return Response.json({ attribution: { text: "Data: CoinGecko", url: CG_ATTRIBUTION_URL }, report });
+  return Response.json({ attribution: { text: "Powered by Coingecko API", url: CG_ATTRIBUTION_URL }, report });
 }

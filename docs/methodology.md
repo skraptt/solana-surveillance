@@ -466,4 +466,4 @@ All texts were read on 2026-12-04.
   2025/885, and its general requirements are worded almost identically.
   https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0957
 
-Data: [CoinGecko](https://www.coingecko.com/en/api).
+Powered by [Coingecko API](https://www.coingecko.com/en/api).

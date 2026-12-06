@@ -44,9 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </header>
           {children}
           <footer className="px-6 py-4 text-center text-xs text-zinc-500 print:hidden">
-            Data:{" "}
+            Powered by{" "}
             <a className="underline" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">
-              CoinGecko
+              Coingecko API
             </a>
             {" · "}
             <a className="underline" href="https://github.com/skraptt/solana-surveillance/blob/main/docs/methodology.md" target="_blank" rel="noopener noreferrer">

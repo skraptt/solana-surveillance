@@ -39,5 +39,5 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/cluster/[add
     sources: [{ label: `Solana RPC (${rpc.label === "public" ? "public endpoint" : "configured endpoint"})`, url: "https://solana.com/docs/rpc", fetchedAt: trace.fetchedAt }],
   });
 
-  return Response.json({ attribution: { text: "Data: CoinGecko", url: CG_ATTRIBUTION_URL }, signal, rpcErrors: trace.errors.length });
+  return Response.json({ attribution: { text: "Powered by Coingecko API", url: CG_ATTRIBUTION_URL }, signal, rpcErrors: trace.errors.length });
 }

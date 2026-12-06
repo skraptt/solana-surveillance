@@ -47,6 +47,6 @@ describe("calibration summary", () => {
     expect(md).toContain("| Pump | 0.50 | 1 / 1 (100%)");
     expect(md).toContain("| Pump | no data | 1 |");
     expect(md).toContain("**0.90**");
-    expect(md).toContain("Data: [CoinGecko]");
+    expect(md).toContain("Powered by [Coingecko API]");
   });
 });

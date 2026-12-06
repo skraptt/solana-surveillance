@@ -8,7 +8,7 @@ against the chain itself (Solana RPC) and against GeckoTerminal. Each token has 
 - [qtc.md](qtc.md): a token whose activity raises every wash-trading signal
 
 Reproduce with `npm run verify-accuracy -- <label> <token-address>`. A run costs about
-4 CoinGecko credits and ~30 RPC calls. Data: [CoinGecko](https://www.coingecko.com/en/api).
+4 CoinGecko credits and ~30 RPC calls. Powered by [Coingecko API](https://www.coingecko.com/en/api).
 
 ## Results (runs on 2026-12-04, 10:31–10:33 UTC)
 

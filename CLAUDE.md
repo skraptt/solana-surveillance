@@ -1,9 +1,12 @@
 # Long-tail Solana market surveillance (hackathon entry)
 
-Entry for "Long Tail: Trading & Financial Markets" (CoinGecko x Superteam, Solana).
+Entry for the CoinGecko x Superteam "Long Tail" hackathon (Solana), **Analytics track** (moved
+from Trading on 2026-12-05).
 Deadline: Dec 12–15, 2026. Judged on: usefulness, CoinGecko data driving the product,
 end-to-end execution (a judge runs it from the README), real Solana integration,
-clear UX plus a 3-minute demo. Track focus: **the numbers must be correct and risk must be visible.**
+clear UX plus a 3-minute demo. Track lens: **is the insight original and accurate, and would people
+share it?** The shareable insight is `/study` (built from `docs/calibration/results.json`, with its
+own OG image); the numbers must be correct and risk must be visible.
 
 Product: MAR Annex I-style surveillance for long-tail Solana tokens. The user pastes a
 token or pool address, or connects Phantom to scan the tokens they hold, and gets
@@ -30,8 +33,10 @@ token or pool address, or connects Phantom to scan the tokens they hold, and get
    sources[], limitations[] }`. `evidence` holds raw records (tx hashes, wallets, amounts,
    timestamps) that a judge can click through to Solscan. A score without evidence must not
    be shown.
-6. **CoinGecko attribution** wherever its data appears: "Data: CoinGecko" with a link, on the
-   token page, each signal card, charts and the footer.
+6. **CoinGecko attribution** wherever its data appears: "Powered by Coingecko API" linked to
+   https://www.coingecko.com/en/api (the brand attribution guide's wording for API data), next to the
+   data: token page, each signal card, charts and the footer (`CoinGeckoAttribution` in `links.tsx`).
+   Never imply a partnership or endorsement.
 7. **Correct numbers:** CoinGecko returns amounts and prices as **strings**. Parse them with a
    decimal library (`decimal.js`), never `parseFloat`, for anything that is summed or compared
    with a threshold. Display with explicit units (USD, token, %), and show the data window

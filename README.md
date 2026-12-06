@@ -17,7 +17,13 @@ follows MiCA Art. 92 and Delegated Regulation (EU) 2025/885. An analyst reviews 
 related alerts into a case, and records a decision with its reasoning. From the case the app builds a
 draft suspicious transaction and order report (STOR) in the shape of the regulation's template.
 
-**Live:** https://solana-surveillance.vercel.app · Data: [CoinGecko](https://www.coingecko.com/en/api)
+**The finding, in one number:** run on the screener's 18 most traded long-tail tokens, the same
+scan raised Elevated or High risk signals on 14 of them, and on 0 of 12 established tokens
+(2026-12-04 snapshot). The study page tells that story with every token and per-signal rates:
+**https://solana-surveillance.vercel.app/study**. Nobody has labelled these tokens, so these are
+raise rates, not detection rates.
+
+**Live:** https://solana-surveillance.vercel.app · Powered by [Coingecko API](https://www.coingecko.com/en/api)
 
 ![Token page for Quantum Cat (QC): High risk signals, 83/100, 5 of 6 signals raised, with a plain-words summary of each](docs/img/token.png)
 
@@ -180,10 +186,44 @@ trading platform, or with a request for admission (Art. 86). Many long-tail DEX 
 For them the signals are risk information, not MiCA market abuse indicators, and the app cannot
 tell which case applies.
 
+## How Coingecko API is used
+
+Coingecko onchain data is the input to every signal; without it there is no scan. All calls run on
+the server, are cached, and are listed per plan in [API plans](#api-plans).
+
+| Endpoint | What the app does with it |
+|---|---|
+| Token trades (all pools, `include_anomalous=true`) | Self-trading round trips, repeated sizes, and the trades the linked-wallet trace starts from. Buy/sell is derived from token addresses, because `kind` is relative to each pool's base token. |
+| Token, pools, pool detail | Header facts, the deepest pool, and liquidity from pool `reserve_in_usd` for the volume/liquidity signal |
+| Pool OHLCV | Run-up and give-back, plus the price chart with flagged trades marked |
+| Top holders, holders chart | Trading-holder concentration and holder trend |
+| Top traders, liquidity events | Largest sellers and liquidity removals by the developer address |
+| Token info | GT Score, mint and freeze authority, developer address |
+| Pools megafilter | The screener that picks long-tail tokens to scan |
+| tokens/multi | Prices for the tokens a connected wallet holds |
+
+Every view that shows this data carries "Powered by Coingecko API" next to it.
+
+## How Solana is used
+
+The app reads the Solana chain directly through its own JSON-RPC client (`src/lib/solana/`).
+Nothing is ever signed.
+
+- **Phantom:** "Connect Phantom" asks only for the public key. `getTokenAccountsByOwner` (Token
+  and Token-2022) lists the wallet's tokens; each can be scanned.
+- **Linked wallets signal:** `getTransaction` reads signers and SOL transfers of the flagged
+  wallets' trades, and `getSignaturesForAddress` finds each wallet's first funder. Co-signing is
+  the strongest on-chain link: it needs both private keys.
+- **In-app ledger check:** `getTransaction` balance changes confirm each token amount Coingecko
+  reports, and the block time (see below).
+- **Search:** `getAccountInfo` decides whether an address is a mint, pool, token account or wallet.
+- **Accuracy script:** `getTokenSupply` and token balances check supply, FDV and top holders
+  against the chain (`npm run verify-accuracy`).
+
 ## Are the numbers right?
 
-The track asks for correct numbers, so they are checked against the chain, in the app and from
-the command line.
+An insight is only worth sharing if its numbers are right, so they are checked against the chain,
+in the app and from the command line.
 
 **In the app:** the self-trading and repeated-size cards have **Check against the Solana ledger**. It reads
 each cited transaction with `getTransaction` (server-side, read-only, no CoinGecko credits) and
@@ -252,6 +292,8 @@ There is no ground truth, so these are raise rates, not false-positive rates. Fi
   on its own.
 
 [docs/calibration](docs/calibration/README.md) holds the latest run; the first is in git history.
+The [study page](https://solana-surveillance.vercel.app/study) is built from that file at build time
+(`src/lib/calibration/study.ts`), so its numbers and this table come from the same run.
 
 Other rules the code follows:
 
@@ -373,7 +415,8 @@ set an exact total. The `/rules` page shows the values in force.
 - **CoinGecko's trade feed attributes a trade to the transaction's first signer.** Wallets are
   addresses, not people.
 - **Holder data is in beta at CoinGecko**, covers at most 40 holders on Solana, and can lag the
-  chain. The holder signal fires on most established tokens (see the calibration run above).
+  chain. Before its revision the holder signal fired on 10 of 12 established tokens (see the
+  calibration run above).
 - **Thresholds are reasoned defaults, not fitted values.** The calibration run measures raise
   rates on 30 tokens; there are no labelled cases to measure false positives against.
 - **Coverage on busy tokens is short.** A busy token's 1,500 most recent trades can span only a
@@ -383,5 +426,5 @@ set an exact total. The `/rules` page shows the values in force.
 - **Not continuous monitoring.** The alert queue holds the scans you ran. It does not watch the
   market.
 
-Data: [CoinGecko](https://www.coingecko.com/en/api). Built for the CoinGecko × Superteam
-"Long Tail: Trading & Financial Markets" hackathon.
+Powered by [Coingecko API](https://www.coingecko.com/en/api). Built for the CoinGecko × Superteam
+Long Tail hackathon, Analytics track.
