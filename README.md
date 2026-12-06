@@ -3,8 +3,8 @@
 **Who it is for:** compliance and listing teams at crypto-asset service providers, launchpads and
 DEX aggregators, who have to spot and report suspected manipulation in the tokens their users
 trade (MiCA Art. 92), and traders who want to check a long-tail token's recent trading before they
-buy. Long-tail tokens are where wash trading and pump-and-dumps concentrate, and where no
-surveillance vendor looks.
+buy. Long-tail tokens are where wash trading and pump-and-dumps concentrate, and where
+surveillance tools rarely look.
 
 Risk signals for wash trading and pump-and-dump patterns on long-tail Solana tokens, built on
 CoinGecko onchain data and checked against the Solana chain. Paste a token or pool address, or
