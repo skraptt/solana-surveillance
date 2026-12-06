@@ -51,6 +51,28 @@ export interface Study {
 
 export const rate = (c: { raised: number; computed: number }): number | null => (c.computed === 0 ? null : c.raised / c.computed);
 
+/**
+ * 95% Wilson score interval for k successes in n trials, as fractions. Null when n is 0.
+ * Wilson rather than the normal approximation because the samples are small (12 and 18 tokens)
+ * and the rates sit near 0 and 1, where the normal interval leaves [0, 1].
+ */
+export function wilson(k: number, n: number, z = 1.96): { lo: number; hi: number } | null {
+  if (n === 0) return null;
+  const p = k / n;
+  const z2 = z * z;
+  const denom = 1 + z2 / n;
+  const center = (p + z2 / (2 * n)) / denom;
+  const half = (z * Math.sqrt((p * (1 - p)) / n + z2 / (4 * n * n))) / denom;
+  return { lo: Math.max(0, center - half), hi: Math.min(1, center + half) };
+}
+
+/** True when the two cohorts' 95% intervals for the share flagged Elevated or High do not overlap. */
+export function headlineSeparated(s: Study): boolean | null {
+  const [a, b] = s.cohorts.map((c) => wilson(c.flagged, c.scanned));
+  if (!a || !b) return null;
+  return a.hi < b.lo || b.hi < a.lo;
+}
+
 export function buildStudy(run: CalRun): Study {
   const byCohort = (id: string) => run.tokens.filter((t) => t.cohort === id);
   const cohorts = run.cohorts.map((c) => {

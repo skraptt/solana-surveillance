@@ -14,7 +14,8 @@ const SERIES = [
 export interface StudyChartRow {
   id: string;
   title: string;
-  rates: { cohort: string; label: string; raised: number; computed: number }[];
+  /** ci: 95% Wilson interval as fractions, drawn as a whisker over the bar. */
+  rates: { cohort: string; label: string; raised: number; computed: number; ci: { lo: number; hi: number } | null }[];
 }
 
 const pct = (raised: number, computed: number) => (computed === 0 ? null : Math.round((raised / computed) * 100));
@@ -31,7 +32,7 @@ export function StudyChart({ rows, cohorts }: { rows: StudyChartRow[]; cohorts: 
             {c.label}
           </span>
         ))}
-        <span className="text-zinc-500">Share of tokens where the signal had data and was raised</span>
+        <span className="text-zinc-500">Share of tokens where the signal had data and was raised. Whiskers: 95% interval</span>
       </figcaption>
 
       <div className="flex flex-col gap-4">
@@ -42,8 +43,11 @@ export function StudyChart({ rows, cohorts }: { rows: StudyChartRow[]; cohorts: 
               {r.rates.map((x, i) => {
                 const p = pct(x.raised, x.computed);
                 const active = hover?.row === r.id && hover.cohort === x.cohort;
+                const ci = x.ci ? `${Math.round(x.ci.lo * 100)}–${Math.round(x.ci.hi * 100)}%` : null;
                 const text =
-                  p === null ? `${x.label}: no data` : `${x.label}: raised on ${x.raised} of ${x.computed} tokens with data (${p}%)`;
+                  p === null
+                    ? `${x.label}: no data`
+                    : `${x.label}: raised on ${x.raised} of ${x.computed} tokens with data (${p}%, 95% interval ${ci})`;
                 return (
                   <div
                     key={x.cohort}
@@ -62,6 +66,15 @@ export function StudyChart({ rows, cohorts }: { rows: StudyChartRow[]; cohorts: 
                       ))}
                       {p !== null && p > 0 ? (
                         <span className={`absolute inset-y-0 left-0 rounded-r-[4px] ${SERIES[i % SERIES.length].bar}`} style={{ width: `${p}%` }} aria-hidden />
+                      ) : null}
+                      {x.ci ? (
+                        <span
+                          className="absolute top-1/2 h-2 -translate-y-1/2 border-x border-zinc-700 dark:border-zinc-300"
+                          style={{ left: `${x.ci.lo * 100}%`, width: `${(x.ci.hi - x.ci.lo) * 100}%` }}
+                          aria-hidden
+                        >
+                          <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-zinc-700 dark:bg-zinc-300" />
+                        </span>
                       ) : null}
                     </div>
                     <span className="w-24 shrink-0 text-right font-mono text-xs tabular-nums text-zinc-700 dark:text-zinc-300">

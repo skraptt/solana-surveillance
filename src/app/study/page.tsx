@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { CoinGeckoAttribution } from "@/components/links";
 import { StudyChart } from "@/components/StudyChart";
-import { buildStudy, bySeparation, rate } from "@/lib/calibration/study";
+import { buildStudy, bySeparation, headlineSeparated, rate, wilson } from "@/lib/calibration/study";
 import type { CalRun } from "@/lib/calibration/summary";
 import { formatUsd } from "@/lib/format";
 import { WEIGHTS, type RiskLevel } from "@/lib/scan/overall";
@@ -20,6 +20,10 @@ const utc = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)}`;
 const pct = (c: { raised: number; computed: number }) => {
   const r = rate(c);
   return r === null ? "no data" : `${Math.round(r * 100)}%`;
+};
+const interval = (k: number, n: number) => {
+  const w = wilson(k, n);
+  return w ? `${Math.round(w.lo * 100)}–${Math.round(w.hi * 100)}%` : "no data";
 };
 
 export const metadata: Metadata = {
@@ -49,6 +53,7 @@ export default function StudyPage() {
   const notSeparating = separation.filter((s) => s.gap <= 0);
   const rowsOf = (id: string) => study.signals.find((s) => s.id === id)!.rates;
   const labelOf = Object.fromEntries(study.cohorts.map((c) => [c.id, c.label]));
+  const separated = headlineSeparated(study);
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6">
@@ -74,6 +79,9 @@ export default function StudyPage() {
             <span className="text-sm text-zinc-700 dark:text-zinc-300">
               tokens reached Elevated or High risk signals{c.high > 0 ? ` (${c.high} High)` : ""}
             </span>
+            <span className="text-xs text-zinc-600 dark:text-zinc-400">
+              {Math.round((c.flagged / c.scanned) * 100)}%, 95% interval {interval(c.flagged, c.scanned)}
+            </span>
             <span className="text-xs text-zinc-500">{c.selection}</span>
           </div>
         ))}
@@ -82,6 +90,17 @@ export default function StudyPage() {
       <section className="flex flex-col gap-3 rounded-xl bg-zinc-50 p-5 dark:bg-zinc-900">
         <h2 className="font-semibold">What the numbers say</h2>
         <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
+          {separated !== null ? (
+            <li>
+              <strong>
+                {separated ? "The gap is larger than the sample size explains." : "The sample is too small to separate the groups."}
+              </strong>{" "}
+              {study.cohorts.map((c) => `${c.label}: ${c.flagged} of ${c.scanned} (95% interval ${interval(c.flagged, c.scanned)})`).join("; ")}.{" "}
+              {separated
+                ? "The intervals do not overlap. That says the difference is not chance; it does not say why. The two groups were picked differently, so a selection effect is part of the gap."
+                : "The intervals overlap, so the difference could be chance."}
+            </li>
+          ) : null}
           <li>
             <strong>The trading-pattern signals separate the two groups.</strong>{" "}
             {separating.map((s, i) => {
@@ -122,7 +141,7 @@ export default function StudyPage() {
           rows={study.signals.map((s) => ({
             id: s.id,
             title: SIGNAL_META[s.id].title,
-            rates: s.rates.map((r) => ({ ...r, label: labelOf[r.cohort] })),
+            rates: s.rates.map((r) => ({ ...r, label: labelOf[r.cohort], ci: wilson(r.raised, r.computed) })),
           }))}
           cohorts={study.cohorts.map((c) => ({ id: c.id, label: c.label }))}
         />
@@ -134,7 +153,7 @@ export default function StudyPage() {
                 <th className="py-1.5 pr-3 font-medium">Signal</th>
                 {study.cohorts.map((c) => (
                   <th key={c.id} className="py-1.5 pr-3 text-right font-medium">
-                    {c.label}: raised / with data
+                    {c.label}: raised / with data (%, 95% interval)
                   </th>
                 ))}
               </tr>
@@ -145,7 +164,7 @@ export default function StudyPage() {
                   <td className="py-1.5 pr-3">{SIGNAL_META[s.id].title}</td>
                   {s.rates.map((r) => (
                     <td key={r.cohort} className="py-1.5 pr-3 text-right font-mono tabular-nums">
-                      {r.raised} / {r.computed} ({pct(r)})
+                      {r.raised} / {r.computed} ({pct(r)}, {interval(r.raised, r.computed)})
                     </td>
                   ))}
                 </tr>

@@ -19,9 +19,14 @@ draft suspicious transaction and order report (STOR) in the shape of the regulat
 
 **The finding, in one number:** run on the screener's 18 most traded long-tail tokens, the same
 scan raised Elevated or High risk signals on 14 of them, and on 0 of 12 established tokens
-(2026-12-04 snapshot). The study page tells that story with every token and per-signal rates:
+(2026-12-04 snapshot; 95% intervals 55–91% and 0–24%, which do not overlap). The study page tells that story with every token and per-signal rates:
 **https://solana-surveillance.vercel.app/study**. Nobody has labelled these tokens, so these are
 raise rates, not detection rates.
+
+![Study page: 0 of 12 established tokens and 14 of 18 long-tail tokens reached Elevated or High risk signals, with 95% intervals 0–24% and 55–91%, and a chart of each signal's raise rate per group](docs/img/study.png)
+
+*The study page, built from the recorded calibration run. Whiskers are 95% Wilson intervals: with
+12 and 18 tokens they are wide, and they still do not overlap.*
 
 **Live:** https://solana-surveillance.vercel.app · Powered by [Coingecko API](https://www.coingecko.com/en/api)
 

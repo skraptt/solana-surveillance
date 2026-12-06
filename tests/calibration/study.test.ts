@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStudy, bySeparation, rate } from "@/lib/calibration/study";
+import { buildStudy, bySeparation, headlineSeparated, rate, wilson } from "@/lib/calibration/study";
 import type { CalRun } from "@/lib/calibration/summary";
 
 import run from "../../docs/calibration/results.json";
@@ -44,5 +44,24 @@ describe("study from the recorded calibration run", () => {
 
   it("treats a signal with no data as no rate, not zero", () => {
     expect(rate({ raised: 0, computed: 0 })).toBeNull();
+  });
+
+  it("computes 95% Wilson intervals: 14 of 18 is about 55–91%, 0 of 12 is 0–24%", () => {
+    const a = wilson(14, 18)!;
+    expect(a.lo).toBeCloseTo(0.548, 3);
+    expect(a.hi).toBeCloseTo(0.91, 3);
+    const b = wilson(0, 12)!;
+    expect(b.lo).toBe(0);
+    expect(b.hi).toBeCloseTo(0.2425, 3);
+    expect(wilson(0, 0)).toBeNull();
+  });
+
+  it("keeps the interval inside [0, 1] at the edges", () => {
+    expect(wilson(12, 12)!.hi).toBe(1);
+    expect(wilson(12, 12)!.lo).toBeGreaterThan(0.7);
+  });
+
+  it("finds that the headline intervals do not overlap in the recorded run", () => {
+    expect(headlineSeparated(study)).toBe(true);
   });
 });
