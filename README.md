@@ -28,7 +28,7 @@ raise rates, not detection rates.
 *The study page, built from the recorded calibration run. Whiskers are 95% Wilson intervals: with
 12 and 18 tokens they are wide, and they still do not overlap.*
 
-**Live:** https://solana-surveillance.vercel.app · Powered by [Coingecko API](https://www.coingecko.com/en/api)
+**Live:** https://solana-surveillance.vercel.app · **Demo video (3 min):** https://youtu.be/uLMvF2Ek_1Y · Powered by [Coingecko API](https://www.coingecko.com/en/api)
 
 ![Token page for Quantum Cat (QC): High risk signals, 83/100, 5 of 6 signals raised, with a plain-words summary of each](docs/img/token.png)
 

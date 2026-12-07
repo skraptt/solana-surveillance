@@ -10,7 +10,7 @@ Fill in the two placeholders (video link, X post) before submitting.
 - **Live app:** https://solana-surveillance.vercel.app
 - **Study (the shareable output):** https://solana-surveillance.vercel.app/study
 - **Repo:** https://github.com/skraptt/solana-surveillance
-- **Demo video:** `<YouTube (Unlisted) or Loom link>`
+- **Demo video:** https://youtu.be/uLMvF2Ek_1Y
 - **X post (optional, build in public):** `<link>`
 
 ## Project name
