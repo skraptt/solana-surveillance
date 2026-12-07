@@ -16,12 +16,12 @@ export const contentType = "image/png";
 
 function Tile({ n, of, label, color }: { n: number; of: number; label: string; color: string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: 32, borderRadius: 20, border: "2px solid #27272a" }}>
+    <div style={{ display: "flex", flexDirection: "column", flex: 1, padding: "20px 28px", borderRadius: 20, border: "2px solid #27272a" }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-        <span style={{ fontSize: 120, fontWeight: 700, color }}>{n}</span>
-        <span style={{ fontSize: 48, color: "#a1a1aa" }}>of {of}</span>
+        <span style={{ fontSize: 100, lineHeight: 1.1, color }}>{n}</span>
+        <span style={{ fontSize: 44, color: "#a1a1aa" }}>of {of}</span>
       </div>
-      <span style={{ fontSize: 30, color: "#e4e4e7" }}>{label}</span>
+      <span style={{ fontSize: 26, color: "#e4e4e7" }}>{label}</span>
     </div>
   );
 }
@@ -29,16 +29,18 @@ function Tile({ n, of, label, color }: { n: number; of: number; label: string; c
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#0a0a0a", padding: 64, gap: 28 }}>
+      <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", background: "#0a0a0a", padding: "64px 64px 56px", gap: 28 }}>
         <span style={{ fontSize: 26, color: "#2dd4bf", letterSpacing: 2 }}>STUDY · SNAPSHOT {study.startedAt.slice(0, 10)} UTC</span>
-        <span style={{ fontSize: 54, fontWeight: 700, color: "#fafafa", lineHeight: 1.15 }}>
+        {/* Sized so the two-line headline, tiles and footer fit 630 px: when they did not, flex shrank the
+            headline box and its second line ran into the tiles. flexShrink 0 keeps it whole. */}
+        <div style={{ display: "flex", flexShrink: 0, fontSize: 52, color: "#fafafa", lineHeight: 1.2 }}>
           How common are wash-trading patterns in the Solana long tail?
-        </span>
-        <div style={{ display: "flex", gap: 28 }}>
+        </div>
+        <div style={{ display: "flex", flexShrink: 0, gap: 24 }}>
           <Tile n={longTail.flagged} of={longTail.scanned} label="long-tail tokens: Elevated or High" color="#e76624" />
           <Tile n={established.flagged} of={established.scanned} label="established tokens: Elevated or High" color="#338ced" />
         </div>
-        <span style={{ fontSize: 24, color: "#a1a1aa" }}>
+        <span style={{ fontSize: 24, color: "#a1a1aa", marginTop: "auto" }}>
           Risk signals, not findings · solana-surveillance.vercel.app/study · Powered by Coingecko API
         </span>
       </div>
