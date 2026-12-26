@@ -3,18 +3,23 @@ import Link from "next/link";
 
 import { CoinGeckoAttribution } from "@/components/links";
 import { StudyChart } from "@/components/StudyChart";
+import { StudyFollowUp } from "@/components/StudyFollowUp";
+import { buildFollowUp, type FollowUpRun } from "@/lib/calibration/followup";
 import { buildStudy, bySeparation, headlineSeparated, rate, wilson } from "@/lib/calibration/study";
 import type { CalRun } from "@/lib/calibration/summary";
 import { formatUsd } from "@/lib/format";
 import { WEIGHTS, type RiskLevel } from "@/lib/scan/overall";
 import { SIGNAL_META } from "@/lib/scan/signals";
 
+import followUpRun from "../../../docs/calibration/followup.json";
 import run from "../../../docs/calibration/results.json";
 
-// A data story built from one recorded calibration run (npm run calibrate). Nothing here is fetched
-// at request time and nothing is typed in by hand: every number is computed from results.json.
+// A data story built from one recorded calibration run (npm run calibrate) and one recorded follow-up of
+// the same tokens (npm run followup). Nothing here is fetched at request time and nothing is typed in by
+// hand: every number is computed from results.json and followup.json.
 
 const study = buildStudy(run as unknown as CalRun);
+const followUp = buildFollowUp(run as unknown as CalRun, followUpRun as FollowUpRun);
 const [established, longTail] = study.cohorts;
 const utc = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)}`;
 const pct = (c: { raised: number; computed: number }) => {
@@ -86,6 +91,8 @@ export default function StudyPage() {
           </div>
         ))}
       </section>
+
+      <StudyFollowUp f={followUp} />
 
       <section className="flex flex-col gap-3 rounded-xl bg-zinc-50 p-5 dark:bg-zinc-900">
         <h2 className="font-semibold">What the numbers say</h2>

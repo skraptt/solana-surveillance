@@ -314,6 +314,16 @@ two-stage surveillance funnel.
     selects by volume. It ranks; it does not establish suspicion on its own.
   - The long-tail cohort is re-read from the live screener, so 13 of its 18 tokens are the same
     in both runs. No threshold was changed.
+- **Outcome follow-up** (`npm run followup`, results in [calibration/followup.md](calibration/followup.md)).
+  The run 2 tokens, checked again on 2026-12-26: price in the main pool before the scan against the
+  latest, and the pool's SOL vault read on chain.
+  - The main pool was emptied for 10 of 14 flagged long-tail tokens (6 before the scan, 4 within five
+    hours after it) and for none of the 4 Low long-tail or 12 established tokens.
+  - All 10 had raised self-trading; none of the 8 long-tail tokens that had not raised it was
+    emptied. Leaving out pools already empty at the scan, this is 4 of 4 against 0 of 8.
+  - This is a hypothesis, not validation: one day, few tokens, a split noticed after the fact, and
+    groups that differ in size. An emptied pool is an outcome, not a label for manipulation. Testing
+    it needs scans of new tokens with the rule fixed beforehand.
 
 **What does not exist yet, and would be required before relying on the thresholds:**
 

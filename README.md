@@ -23,6 +23,12 @@ scan raised Elevated or High risk signals on 14 of them, and on 0 of 12 establis
 **https://solana-surveillance.vercel.app/study**. Nobody has labelled these tokens, so these are
 raise rates, not detection rates.
 
+**22 days later** (checked 2026-12-26): all 10 long-tail tokens that had raised the self-trading
+signal have an emptied main pool, and none of the 8 that had not. In 6 cases the pool was already
+empty at the scan; without those it is 4 of 4 against 0 of 8. This is one day of scans and the split
+was noticed after looking at the data, so it does not show that the signal predicts anything. See
+[the follow-up](docs/calibration/followup.md).
+
 ![Study page: 0 of 12 established tokens and 14 of 18 long-tail tokens reached Elevated or High risk signals, with 95% intervals 0–24% and 55–91%, and a chart of each signal's raise rate per group](docs/img/study.png)
 
 *The study page, built from the recorded calibration run. Whiskers are 95% Wilson intervals: with
@@ -300,6 +306,24 @@ There is no ground truth, so these are raise rates, not false-positive rates. Fi
 The [study page](https://solana-surveillance.vercel.app/study) is built from that file at build time
 (`src/lib/calibration/study.ts`), so its numbers and this table come from the same run.
 
+### What happened to the tokens afterwards?
+
+`npm run followup` looks up the same 30 tokens again and writes
+[docs/calibration/followup.md](docs/calibration/followup.md). It compares each token's price in its
+main pool just before the scan with the latest one, and reads what the pool still holds from the
+Solana ledger. Result on 2026-12-26:
+
+| Level at scan | Tokens | Pool emptied | Price down 80% or more | Still trading |
+|---|---:|---:|---:|---:|
+| Long tail, Elevated or High | 14 | 10 | 4 | 0 |
+| Long tail, Low | 4 | 0 | 1 | 3 |
+| Established, all Low | 12 | 0 | 0 | 12 |
+
+An outcome is not a finding of manipulation, and the groups differ in size and age. The check also
+showed that CoinGecko's `reserve_in_usd` can keep its last value after a pool is emptied (one token
+still showed about $157,000 with 0.000002 SOL left in the pool), so the follow-up reads the pool's
+vaults on chain.
+
 Other rules the code follows:
 
 - Amounts and prices arrive as decimal strings and are parsed with `decimal.js`, never
@@ -395,6 +419,7 @@ npm run record-rpc-fixtures -- <label> <token-address>   # re-record the wallet 
 npm run verify-accuracy -- <label> <token-address>       # on-chain accuracy report
 npm run record-megafilter -- [pages]                     # re-record the screener's megafilter pages
 npm run calibrate -- [long-tail count]                   # raise rates on 30 real tokens (~400 credits)
+npm run followup                                         # what happened to those tokens since (~110 credits)
 ```
 
 To deploy on Vercel, import the repository and set `COINGECKO_API_KEY`; `SOLANA_RPC_URL` is
@@ -419,6 +444,8 @@ set an exact total. The `/rules` page shows the values in force.
   tools can produce the same patterns.
 - **CoinGecko's trade feed attributes a trade to the transaction's first signer.** Wallets are
   addresses, not people.
+- **Shown liquidity can be stale.** It is CoinGecko's `reserve_in_usd`, which can keep its last value
+  after a pool is emptied. The run-up signal lists liquidity removals where CoinGecko tracks them.
 - **Holder data is in beta at CoinGecko**, covers at most 40 holders on Solana, and can lag the
   chain. Before its revision the holder signal fired on 10 of 12 established tokens (see the
   calibration run above).

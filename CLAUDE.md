@@ -80,6 +80,8 @@ Gotchas:
   `to_token_address` / `from_token_address` (see `src/lib/signals/trades.ts`).
 - **Token-level `total_reserve_in_usd` values only the token's own side of each pool** (half of
   the pool liquidity for 50/50 AMMs). "Liquidity" in the UI and in signal 2 = pools' `reserve_in_usd`.
+- **Pool `reserve_in_usd` can stay at its last value after a pool is emptied** (cooked: $157k shown, 0.000002
+  SOL in the vault, 2026-12-26). `src/lib/solana/poolVaults.ts` reads the real balances (PumpSwap, DAMM v2).
 - One Solana tx can hold a buy and a sell: same pool means an atomic round trip, different pools
   means aggregator routing.
 - Trades are attributed to `tx_from_address` (first signer). In multi-signer txs a leg can move
@@ -154,6 +156,8 @@ npm (no pnpm on this machine; judges also get plain npm).
 - `npm run lint`, `npm run build`
 - `npm run calibrate -- [n]`: scans 12 established + n (default 18) screener tokens with the app's
   pipeline (`src/lib/scan/gather.ts`) and writes `docs/calibration/` (~400 credits)
+- `npm run followup`: looks up the calibration tokens again (price, liquidity removals, on-chain pool
+  vaults) and writes `docs/calibration/followup.{json,md}`, which `/study` reads (~110 credits)
 - `npm run record-fixtures -- <label> <token-address> ...`: records real responses into
   `tests/fixtures/<label>/` (needs the key in `.env.local`, about 15 credits per token)
 
