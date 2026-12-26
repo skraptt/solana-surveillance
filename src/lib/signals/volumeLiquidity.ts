@@ -22,6 +22,8 @@ export const VOLUME_LIQUIDITY = {
 export interface VolumeLiquidityInput {
   token: Token;
   pools: Pool[];
+  /** Pools read as almost empty on chain. CoinGecko's reserve for them is out of date and is not used. */
+  emptyPools?: ReadonlySet<string>;
   fetchedAt: string;
   sources: Source[];
 }
@@ -62,7 +64,7 @@ export function volumeLiquiditySignal(input: VolumeLiquidityInput): AvailableSig
     const pv = dec(p.attributes.volume_usd?.h24);
     const pr = dec(p.attributes.reserve_in_usd);
     if (pv === null || pr === null) continue;
-    if (pr.lt(VOLUME_LIQUIDITY.minLiquidityUsd)) {
+    if (pr.lt(VOLUME_LIQUIDITY.minLiquidityUsd) || input.emptyPools?.has(p.attributes.address)) {
       drained++;
       continue;
     }
@@ -76,7 +78,7 @@ export function volumeLiquiditySignal(input: VolumeLiquidityInput): AvailableSig
       status: "unavailable",
       reason:
         drained > 0
-          ? `The token's pools now hold almost no liquidity (under $${VOLUME_LIQUIDITY.minLiquidityUsd}), so a volume-to-liquidity ratio is not meaningful. Liquidity was likely taken out; see the run-up and liquidity pull signal.`
+          ? `The token's pools now hold almost no liquidity (under $${VOLUME_LIQUIDITY.minLiquidityUsd}${input.emptyPools?.size ? ", or almost empty when read on chain" : ""}), so a volume-to-liquidity ratio is not meaningful. Liquidity was likely taken out; see the run-up and liquidity pull signal.`
           : "CoinGecko reports no pool with both 24h volume and liquidity for this token.",
     };
   }
@@ -92,12 +94,13 @@ export function volumeLiquiditySignal(input: VolumeLiquidityInput): AvailableSig
     .map((p) => {
       const pa = p.attributes;
       const pv = dec(pa.volume_usd?.h24);
-      const pr = dec(pa.reserve_in_usd);
+      const empty = input.emptyPools?.has(pa.address) ?? false;
+      const pr = empty ? null : dec(pa.reserve_in_usd);
       const tx = pa.transactions?.h24;
       const txCount = tx ? tx.buys + tx.sells : null;
       return {
         pool: pa.address,
-        name: pa.name,
+        name: empty ? `${pa.name} (almost empty on chain, not counted)` : pa.name,
         dex: dexId(p),
         reserve: pr?.toFixed(2) ?? null,
         volume: pv?.toFixed(2) ?? null,

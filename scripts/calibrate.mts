@@ -15,6 +15,8 @@ import type { IncludedToken, MegafilterPool } from "../src/lib/coingecko/types";
 import { gatherScanData } from "../src/lib/scan/gather";
 import { buildReport } from "../src/lib/scan/report";
 import { screenPools } from "../src/lib/screen/screen";
+import { readPoolVaults } from "../src/lib/solana/poolVaults";
+import { createRpc } from "../src/lib/solana/rpc";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -52,6 +54,15 @@ const client = createCgClient({
   },
 });
 
+const rpc = createRpc({ url: process.env.SOLANA_RPC_URL });
+const readBalances = async (pools: string[]) => {
+  try {
+    return { checkedAt: new Date().toISOString(), byPool: Object.fromEntries(await readPoolVaults(rpc, pools)) };
+  } catch {
+    return null;
+  }
+};
+
 const startedAt = new Date().toISOString();
 
 // Long-tail cohort: the screener's population (megafilter, most traded first, FDV cap), first N tokens.
@@ -80,7 +91,7 @@ const targets: { cohort: string; symbol: string; address: string }[] = [
 const tokens: CalToken[] = [];
 for (const t of targets) {
   const scannedAt = new Date().toISOString();
-  const r = await gatherScanData(client, t.address);
+  const r = await gatherScanData(client, t.address, readBalances);
   if (!r.ok) {
     console.log(`${t.cohort.padEnd(11)} ${t.symbol.padEnd(10)} scan failed: ${r.error.kind} ${r.error.message}`);
     tokens.push({ ...t, scannedAt, fdvUsd: null, volume24hUsd: null, poolReserveUsd: null, error: `${r.error.kind}: ${r.error.message}`, signals: [], overall: null });

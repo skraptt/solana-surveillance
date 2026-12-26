@@ -74,7 +74,7 @@ for (const t of run.tokens) {
       if (top) row.removal = { at: top.block_timestamp, usd: top.volume_in_usd, tx: top.tx_hash };
     } else row.errors.push(`liquidity events: ${ev.message}`);
     try {
-      row.vaults = await readPoolVaults(rpc, row.pool);
+      row.vaults = (await readPoolVaults(rpc, [row.pool])).get(row.pool) ?? null;
     } catch (e) {
       row.errors.push(`vaults: ${(e as Error).message}`);
     }

@@ -25,7 +25,8 @@ export interface Overall {
   total: number;
 }
 
-export function overallRisk(signals: Signal[]): Overall {
+/** `poolEmpty`: the deepest pool was read as almost empty on chain, so quiet signals must not read as "low". */
+export function overallRisk(signals: Signal[], poolEmpty = false): Overall {
   let sum = 0;
   let weight = 0;
   const triggered: SignalId[] = [];
@@ -37,7 +38,9 @@ export function overallRisk(signals: Signal[]): Overall {
   }
   const counted = signals.filter((s) => s.status === "ok").length;
   const score = weight > 0 ? sum / weight : 0;
-  // With no signal available there is no basis for any level, least of all "low".
-  const level: RiskLevel = counted === 0 ? "unavailable" : score >= LEVELS.high ? "high" : score >= LEVELS.elevated ? "elevated" : "low";
+  // "Low" needs trading or price data behind it: holder data alone, or an empty pool, is no basis for it.
+  const assessed = signals.some((s) => s.status === "ok" && s.id !== "holders");
+  const quiet: RiskLevel = assessed && !poolEmpty ? "low" : "unavailable";
+  const level: RiskLevel = counted === 0 ? "unavailable" : score >= LEVELS.high ? "high" : score >= LEVELS.elevated ? "elevated" : quiet;
   return { score, level, triggered, counted, total: signals.length };
 }

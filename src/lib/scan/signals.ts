@@ -2,16 +2,17 @@
 // A failed or missing input makes the signal "unavailable" with the reason, never a default score.
 
 import type { CgFailure, CgResult } from "@/lib/coingecko/core";
-import type { Pool } from "@/lib/coingecko/types";
 import { holdersSignal } from "@/lib/signals/holders";
 import { pumpSignal } from "@/lib/signals/pump";
 import { selfTradingSignal } from "@/lib/signals/selfTrading";
+import { normalizeTrades } from "@/lib/signals/trades";
 import type { AvailableSignal, Signal, SignalId, Source, UnavailableSignal } from "@/lib/signals/types";
 import { uniformSizesSignal } from "@/lib/signals/uniformSizes";
 import { volumeLiquiditySignal } from "@/lib/signals/volumeLiquidity";
+import { emptyVault } from "@/lib/solana/poolVaults";
 import type { TraceCandidate } from "@/lib/solana/trace";
 
-import type { ScanData } from "./gather";
+import { scanPools, type ScanData } from "./gather";
 
 export const SIGNAL_META: Record<SignalId, { title: string; annex: string[] }> = {
   "self-trading": { title: "Self-trading round trips", annex: ["A(c)", "A(d)"] },
@@ -45,6 +46,11 @@ export function unavailable(id: SignalId, reason: string, sources: Source[] = []
 
 const src = (r: CgResult<unknown>, label: string): Source[] => (r.ok ? [{ label, url: r.url, fetchedAt: r.fetchedAt }] : []);
 
+/** Pools the chain shows to be almost empty, whatever CoinGecko's reserve figure says. */
+export function emptyPools(data: ScanData): Set<string> {
+  return new Set(Object.entries(data.poolBalances?.byPool ?? {}).flatMap(([pool, v]) => (emptyVault(v) ? [pool] : [])));
+}
+
 export function buildTradeSignals(data: ScanData): Signal[] {
   const out: Signal[] = [];
   const { trades, token } = data;
@@ -61,14 +67,24 @@ export function buildTradeSignals(data: ScanData): Signal[] {
         fetchedAt: trades.data.fetchedAt,
       })),
     };
-    out.push(selfTradingSignal(input), uniformSizesSignal(input));
+    if (normalizeTrades(input.trades, input.tokenAddress).trades.length > 0) {
+      out.push(selfTradingSignal(input), uniformSizesSignal(input));
+    } else {
+      // A score of 0 would read as "assessed and quiet".
+      const reason = "CoinGecko lists no trades of this token in the last 24 hours, so there is nothing to assess.";
+      out.push(unavailable("self-trading", reason, input.sources), unavailable("uniform-sizes", reason, input.sources));
+    }
   } else {
     out.push(unavailable("self-trading", failureReason(trades)), unavailable("uniform-sizes", failureReason(trades)));
   }
 
   if (token.ok) {
-    const pools = (token.data.included ?? []).filter((x): x is Pool => (x as Pool).type === "pool");
-    out.push(volumeLiquiditySignal({ token: token.data.data, pools, fetchedAt: token.fetchedAt, sources: src(token, "Token and top pools") }));
+    const pools = scanPools(data);
+    const empty = emptyPools(data);
+    const sources = src(token, "Token and top pools");
+    if (data.otherPools && pools === data.otherPools.pools) sources.push({ label: "Token's pools", url: data.otherPools.url, fetchedAt: data.otherPools.fetchedAt });
+    if (empty.size > 0) sources.push({ label: "Solana RPC (pool balances)", url: "https://solana.com/docs/rpc", fetchedAt: data.poolBalances!.checkedAt });
+    out.push(volumeLiquiditySignal({ token: token.data.data, pools, emptyPools: empty, fetchedAt: token.fetchedAt, sources }));
   } else {
     out.push(unavailable("volume-liquidity", failureReason(token)));
   }
@@ -90,6 +106,7 @@ export function buildMarketSignals(data: ScanData): Signal[] {
     // CoinGecko answers 400 for pools on DEXes it does not track liquidity events for.
     liquidityEvents: !liquidityEvents ? null : liquidityEvents.ok ? liquidityEvents.data.data : liquidityEvents.kind === "bad_request" ? "unsupported" : null,
     poolReserveUsd: data.primaryPool?.reserveUsd ?? null,
+    poolEmpty: data.primaryPool ? emptyPools(data).has(data.primaryPool.address) : false,
     developerAddress: info.ok ? info.data.data.attributes.developer_address : null,
     sources,
   });

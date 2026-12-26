@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { formatNumber, formatTime, formatUsd, formatUsdAmount, shortAddress, solscanToken } from "@/lib/format";
+import { formatNumber, formatTime, formatUsd, formatUsdAmount, shortAddress, solscanAccount, solscanToken } from "@/lib/format";
 import { recordScan } from "@/lib/alerts/store";
 import { LEVELS, overallRisk, type RiskLevel } from "@/lib/scan/overall";
 import { takeaway } from "@/lib/scan/takeaway";
@@ -61,7 +61,8 @@ export function ReportView({ report }: { report: ScanReport }) {
     () => (cluster.state === "done" ? [...report.signals, cluster.signal] : report.signals),
     [cluster, report.signals],
   );
-  const overall = useMemo(() => overallRisk(signals), [signals]);
+  const poolEmpty = report.pool?.onChain.status === "empty";
+  const overall = useMemo(() => overallRisk(signals, poolEmpty), [signals, poolEmpty]);
   const style = LEVEL_STYLE[overall.level];
   const t = report.token;
   // Raised signals go to the alert queue (this browser only).
@@ -109,13 +110,29 @@ export function ReportView({ report }: { report: ScanReport }) {
           <Fact label="Price">{t.priceUsd ? formatUsd(t.priceUsd) : "n/a"}</Fact>
           <Fact label="24h volume">{formatUsdAmount(t.volume24hUsd)}</Fact>
           <Fact label="FDV">{formatUsdAmount(t.fdvUsd)}</Fact>
-          <Fact label="Deepest pool liquidity">{report.pool ? formatUsdAmount(report.pool.reserveUsd) : "n/a"}</Fact>
+          <Fact label="Deepest pool liquidity">
+            {!report.pool ? "n/a" : report.pool.onChain.status === "empty" ? <span className="font-semibold text-red-700 dark:text-red-400">almost none</span> : formatUsdAmount(report.pool.reserveUsd)}
+          </Fact>
           <Fact label="DEX">{report.pool?.dex ?? "n/a"}</Fact>
           <Fact label="GT Score (CoinGecko)">{t.gtScore !== null ? formatNumber(t.gtScore, { decimals: 1 }) : "n/a"}</Fact>
           <Fact label="Mint / freeze authority">
             {t.mintAuthority ?? "n/a"} / {t.freezeAuthority ?? "n/a"}
           </Fact>
         </div>
+
+        {report.pool?.onChain.status === "empty" ? (
+          <div role="alert" className="flex flex-col gap-1 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-950 dark:border-red-900 dark:bg-red-950/40 dark:text-red-100">
+            <h2 className="font-semibold">The deepest pool is almost empty</h2>
+            <p>
+              On the Solana ledger it holds {report.pool.onChain.amount} {report.pool.onChain.unit} (read {formatTime(report.pool.onChain.checkedAt)}),
+              so selling the token there would return next to nothing. CoinGecko&apos;s liquidity figure for this pool,{" "}
+              {formatUsdAmount(report.pool.reserveUsd)}, does not match the chain and is not used here. This does not say who emptied the pool or why.{" "}
+              <a className="underline" href={solscanAccount(report.pool.address)} target="_blank" rel="noopener noreferrer">
+                Check the pool on Solscan
+              </a>
+            </p>
+          </div>
+        ) : null}
 
         <div className="flex flex-col gap-2 rounded-lg bg-zinc-50 p-4 text-sm dark:bg-zinc-900">
           <h2 className="font-semibold">In plain words</h2>
@@ -145,6 +162,11 @@ export function ReportView({ report }: { report: ScanReport }) {
         </div>
 
         <p className="text-xs leading-5 text-zinc-500">
+          {report.pool?.onChain.status === "funded"
+            ? "The deepest pool was also read on chain and is not empty. "
+            : report.pool?.onChain.status === "not-checked"
+              ? "Liquidity is CoinGecko's figure; the pool was not checked on chain, so it may be out of date. "
+              : ""}
           Risk signals are indicators modelled on MAR Annex I. Each one &quot;shall not necessarily be deemed, in itself, to constitute
           market manipulation&quot;. Most tokens are crypto-assets rather than MAR financial instruments; the EU rules for those are in MiCA
           (Art. 91). Overall score: weighted mean of the available signals (high from {LEVELS.high * 100}, elevated from{" "}

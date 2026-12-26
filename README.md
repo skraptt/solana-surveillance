@@ -225,6 +225,9 @@ Nothing is ever signed.
 - **Linked wallets signal:** `getTransaction` reads signers and SOL transfers of the flagged
   wallets' trades, and `getSignaturesForAddress` finds each wallet's first funder. Co-signing is
   the strongest on-chain link: it needs both private keys.
+- **Empty-pool check:** `getMultipleAccounts` reads what a token's PumpSwap and Meteora DAMM v2 pools
+  hold. A pool with almost no SOL or stablecoin is flagged, and CoinGecko's older liquidity figure is
+  not scored.
 - **In-app ledger check:** `getTransaction` balance changes confirm each token amount Coingecko
   reports, and the block time (see below).
 - **Search:** `getAccountInfo` decides whether an address is a mint, pool, token account or wallet.
@@ -444,8 +447,10 @@ set an exact total. The `/rules` page shows the values in force.
   tools can produce the same patterns.
 - **CoinGecko's trade feed attributes a trade to the transaction's first signer.** Wallets are
   addresses, not people.
-- **Shown liquidity can be stale.** It is CoinGecko's `reserve_in_usd`, which can keep its last value
-  after a pool is emptied. The run-up signal lists liquidity removals where CoinGecko tracks them.
+- **Shown liquidity can be stale on some DEXes.** CoinGecko's `reserve_in_usd` can keep its last value
+  after a pool is emptied. For PumpSwap and Meteora DAMM v2 pools the scan and the screener read the
+  pool on chain and say when it is almost empty; other pools show CoinGecko's figure, marked as not
+  checked.
 - **Holder data is in beta at CoinGecko**, covers at most 40 holders on Solana, and can lag the
   chain. Before its revision the holder signal fired on 10 of 12 established tokens (see the
   calibration run above).

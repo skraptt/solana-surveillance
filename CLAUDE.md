@@ -81,7 +81,10 @@ Gotchas:
 - **Token-level `total_reserve_in_usd` values only the token's own side of each pool** (half of
   the pool liquidity for 50/50 AMMs). "Liquidity" in the UI and in signal 2 = pools' `reserve_in_usd`.
 - **Pool `reserve_in_usd` can stay at its last value after a pool is emptied** (cooked: $157k shown, 0.000002
-  SOL in the vault, 2026-12-26). `src/lib/solana/poolVaults.ts` reads the real balances (PumpSwap, DAMM v2).
+  SOL in the vault, 2026-12-26). `src/lib/solana/poolVaults.ts` reads the real balances (PumpSwap, DAMM v2) in
+  two RPC calls; scans and the screener use it with a 5 s limit and show "not checked" without an answer.
+- **`tokens/{addr}?include=top_pools` drops inactive pools**; `/tokens/{addr}/pools` still lists them (one extra
+  credit, only when the first list is empty).
 - One Solana tx can hold a buy and a sell: same pool means an atomic round trip, different pools
   means aggregator routing.
 - Trades are attributed to `tx_from_address` (first signer). In multi-signer txs a leg can move

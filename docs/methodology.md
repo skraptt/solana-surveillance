@@ -216,7 +216,7 @@ limitations. A signal without evidence is not shown as raised.
 | | |
 |---|---|
 | **Indicators** | Annex I A(a): transactions representing "a significant proportion of the daily volume" leading to "a significant change in the price". 2016/522 Annex II §1 point 1(a)(i): "unusual concentration of transactions". |
-| **Logic** | 24h volume ÷ combined liquidity (both sides) of the token's top pools. Pools below $100 of liquidity count as drained, and the signal is then unavailable rather than producing an absurd ratio. |
+| **Logic** | 24h volume ÷ combined liquidity (both sides) of the token's top pools. Pools below $100 of liquidity count as drained, and so do PumpSwap and Meteora DAMM v2 pools whose SOL or stablecoin vault is almost empty when read on chain, whatever reserve CoinGecko lists. If no other pool is left, the signal is unavailable rather than producing an absurd ratio. |
 | **Score** | log10(turnover) / 2: 1× scores 0, 10× scores 0.5, 100× scores 1. Raised at 10× daily turnover. |
 | **Rationale** | Volume that circulates a pool's whole liquidity many times a day without a matching price discovery story is consistent with recycled volume. The log scale reflects that turnover in long-tail markets spans orders of magnitude. |
 | **Legitimate explanations** | Launch-day trading, news, concentrated-liquidity pools that support high turnover. |
@@ -441,6 +441,7 @@ For this project:
 | Linked-group threshold | 50% of traced wallets | 5.3 | Most flagged wallets under common control |
 | Turnover threshold | 10× daily | 5.4 | One order of magnitude above full daily rotation |
 | Drained-pool floor | $100 | 5.4 | Ratios against near-zero liquidity are meaningless |
+| Almost empty on chain | under 0.01 SOL or 1 USDC/USDT in the pool | 5.4 | Nothing meaningful is left to sell into; CoinGecko's reserve can keep its old value |
 | Full price rise / give-back | +100% / 50% | 5.5 | Doubling then losing half the gain |
 | Hourly candles minimum | 48 | 5.5 | Two days of history before using the hourly view |
 | Min seller size | $100 | 5.5 | Excludes dust |
@@ -459,6 +460,13 @@ For this project:
 - 2026-12-04: holder concentration counts only top holders with DEX trades on record (§5.6). Reason:
   the calibration run raised the all-holders version on 10 of 12 established tokens, driven by
   treasury, vesting and exchange wallets. Thresholds unchanged.
+- 2026-12-26: pools read as almost empty on chain no longer count in the volume/liquidity ratio.
+  Reason: the outcome follow-up (§7) found emptied pools for which CoinGecko still listed their old
+  reserve. The runs in §7 predate this check, so some of their volume/liquidity raises used an
+  outdated reserve.
+- 2026-12-26: a token with no trades in the last 24 hours gets "unavailable" instead of 0 for the two
+  trade-pattern signals, and the overall level is "not enough data" instead of "low" when the deepest
+  pool is empty on chain or only holder data is available. Thresholds unchanged.
 
 ## 13. Sources
 

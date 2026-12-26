@@ -91,6 +91,7 @@ export function scanData(name: FixtureName): ScanData {
     tokenAddress: TOKENS[name],
     primaryPool: { address: pool.attributes.address, name: pool.attributes.name, reserveUsd: pool.attributes.reserve_in_usd },
     token: ok("token"),
+    otherPools: null,
     info: ok("info"),
     trades: ok("token-trades"),
     tradeScope: "token",
@@ -100,5 +101,6 @@ export function scanData(name: FixtureName): ScanData {
     holdersChart: ok("holders-chart"),
     topTraders: ok("top-traders"),
     liquidityEvents: ok("liquidity-events"),
+    poolBalances: null,
   } as ScanData;
 }

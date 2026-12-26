@@ -47,7 +47,7 @@ export function ScreenTable({ rows }: { rows: ScreenRow[] }) {
         if (!res.ok) throw new Error(body?.error?.message ?? `HTTP ${res.status}`);
         const signals = body.report.signals as Signal[];
         recordScan({ address: r.token.address, symbol: body.report.token.symbol ?? r.token.symbol, name: body.report.token.name ?? r.token.name }, signals);
-        const o = overallRisk(signals);
+        const o = overallRisk(signals, body.report.pool?.onChain.status === "empty");
         setScans((s) => ({ ...s, [r.token.address]: { state: "done", level: o.level, score: o.score, raised: o.triggered.length, counted: o.counted } }));
       } catch (e) {
         setScans((s) => ({ ...s, [r.token.address]: { state: "error", message: (e as Error).message } }));
@@ -121,7 +121,15 @@ export function ScreenTable({ rows }: { rows: ScreenRow[] }) {
                       ))}
                     </div>
                   </td>
-                  <td className="py-2 pr-3 text-right font-mono tabular-nums">{formatUsdAmount(r.reserveUsd)}</td>
+                  <td className="py-2 pr-3 text-right font-mono tabular-nums">
+                    {r.empty ? (
+                      <span className="font-semibold text-red-700 dark:text-red-400" title={`The pool holds ${r.empty.amount} ${r.empty.unit} on chain. CoinGecko lists ${formatUsdAmount(r.reserveUsd)}.`}>
+                        almost none
+                      </span>
+                    ) : (
+                      formatUsdAmount(r.reserveUsd)
+                    )}
+                  </td>
                   <td className="py-2 pr-3 text-right font-mono tabular-nums">{formatUsdAmount(r.volume24hUsd)}</td>
                   <td className="py-2 pr-3 text-right font-mono tabular-nums">
                     <Hot on={r.flags.includes("turnover")}>{r.turnover !== null ? `${formatNumber(r.turnover, { decimals: 1 })}x` : "n/a"}</Hot>

@@ -9,6 +9,7 @@ import type { SignalId } from "@/lib/signals/types";
 import { UNIFORM_SIZES } from "@/lib/signals/uniformSizes";
 import { VOLUME_LIQUIDITY } from "@/lib/signals/volumeLiquidity";
 import { WALLET_CLUSTER } from "@/lib/signals/walletCluster";
+import { EMPTY_BELOW } from "@/lib/solana/poolVaults";
 import { TRACE } from "@/lib/solana/trace";
 
 // Every value below is read from the constants the signal code uses, so this page cannot drift from it.
@@ -72,6 +73,7 @@ const RULES: Rule[] = [
     score: "log10(24h volume ÷ pool liquidity) ÷ 2: 1× → 0, 10× → 0.5, 100× → 1",
     params: [
       ["Drained-pool floor (no ratio below)", `$${VOLUME_LIQUIDITY.minLiquidityUsd}`],
+      ["Almost empty on chain (not counted)", Object.values(EMPTY_BELOW).map((e) => `under ${e.amount} ${e.unit}`).join(", ")],
       ["Raised at", `score ${VOLUME_LIQUIDITY.threshold} (10× daily turnover)`],
     ],
   },

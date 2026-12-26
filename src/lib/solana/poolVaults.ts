@@ -1,17 +1,32 @@
-// Token balances an AMM pool really holds, read from the chain. CoinGecko's `reserve_in_usd` can stay
-// at its last value after a pool is emptied (2026-12-26: "cooked" still showed $157k with 0.000002 SOL in
-// the pool), so the follow-up reads the vaults instead of trusting it.
-// Supports PumpSwap (vaults are owned by the pool account) and Meteora DAMM v2 (vault addresses are
-// stored in the pool account). Other DEXes return null: "not read", never zero.
+// Token balances AMM pools really hold, read from the chain. CoinGecko's `reserve_in_usd` can stay at its
+// last value after a pool is emptied (2026-12-26: "cooked" still showed $157k with 0.000002 SOL in the
+// pool), so scans, the screener and the study's follow-up read the vaults instead of trusting it.
+// Supports PumpSwap and Meteora DAMM v2: both store their vault addresses in the pool account. Pools of
+// other DEXes are absent from the result: "not read", never zero.
+
+import Decimal from "decimal.js";
 
 import type { Rpc } from "./rpc";
 
 export const WSOL = "So11111111111111111111111111111111111111112";
-const PUMPSWAP = "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA";
-const DAMM_V2 = "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG";
-const TOKEN_PROGRAMS = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
-// Meteora DAMM v2 pool account: 8-byte discriminator, 160 bytes of fee settings, two mints, two vaults.
-const DAMM_V2_VAULT_OFFSET = 232;
+
+/** Byte offset of the first vault address in the pool account; the second follows it. */
+const FIRST_VAULT_OFFSET: Record<string, number> = {
+  // PumpSwap: discriminator 8, bump 1, index 2, creator 32, base, quote and LP mints 96.
+  pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA: 139,
+  // Meteora DAMM v2: discriminator 8, fee settings 160, two mints 64.
+  cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG: 232,
+};
+
+/** CoinGecko DEX ids of the supported programs. */
+export const READABLE_DEXES = new Set(["pumpswap", "meteora-damm-v2"]);
+
+/** A pool counts as empty when its quote vault holds less than this: no one can sell into it. */
+export const EMPTY_BELOW: Record<string, { amount: string; unit: string }> = {
+  [WSOL]: { amount: "0.01", unit: "SOL" },
+  EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: { amount: "1", unit: "USDC" },
+  Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB: { amount: "1", unit: "USDT" },
+};
 
 export interface VaultBalance {
   mint: string;
@@ -19,43 +34,67 @@ export interface VaultBalance {
   amount: string;
 }
 
-interface ParsedTokenAccount {
-  data: { parsed: { info: { mint: string; tokenAmount: { uiAmountString: string } } } };
+/** One reading of several pools. Pools that could not be read are absent. */
+export interface PoolBalances {
+  checkedAt: string;
+  byPool: Record<string, VaultBalance[]>;
 }
 
-const balance = (a: ParsedTokenAccount): VaultBalance => ({
-  mint: a.data.parsed.info.mint,
-  amount: a.data.parsed.info.tokenAmount.uiAmountString,
-});
-
-export async function readPoolVaults(rpc: Rpc, pool: string): Promise<VaultBalance[] | null> {
-  const info = await rpc.call<{ value: { owner: string } | null }>("getAccountInfo", [
-    pool,
-    { encoding: "base64", dataSlice: { offset: 0, length: 0 } },
-  ]);
-  if (info.value?.owner === PUMPSWAP) {
-    const out: VaultBalance[] = [];
-    for (const programId of TOKEN_PROGRAMS) {
-      const r = await rpc.call<{ value: { account: ParsedTokenAccount }[] }>("getTokenAccountsByOwner", [
-        pool,
-        { programId },
-        { encoding: "jsonParsed" },
-      ]);
-      out.push(...r.value.map((v) => balance(v.account)));
-    }
-    return out;
-  }
-  if (info.value?.owner === DAMM_V2) {
-    const vaults: string[] = [];
-    for (const offset of [DAMM_V2_VAULT_OFFSET, DAMM_V2_VAULT_OFFSET + 32]) {
-      const r = await rpc.call<{ value: { data: [string, string] } }>("getAccountInfo", [
-        pool,
-        { encoding: "base58", dataSlice: { offset, length: 32 } },
-      ]);
-      vaults.push(r.value.data[0]);
-    }
-    const r = await rpc.call<{ value: (ParsedTokenAccount | null)[] }>("getMultipleAccounts", [vaults, { encoding: "jsonParsed" }]);
-    return r.value.filter((a): a is ParsedTokenAccount => a !== null).map(balance);
+/** The balance that shows a pool is empty, or null when it is not (or its quote token is not one we judge). */
+export function emptyVault(vaults: VaultBalance[] | null | undefined): { amount: string; unit: string } | null {
+  for (const v of vaults ?? []) {
+    const limit = EMPTY_BELOW[v.mint];
+    if (limit && new Decimal(v.amount).lt(limit.amount)) return { amount: v.amount, unit: limit.unit };
   }
   return null;
+}
+
+const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+function base58(bytes: Uint8Array): string {
+  let n = BigInt(0);
+  for (const b of bytes) n = n * BigInt(256) + BigInt(b);
+  let out = "";
+  for (; n > BigInt(0); n /= BigInt(58)) out = ALPHABET[Number(n % BigInt(58))] + out;
+  for (const b of bytes) {
+    if (b !== 0) break;
+    out = "1" + out;
+  }
+  return out;
+}
+
+interface TokenAccount {
+  data: { parsed?: { info?: { mint: string; tokenAmount: { uiAmountString: string } } } };
+}
+
+/** getMultipleAccounts takes at most 100 addresses, and every pool has two vaults. */
+export const POOLS_MAX = 50;
+
+/** Vault balances per pool address, in two RPC calls for up to 50 pools. */
+export async function readPoolVaults(rpc: Rpc, pools: string[]): Promise<Map<string, VaultBalance[]>> {
+  const asked = pools.slice(0, POOLS_MAX);
+  const out = new Map<string, VaultBalance[]>();
+  if (asked.length === 0) return out;
+
+  const accounts = await rpc.call<{ value: ({ owner: string; data: [string, string] } | null)[] }>("getMultipleAccounts", [asked, { encoding: "base64" }]);
+  const wanted: { pool: string; vault: string }[] = [];
+  accounts.value.forEach((a, i) => {
+    const offset = a ? FIRST_VAULT_OFFSET[a.owner] : undefined;
+    if (!a || offset === undefined) return;
+    const data = Buffer.from(a.data[0], "base64");
+    if (data.length < offset + 64) return;
+    for (const o of [offset, offset + 32]) wanted.push({ pool: asked[i], vault: base58(data.subarray(o, o + 32)) });
+  });
+  if (wanted.length === 0) return out;
+
+  const vaults = await rpc.call<{ value: (TokenAccount | null)[] }>("getMultipleAccounts", [wanted.map((w) => w.vault), { encoding: "jsonParsed" }]);
+  vaults.value.forEach((v, i) => {
+    const info = v?.data.parsed?.info;
+    if (!info) return;
+    const list = out.get(wanted[i].pool) ?? [];
+    list.push({ mint: info.mint, amount: info.tokenAmount.uiAmountString });
+    out.set(wanted[i].pool, list);
+  });
+  // Half a pool is not a reading.
+  for (const [pool, list] of out) if (list.length !== 2) out.delete(pool);
+  return out;
 }

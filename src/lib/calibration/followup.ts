@@ -6,12 +6,12 @@ import Decimal from "decimal.js";
 
 import type { RiskLevel } from "@/lib/scan/overall";
 import type { SignalId } from "@/lib/signals/types";
-import { WSOL, type VaultBalance } from "@/lib/solana/poolVaults";
+import { EMPTY_BELOW, WSOL, type VaultBalance } from "@/lib/solana/poolVaults";
 
 import type { CalRun } from "./summary";
 
 /** A pool counts as emptied when its SOL vault holds less than this on chain. */
-export const EMPTY_SOL = "0.01";
+export const EMPTY_SOL = EMPTY_BELOW[WSOL].amount;
 /** A price counts as collapsed at this change or worse. */
 export const COLLAPSE = "-0.8";
 /** Smaller removals are fee claims and dust, not a pool being emptied; they are not listed. */

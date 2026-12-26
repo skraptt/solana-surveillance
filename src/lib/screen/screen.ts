@@ -5,6 +5,7 @@
 import Decimal from "decimal.js";
 
 import type { IncludedToken, MegafilterPool } from "@/lib/coingecko/types";
+import { emptyVault, type PoolBalances } from "@/lib/solana/poolVaults";
 
 export const SCREEN = {
   /** Same level as the volume / liquidity signal: 10x daily turnover. */
@@ -36,6 +37,8 @@ export interface ScreenRow {
   priceChange24hPct: string | null;
   poolAgeHours: number | null;
   flags: ScreenFlag[];
+  /** Set when the shown pool was read as almost empty on chain; its turnover is then not computed. */
+  empty?: { amount: string; unit: string };
 }
 
 const rel = (p: MegafilterPool, key: string) => {
@@ -90,6 +93,20 @@ export function screenPools(pools: MegafilterPool[], included: IncludedToken[], 
     });
   }
 
-  const num = (s: string | null) => (s === null ? new Decimal(-1) : new Decimal(s));
-  return rows.sort((x, y) => y.flags.length - x.flags.length || num(y.turnover).cmp(num(x.turnover)) || x.token.address.localeCompare(y.token.address));
+  return rank(rows);
+}
+
+const num = (s: string | null) => (s === null ? new Decimal(-1) : new Decimal(s));
+const rank = (rows: ScreenRow[]) =>
+  [...rows].sort((x, y) => y.flags.length - x.flags.length || num(y.turnover).cmp(num(x.turnover)) || x.token.address.localeCompare(y.token.address));
+
+/** Marks rows whose pool is almost empty on chain and drops the turnover computed from the outdated reserve. */
+export function markEmptyPools(rows: ScreenRow[], balances: PoolBalances | null): ScreenRow[] {
+  if (!balances) return rows;
+  return rank(
+    rows.map((r) => {
+      const empty = emptyVault(balances.byPool[r.pool.address]);
+      return empty ? { ...r, empty, turnover: null, flags: r.flags.filter((f) => f !== "turnover") } : r;
+    }),
+  );
 }

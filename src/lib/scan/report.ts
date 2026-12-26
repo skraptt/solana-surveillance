@@ -2,11 +2,13 @@
 
 import Decimal from "decimal.js";
 
-import type { OhlcvRow, Pool } from "@/lib/coingecko/types";
+import type { OhlcvRow } from "@/lib/coingecko/types";
 import { normalizeTrades } from "@/lib/signals/trades";
 import type { AvailableSignal, Signal, Source } from "@/lib/signals/types";
 
-import type { ScanData } from "./gather";
+import { emptyVault } from "@/lib/solana/poolVaults";
+
+import { scanPools, type ScanData } from "./gather";
 import { overallRisk, type Overall } from "./overall";
 import { buildMarketSignals, buildTradeSignals } from "./signals";
 
@@ -44,10 +46,16 @@ export interface ChartData {
   source: Source | null;
 }
 
+/** The deepest pool's balance on chain, against CoinGecko's reserve figure. */
+export type PoolCheck =
+  | { status: "empty"; amount: string; unit: string; checkedAt: string }
+  | { status: "funded"; checkedAt: string }
+  | { status: "not-checked" };
+
 export interface ScanReport {
   input: ScanData["input"];
   token: TokenFacts;
-  pool: { address: string; name: string; dex: string | null; reserveUsd: string | null } | null;
+  pool: { address: string; name: string; dex: string | null; reserveUsd: string | null; onChain: PoolCheck } | null;
   /** All signals except wallet links, which load separately (slow RPC). */
   signals: Signal[];
   overall: Overall;
@@ -104,6 +112,14 @@ function chart(data: ScanData, timeframe: "5m" | "1h", wallets: Set<string>): Ch
   };
 }
 
+function poolCheck(data: ScanData): PoolCheck {
+  const vaults = data.primaryPool ? data.poolBalances?.byPool[data.primaryPool.address] : undefined;
+  if (!vaults) return { status: "not-checked" };
+  const checkedAt = data.poolBalances!.checkedAt;
+  const empty = emptyVault(vaults);
+  return empty ? { status: "empty", ...empty, checkedAt } : { status: "funded", checkedAt };
+}
+
 export function buildReport(data: ScanData, now: () => number = Date.now): ScanReport {
   const signals = [...buildTradeSignals(data), ...buildMarketSignals(data)];
   const wallets = flaggedWallets(signals);
@@ -111,8 +127,8 @@ export function buildReport(data: ScanData, now: () => number = Date.now): ScanR
 
   const t = data.token.ok ? data.token.data.data.attributes : null;
   const info = data.info.ok ? data.info.data.data.attributes : null;
-  const pools = data.token.ok ? (data.token.data.included ?? []).filter((x): x is Pool => (x as Pool).type === "pool") : [];
-  const primary = data.primaryPool ? pools.find((p) => p.attributes.address === data.primaryPool!.address) : undefined;
+  const primary = data.primaryPool ? scanPools(data).find((p) => p.attributes.address === data.primaryPool!.address) : undefined;
+  const onChain = poolCheck(data);
   const dex = primary?.relationships?.dex?.data;
 
   return {
@@ -132,9 +148,9 @@ export function buildReport(data: ScanData, now: () => number = Date.now): ScanR
       mintAuthority: info?.mint_authority ?? null,
       freezeAuthority: info?.freeze_authority ?? null,
     },
-    pool: data.primaryPool ? { ...data.primaryPool, dex: dex && !Array.isArray(dex) ? dex.id : null } : null,
+    pool: data.primaryPool ? { ...data.primaryPool, dex: dex && !Array.isArray(dex) ? dex.id : null, onChain } : null,
     signals,
-    overall: overallRisk(signals),
+    overall: overallRisk(signals, onChain.status === "empty"),
     charts: [chart(data, "5m", walletSet), chart(data, "1h", walletSet)].filter((c): c is ChartData => c !== null),
     flaggedWallets: wallets,
     generatedAt: new Date(now()).toISOString(),

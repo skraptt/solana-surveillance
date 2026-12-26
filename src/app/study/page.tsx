@@ -69,8 +69,8 @@ export default function StudyPage() {
         <h1 className="text-3xl font-semibold tracking-tight">How common are wash-trading patterns in the Solana long tail?</h1>
         <p className="max-w-3xl text-zinc-600 dark:text-zinc-400">
           We ran the app&apos;s own scan on {established.scanned} established Solana tokens and on the first {longTail.scanned} tokens the screener
-          lists among the most traded long-tail pools, then counted how often each risk signal was raised. Same code and thresholds as every
-          scan in the app.
+          lists among the most traded long-tail pools, then counted how often each risk signal was raised. Same thresholds as every scan in the
+          app.
         </p>
       </header>
 
@@ -236,7 +236,8 @@ export default function StudyPage() {
           in {study.apiRequests} CoinGecko requests by <span className="font-mono">npm run calibrate</span>. The established group was chosen
           before the run; the long-tail group is read live from CoinGecko&apos;s megafilter (most traded in 24 h, FDV under $50M, excluding SOL,
           USDC and USDT). Each signal reads its own window, often the latest trades of the last 24 hours, so a rerun on another day gives
-          other numbers. Full results:{" "}
+          other numbers. Since 2026-12-26 a scan also checks on chain whether a pool is empty and leaves empty pools out of the volume and
+          liquidity signal; this run did not. Full results:{" "}
           <a
             className="underline"
             href="https://github.com/skraptt/solana-surveillance/blob/main/docs/calibration/README.md"

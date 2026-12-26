@@ -27,6 +27,8 @@ export interface PumpInput {
   /** null: not fetched; "unsupported": CoinGecko does not track this pool's DEX. */
   liquidityEvents: LiquidityEvent[] | "unsupported" | null;
   poolReserveUsd: string | null;
+  /** The pool was read as almost empty on chain. Changes the wording only, not the score. */
+  poolEmpty?: boolean;
   developerAddress: string | null;
   sources: Source[];
 }
@@ -142,7 +144,7 @@ export function pumpSignal(input: PumpInput): AvailableSignal | UnavailableSigna
   }
   if (removedUsd.gt(0)) {
     parts.push(
-      `${devRemovals.length > 0 ? "the address CoinGecko lists as the developer" : "liquidity providers"} removed ${usd(removedUsd)} of liquidity${reserve ? ` (pool liquidity at the snapshot: ${usd(reserve)})` : ""}`,
+      `${devRemovals.length > 0 ? "the address CoinGecko lists as the developer" : "liquidity providers"} removed ${usd(removedUsd)} of liquidity${input.poolEmpty ? " (on chain, the pool is now almost empty)" : reserve ? ` (pool liquidity at the snapshot: ${usd(reserve)})` : ""}`,
     );
   }
   const summary = parts.length

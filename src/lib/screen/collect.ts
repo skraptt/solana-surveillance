@@ -3,13 +3,16 @@ import "server-only";
 import { cg, getMegafilter, type CgFailure, type ScreenSort } from "@/lib/coingecko/client";
 import type { IncludedToken, MegafilterPool } from "@/lib/coingecko/types";
 
-import { screenPools, type ScreenRow } from "./screen";
+import { readPoolBalances } from "@/lib/solana/poolBalances";
+import { READABLE_DEXES } from "@/lib/solana/poolVaults";
+
+import { markEmptyPools, screenPools, type ScreenRow } from "./screen";
 
 /** Two pages of 20 pools: 2 credits, cached for 5 minutes. */
 export const SCREEN_PAGES = 2;
 
 export type ScreenResult =
-  | { ok: true; rows: ScreenRow[]; pools: number; sources: { url: string; fetchedAt: string }[]; incomplete: string | null; fetchedAt: string }
+  | { ok: true; rows: ScreenRow[]; pools: number; sources: { url: string; fetchedAt: string }[]; incomplete: string | null; fetchedAt: string; poolsChecked: boolean }
   | { ok: false; error: CgFailure };
 
 export async function collectScreen(sort: ScreenSort): Promise<ScreenResult> {
@@ -31,5 +34,7 @@ export async function collectScreen(sort: ScreenSort): Promise<ScreenResult> {
     if (r.data.data.length < 20) break;
   }
   const fetchedAt = sources[0].fetchedAt;
-  return { ok: true, rows: screenPools(pools, included, Date.parse(fetchedAt)), pools: pools.length, sources, incomplete, fetchedAt };
+  const rows = screenPools(pools, included, Date.parse(fetchedAt));
+  const balances = await readPoolBalances(rows.filter((r) => r.pool.dex && READABLE_DEXES.has(r.pool.dex)).map((r) => r.pool.address));
+  return { ok: true, rows: markEmptyPools(rows, balances), pools: pools.length, sources, incomplete, fetchedAt, poolsChecked: balances !== null };
 }

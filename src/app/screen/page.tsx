@@ -50,7 +50,10 @@ async function Screen({ searchParams }: { searchParams: Promise<Record<string, s
       ) : (
         <>
           <p className="text-xs text-zinc-500">
-            {r.rows.length} tokens from {r.pools} pools, fetched {formatTime(r.fetchedAt)}.{r.incomplete ? ` ${r.incomplete}` : ""}
+            {r.rows.length} tokens from {r.pools} pools, fetched {formatTime(r.fetchedAt)}.{r.incomplete ? ` ${r.incomplete}` : ""}{" "}
+            {r.poolsChecked
+              ? "Liquidity marked “almost none” was read on chain (PumpSwap and Meteora DAMM v2 pools)."
+              : "Pool balances could not be checked on chain, so CoinGecko's liquidity may be out of date."}
           </p>
           <ScreenTable rows={r.rows} />
         </>

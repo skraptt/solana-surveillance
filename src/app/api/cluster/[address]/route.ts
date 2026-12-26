@@ -26,7 +26,7 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/cluster/[add
   const limited = checkRequestLimit(req.headers);
   if (limited) return limitedResponse(limited);
 
-  const scan = await collectScanData(address);
+  const scan = await collectScanData(address, { checkPools: false });
   if (!scan.ok) {
     return Response.json({ error: { kind: scan.error.kind, message: scan.error.message } }, { status: scan.error.kind === "budget" ? 429 : 502 });
   }
